@@ -1,6 +1,6 @@
 import { useTheme } from "@/providers/theme-provider";
-import { ChevronRightIcon } from "lucide-react";
 import { Link } from "react-router-dom";
+import SubTitle from "./SubTitle";
 
 const BrandsItem = ({ image }: { image: string }) => (
   <div className="relative group grid overflow-hidden">
@@ -27,20 +27,9 @@ const Brands = () => {
   return (
     <div className="w-full py-8 lg:py-10">
       <section className="w-full">
-        <div className="container flex items-center justify-between px-4 md:px-6">
-          <h2 className="py-0 text-2xl font-bold tracking-tight md:text-3xl lg:text-4xl">
-            Brands
-          </h2>
-          <Link
-            to="#"
-            className="inline-flex items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-primary/80 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-          >
-            View More
-            <ChevronRightIcon className="h-4 w-4" />
-          </Link>
-        </div>
+        <SubTitle title="Brands" btn="View More" />
       </section>
-      <section className="w-full py-8">
+      <section className="w-full py-8 ">
         <div className="container grid grid-cols-1 gap-4 px-4 sm:grid-cols-2 md:grid-cols-3 md:gap-6 lg:grid-cols-5 lg:gap-8">
           {brandsImages.map((image, index) => (
             <BrandsItem key={index} image={image} />

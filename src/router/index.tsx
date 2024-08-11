@@ -1,11 +1,12 @@
-import ProductPageInfo from "@/components/ProductInfoPage";
-import CartPage from "@/pages/Cart";
-import Dashboard from "@/pages/dashboard";
-import AdminLayout from "@/pages/dashboard/AdminLayout";
+import CartPage from "@/pages/Cart/Cart";
+import Dashboard from "@/pages/Dashboard";
+import AdminLayout from "@/pages/Dashboard/AdminLayout";
 import { HomePage } from "@/pages/Home";
 import RootLayout from "@/pages/Layout";
 import PageNotFound from "@/pages/PageNotFound";
-import ProductPage from "@/pages/Product";
+import ProductPage from "@/pages/Products/Product";
+import ProductPageInfo from "@/pages/Products/ProductInfoPage";
+import UserProfile from "@/pages/User/UserProfile";
 import {
   Route,
   createBrowserRouter,
@@ -20,6 +21,7 @@ const router = createBrowserRouter(
         <Route path="products" element={<ProductPage />} />
         <Route path="cart" element={<CartPage />} />
         <Route path="product-info" element={<ProductPageInfo />} />
+        <Route path="profile" element={<UserProfile />} />
       </Route>
       <Route path="/dashboard" element={<AdminLayout />}>
         <Route index element={<Dashboard />} />

@@ -1,8 +1,7 @@
-import { ChevronRightIcon } from "lucide-react";
-import { Link } from "react-router-dom";
 import ProductCard from "./ProductCard";
+import SubTitle from "../utils/SubTitle";
 
-const BestProduct = ({ title }: { title: string }) => {
+const ProductsCollectionList = ({ title }: { title: string }) => {
   const bestSellingProducts = [
     {
       id: 1,
@@ -40,19 +39,8 @@ const BestProduct = ({ title }: { title: string }) => {
 
   return (
     <section className="bg-background py-8 lg:py-10">
-      <div className="container px-4 md:px-6">
-        <div className="flex items-center justify-between py-8 lg:py-10">
-          <h2 className="text-xl font-bold tracking-tight md:text-3xl">
-            {title}
-          </h2>
-          <Link
-            to="products"
-            className="inline-flex items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-primary/80 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-          >
-            View More
-            <ChevronRightIcon className="h-4 w-4" />
-          </Link>
-        </div>
+      <div className="">
+        <SubTitle title={title} btn="View More" />
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           {bestSellingProducts.map((product) => (
             <ProductCard
@@ -71,4 +59,4 @@ const BestProduct = ({ title }: { title: string }) => {
   );
 };
 
-export default BestProduct;
+export default ProductsCollectionList;

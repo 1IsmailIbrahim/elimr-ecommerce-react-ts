@@ -1,8 +1,8 @@
-import Banner from "@/components/Banner";
-import BestProduct from "@/components/BestProductsCollection";
-import Brands from "@/components/Brands";
-import CustomCarousel from "@/components/Carousel";
-import Categories from "@/components/Categories";
+import Banner from "@/components/utils/Banner";
+import ProductsCollectionList from "@/components/Products/ProductsCollectionList";
+import Brands from "@/components/utils/Brands";
+import CustomCarousel from "@/components/utils/Carousel";
+import Categories from "@/components/Category/Categories";
 
 export const HomePage = () => {
   return (
@@ -10,9 +10,9 @@ export const HomePage = () => {
       <CustomCarousel />
       <div className="container mt-8">
         <Categories />
-        <BestProduct title="Best Product" />
+        <ProductsCollectionList title="Best Product" />
         <Banner />
-        <BestProduct title="Latest fashion" />
+        <ProductsCollectionList title="Latest fashion" />
         <Brands />
       </div>
     </>

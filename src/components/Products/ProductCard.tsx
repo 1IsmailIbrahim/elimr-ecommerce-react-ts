@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Button } from "./ui/button";
+import { Button } from "../ui/button";
 import { Heart, StarIcon } from "lucide-react";
 
 interface IProductCard {

@@ -33,7 +33,7 @@ import {
   Users,
 } from "lucide-react";
 import { AvatarFallback, Avatar, AvatarImage } from "@/components/ui/avatar";
-import ModeToggle from "@/components/mode-toggle";
+import ModeToggle from "@/components/utils/mode-toggle";
 
 export default function Component() {
   const [activePage, setActivePage] = useState("dashboard");
@@ -45,7 +45,7 @@ export default function Component() {
       <div className="hidden border-r lg:block">
         <div className="flex flex-col gap-2">
           <div className="flex h-[60px] items-center px-6">
-            <Link to="#" className="flex items-center gap-2 font-semibold">
+            <Link to="/" className="flex items-center gap-2 font-semibold">
               <Package2 className="h-6 w-6" />
               <span className="">Elimr Store</span>
             </Link>

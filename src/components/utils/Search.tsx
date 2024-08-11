@@ -1,5 +1,5 @@
 import { AlertDialog, AlertDialogContent } from "@/components/ui/alert-dialog";
-import { Input } from "./ui/input";
+import { Input } from "../ui/input";
 
 interface ISearchProps {
   isOpen: boolean;

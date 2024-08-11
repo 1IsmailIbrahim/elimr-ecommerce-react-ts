@@ -1,8 +1,8 @@
 import { Star } from "lucide-react";
-import { Button } from "./ui/button";
-import { Badge } from "./ui/badge";
+import { Button } from "../../components/ui/button";
+import { Badge } from "../../components/ui/badge";
 import { useState } from "react";
-import BestProduct from "./BestProductsCollection";
+import ProductsCollectionList from "../../components/Products/ProductsCollectionList";
 
 interface ProductImageProps {
   src: string;
@@ -123,7 +123,7 @@ const ProductPageInfo = () => {
           </div>
         </div>
       </div>
-      <BestProduct title="Products you may like" />
+      <ProductsCollectionList title="Products you may like" />
     </>
   );
 };
