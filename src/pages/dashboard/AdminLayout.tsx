@@ -1,13 +1,13 @@
 import { Outlet } from "react-router-dom";
 
-const RootLayout = () => {
+const AdminLayout = () => {
   return (
-    <div className="admin-layout">
-      <div className="">
+    <main>
+      <div>
         <Outlet />
       </div>
-    </div>
+    </main>
   );
 };
 
-export default RootLayout;
+export default AdminLayout;

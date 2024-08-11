@@ -1,5 +1,5 @@
+import { SetStateAction, useState } from "react";
 import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -10,26 +10,36 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+} from "@/components/ui/card";
+import {
   Table,
   TableHeader,
   TableRow,
   TableHead,
   TableBody,
-  TableCell,
 } from "@/components/ui/table";
+import { Link } from "react-router-dom";
 import {
   Home,
   LineChart,
-  MoveHorizontal,
   Package,
   Package2,
-  Search,
   ShoppingCart,
   Users,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { AvatarFallback, Avatar, AvatarImage } from "@/components/ui/avatar";
+import ModeToggle from "@/components/mode-toggle";
 
-export default function Dashboard() {
+export default function Component() {
+  const [activePage, setActivePage] = useState("dashboard");
+  const handlePageChange = (page: SetStateAction<string>) => {
+    setActivePage(page);
+  };
   return (
     <div className="grid min-h-screen w-full overflow-hidden lg:grid-cols-[280px_1fr]">
       <div className="hidden border-r lg:block">
@@ -37,21 +47,31 @@ export default function Dashboard() {
           <div className="flex h-[60px] items-center px-6">
             <Link to="#" className="flex items-center gap-2 font-semibold">
               <Package2 className="h-6 w-6" />
-              <span className="">Acme Inc</span>
+              <span className="">Elimr Store</span>
             </Link>
           </div>
           <div className="flex-1">
             <nav className="grid items-start px-4 text-sm font-medium">
               <Link
                 to="#"
-                className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary"
+                className={`flex items-center gap-3 rounded-lg px-3 py-2 transition-all ${
+                  activePage === "dashboard"
+                    ? "bg-muted text-primary"
+                    : "text-muted-foreground hover:text-primary"
+                }`}
+                onClick={() => handlePageChange("dashboard")}
               >
                 <Home className="h-4 w-4" />
-                Home
+                Dashboard
               </Link>
               <Link
                 to="#"
-                className="flex items-center gap-3 rounded-lg bg-muted px-3 py-2 text-primary  transition-all hover:text-primary"
+                className={`flex items-center gap-3 rounded-lg px-3 py-2 transition-all ${
+                  activePage === "orders"
+                    ? "bg-muted text-primary"
+                    : "text-muted-foreground hover:text-primary"
+                }`}
+                onClick={() => handlePageChange("orders")}
               >
                 <ShoppingCart className="h-4 w-4" />
                 Orders
@@ -61,21 +81,36 @@ export default function Dashboard() {
               </Link>
               <Link
                 to="#"
-                className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary"
+                className={`flex items-center gap-3 rounded-lg px-3 py-2 transition-all ${
+                  activePage === "products"
+                    ? "bg-muted text-primary"
+                    : "text-muted-foreground hover:text-primary"
+                }`}
+                onClick={() => handlePageChange("products")}
               >
                 <Package className="h-4 w-4" />
                 Products
               </Link>
               <Link
                 to="#"
-                className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary"
+                className={`flex items-center gap-3 rounded-lg px-3 py-2 transition-all ${
+                  activePage === "customers"
+                    ? "bg-muted text-primary"
+                    : "text-muted-foreground hover:text-primary"
+                }`}
+                onClick={() => handlePageChange("customers")}
               >
                 <Users className="h-4 w-4" />
                 Customers
               </Link>
               <Link
                 to="#"
-                className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary"
+                className={`flex items-center gap-3 rounded-lg px-3 py-2 transition-all ${
+                  activePage === "analytics"
+                    ? "bg-muted text-primary"
+                    : "text-muted-foreground hover:text-primary"
+                }`}
+                onClick={() => handlePageChange("analytics")}
               >
                 <LineChart className="h-4 w-4" />
                 Analytics
@@ -91,30 +126,27 @@ export default function Dashboard() {
             <span className="sr-only">Home</span>
           </Link>
           <div className="flex-1">
-            <h1 className="font-semibold text-lg">Recent Orders</h1>
+            <h1 className="font-semibold text-lg">
+              {activePage === "dashboard"
+                ? "Dashboard"
+                : activePage === "orders"
+                ? "Recent Orders"
+                : activePage === "products"
+                ? "Products"
+                : activePage === "customers"
+                ? "Customers"
+                : "Analytics"}
+            </h1>
           </div>
-          <div className="flex flex-1 items-center gap-4 md:ml-auto md:gap-2 lg:gap-4">
-            <form className="ml-auto flex-1 sm:flex-initial">
-              <div className="relative">
-                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                <Input
-                  type="search"
-                  placeholder="Search orders..."
-                  className="pl-8 sm:w-[300px] md:w-[200px] lg:w-[300px]"
-                />
-              </div>
-            </form>
+          <div className="flex items-center gap-4 md:ml-auto md:gap-2 lg:gap-4">
             <DropdownMenu>
+              <ModeToggle />
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" className="rounded-full">
-                  <img
-                    src="/placeholder.svg"
-                    width="32"
-                    height="32"
-                    className="rounded-full"
-                    alt="Avatar"
-                    style={{ aspectRatio: "32/32", objectFit: "cover" }}
-                  />
+                <Button variant="ghost" className="rounded-full">
+                  <Avatar className="h-8 w-8">
+                    <AvatarImage src="/placeholder-user.jpg" alt="User" />
+                    <AvatarFallback>ER</AvatarFallback>
+                  </Avatar>
                   <span className="sr-only">Toggle user menu</span>
                 </Button>
               </DropdownMenuTrigger>
@@ -129,237 +161,90 @@ export default function Dashboard() {
             </DropdownMenu>
           </div>
         </header>
-        <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-6">
-          <div className="border shadow-sm rounded-lg p-2">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead className="w-[100px]">Order</TableHead>
-                  <TableHead className="min-w-[150px]">Customer</TableHead>
-                  <TableHead className="hidden md:table-cell">
-                    Channel
-                  </TableHead>
-                  <TableHead className="hidden md:table-cell">Date</TableHead>
-                  <TableHead className="text-right">Total</TableHead>
-                  <TableHead className="hidden sm:table-cell">Status</TableHead>
-                  <TableHead className="text-right">Actions</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                <TableRow>
-                  <TableCell className="font-medium">#3210</TableCell>
-                  <TableCell>Olivia Martin</TableCell>
-                  <TableCell className="hidden md:table-cell">
-                    Online Store
-                  </TableCell>
-                  <TableCell className="hidden md:table-cell">
-                    February 20, 2022
-                  </TableCell>
-                  <TableCell className="text-right">$42.25</TableCell>
-                  <TableCell className="hidden sm:table-cell">
-                    Shipped
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon">
-                          <MoveHorizontal className="w-4 h-4" />
-                          <span className="sr-only">Actions</span>
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuItem>View order</DropdownMenuItem>
-                        <DropdownMenuItem>Customer details</DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell className="font-medium">#3209</TableCell>
-                  <TableCell>Ava Johnson</TableCell>
-                  <TableCell className="hidden md:table-cell">Shop</TableCell>
-                  <TableCell className="hidden md:table-cell">
-                    January 5, 2022
-                  </TableCell>
-                  <TableCell className="text-right">$74.99</TableCell>
-                  <TableCell className="hidden sm:table-cell">Paid</TableCell>
-                  <TableCell className="text-right">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon">
-                          <MoveHorizontal className="w-4 h-4" />
-                          <span className="sr-only">Actions</span>
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuItem>View order</DropdownMenuItem>
-                        <DropdownMenuItem>Customer details</DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell className="font-medium">#3204</TableCell>
-                  <TableCell>Michael Johnson</TableCell>
-                  <TableCell className="hidden md:table-cell">Shop</TableCell>
-                  <TableCell className="hidden md:table-cell">
-                    August 3, 2021
-                  </TableCell>
-                  <TableCell className="text-right">$64.75</TableCell>
-                  <TableCell className="hidden sm:table-cell">
-                    Unfulfilled
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon">
-                          <MoveHorizontal className="w-4 h-4" />
-                          <span className="sr-only">Actions</span>
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuItem>View order</DropdownMenuItem>
-                        <DropdownMenuItem>Customer details</DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell className="font-medium">#3203</TableCell>
-                  <TableCell>Lisa Anderson</TableCell>
-                  <TableCell className="hidden md:table-cell">
-                    Online Store
-                  </TableCell>
-                  <TableCell className="hidden md:table-cell">
-                    July 15, 2021
-                  </TableCell>
-                  <TableCell className="text-right">$34.50</TableCell>
-                  <TableCell className="hidden sm:table-cell">
-                    Shipped
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon">
-                          <MoveHorizontal className="w-4 h-4" />
-                          <span className="sr-only">Actions</span>
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuItem>View order</DropdownMenuItem>
-                        <DropdownMenuItem>Customer details</DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell className="font-medium">#3202</TableCell>
-                  <TableCell>Samantha Green</TableCell>
-                  <TableCell className="hidden md:table-cell">Shop</TableCell>
-                  <TableCell className="hidden md:table-cell">
-                    June 5, 2021
-                  </TableCell>
-                  <TableCell className="text-right">$89.99</TableCell>
-                  <TableCell className="hidden sm:table-cell">Paid</TableCell>
-                  <TableCell className="text-right">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon">
-                          <MoveHorizontal className="w-4 h-4" />
-                          <span className="sr-only">Actions</span>
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuItem>View order</DropdownMenuItem>
-                        <DropdownMenuItem>Customer details</DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell className="font-medium">#3201</TableCell>
-                  <TableCell>Adam Barlow</TableCell>
-                  <TableCell className="hidden md:table-cell">
-                    Online Store
-                  </TableCell>
-                  <TableCell className="hidden md:table-cell">
-                    May 20, 2021
-                  </TableCell>
-                  <TableCell className="text-right">$24.99</TableCell>
-                  <TableCell className="hidden sm:table-cell">
-                    Unfulfilled
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon">
-                          <MoveHorizontal className="w-4 h-4" />
-                          <span className="sr-only">Actions</span>
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuItem>View order</DropdownMenuItem>
-                        <DropdownMenuItem>Customer details</DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell className="font-medium">#3207</TableCell>
-                  <TableCell>Sophia Anderson</TableCell>
-                  <TableCell className="hidden md:table-cell">Shop</TableCell>
-                  <TableCell className="hidden md:table-cell">
-                    November 2, 2021
-                  </TableCell>
-                  <TableCell className="text-right">$99.99</TableCell>
-                  <TableCell className="hidden sm:table-cell">Paid</TableCell>
-                  <TableCell className="text-right">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon">
-                          <MoveHorizontal className="w-4 h-4" />
-                          <span className="sr-only">Actions</span>
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuItem>View order</DropdownMenuItem>
-                        <DropdownMenuItem>Customer details</DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell className="font-medium">#3206</TableCell>
-                  <TableCell>Daniel Smith</TableCell>
-                  <TableCell className="hidden md:table-cell">
-                    Online Store
-                  </TableCell>
-                  <TableCell className="hidden md:table-cell">
-                    October 7, 2021
-                  </TableCell>
-                  <TableCell className="text-right">$67.50</TableCell>
-                  <TableCell className="hidden sm:table-cell">
-                    Shipped
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon">
-                          <MoveHorizontal className="w-4 h-4" />
-                          <span className="sr-only">Actions</span>
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuItem>View order</DropdownMenuItem>
-                        <DropdownMenuItem>Customer details</DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
-          </div>
-        </main>
+        {activePage === "dashboard" && (
+          <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-6">
+            <div className="border shadow-sm rounded-lg p-2">
+              <Card x-chunk="dashboard-06-chunk-0">
+                <CardHeader>
+                  <CardTitle>Dashboard</CardTitle>
+                  <CardDescription>
+                    Manage your business and view performance metrics.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent />
+              </Card>
+            </div>
+          </main>
+        )}
+        {activePage === "orders" && (
+          <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-6">
+            <div className="border shadow-sm rounded-lg p-2">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead className="w-[100px]">Order</TableHead>
+                    <TableHead className="min-w-[150px]">Customer</TableHead>
+                    <TableHead className="hidden md:table-cell">
+                      Channel
+                    </TableHead>
+                    <TableHead className="hidden md:table-cell">Date</TableHead>
+                    <TableHead className="text-right">Total</TableHead>
+                    <TableHead className="hidden sm:table-cell">
+                      Status
+                    </TableHead>
+                    <TableHead className="text-right">Actions</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody />
+              </Table>
+            </div>
+          </main>
+        )}
+        {activePage === "products" && (
+          <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-6">
+            <div className="border shadow-sm rounded-lg p-2">
+              <Card x-chunk="dashboard-06-chunk-0">
+                <CardHeader>
+                  <CardTitle>Products</CardTitle>
+                  <CardDescription>
+                    Manage your products and view their sales performance.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent />
+              </Card>
+            </div>
+          </main>
+        )}
+        {activePage === "customers" && (
+          <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-6">
+            <div className="border shadow-sm rounded-lg p-2">
+              <Card x-chunk="dashboard-06-chunk-0">
+                <CardHeader>
+                  <CardTitle>Customers</CardTitle>
+                  <CardDescription>
+                    Manage your customers and view their order history.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent />
+              </Card>
+            </div>
+          </main>
+        )}
+        {activePage === "analytics" && (
+          <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-6">
+            <div className="border shadow-sm rounded-lg p-2">
+              <Card x-chunk="dashboard-06-chunk-0">
+                <CardHeader>
+                  <CardTitle>Analytics</CardTitle>
+                  <CardDescription>
+                    View performance metrics and insights for your business.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent />
+              </Card>
+            </div>
+          </main>
+        )}
       </div>
     </div>
   );

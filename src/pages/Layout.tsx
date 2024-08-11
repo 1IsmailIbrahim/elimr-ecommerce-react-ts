@@ -2,16 +2,16 @@ import { Outlet } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "@/components/Footer";
 
-const AdminLayout = () => {
+const RootLayout = () => {
   return (
-    <div className="root-layout">
+    <main>
       <Navbar />
-      <div className="">
+      <div>
         <Outlet />
       </div>
       <Footer />
-    </div>
+    </main>
   );
 };
 
-export default AdminLayout;
+export default RootLayout;
