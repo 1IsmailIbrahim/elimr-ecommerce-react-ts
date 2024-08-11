@@ -35,7 +35,7 @@ import {
 import { AvatarFallback, Avatar, AvatarImage } from "@/components/ui/avatar";
 import ModeToggle from "@/components/utils/mode-toggle";
 
-export default function Component() {
+const Dashboard = () => {
   const [activePage, setActivePage] = useState("dashboard");
   const handlePageChange = (page: SetStateAction<string>) => {
     setActivePage(page);
@@ -248,4 +248,6 @@ export default function Component() {
       </div>
     </div>
   );
-}
+};
+
+export default Dashboard;
