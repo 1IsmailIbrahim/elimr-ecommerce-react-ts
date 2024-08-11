@@ -10,7 +10,7 @@ const categories = [
 ];
 
 const CategoryItem = ({ name, image }: { name: string; image: string }) => (
-  <div className="relative group grid [grid-template-areas:stack] overflow-hidden ">
+  <div className="relative group grid [grid-template-areas:stack] overflow-hidden rounded-full">
     <Link to="#" className="absolute inset-0 z-10">
       <span className="sr-only">View {name}</span>
     </Link>
@@ -32,7 +32,7 @@ const CategoryItem = ({ name, image }: { name: string; image: string }) => (
 const Categories = () => {
   return (
     <div className="w-full">
-      <section className="w-full py-12 md:pt-16 lg:pt-20">
+      <section className="w-full pt-8 lg:pt-10">
         <div className="container flex items-center justify-between px-4 md:px-6">
           <h2 className="text-2xl font-bold tracking-tight md:text-3xl lg:text-4xl">
             Categories
@@ -46,7 +46,7 @@ const Categories = () => {
           </Link>
         </div>
       </section>
-      <section className="w-full py-12 ">
+      <section className="w-full pt-12">
         <div className="container grid grid-cols-2 gap-4 px-4 md:grid-cols-3 md:gap-6 lg:grid-cols-5 lg:gap-8">
           {categories.map((category) => (
             <CategoryItem

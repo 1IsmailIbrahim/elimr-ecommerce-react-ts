@@ -14,7 +14,6 @@ const images = [
   "/src/assets/application-1.png",
 ];
 
-// Clone the first image to enable a smooth transition
 const clonedImages = [...images, images[0]];
 
 const CustomCarousel = () => {
@@ -33,11 +32,11 @@ const CustomCarousel = () => {
         <CarouselContent>
           {clonedImages.map((image, index) => (
             <CarouselItem key={index}>
-              <div className="p-1">
+              <div>
                 <img
                   src={image}
                   alt={`Carousel Image ${index + 1}`}
-                  className="object-cover w-full h-[470px] rounded"
+                  className="object-cover w-full h-[470px]"
                 />
               </div>
             </CarouselItem>

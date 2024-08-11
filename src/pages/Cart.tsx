@@ -41,7 +41,7 @@ const CartPage = () => {
   };
 
   return (
-    <section className="container mx-auto py-12 px-4 md:px-6">
+    <section className="h-screen container mx-auto py-12 px-4 md:px-6">
       <div className="bg-background rounded-lg shadow-md p-6">
         <h2 className="text-2xl font-semibold mb-4">Your Cart</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

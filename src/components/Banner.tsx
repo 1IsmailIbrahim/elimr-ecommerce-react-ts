@@ -1,6 +1,6 @@
 const Banner = () => {
   return (
-    <section className="text-center md:text-start relative w-full h-[400px] overflow-hidden my-6 md:my-8">
+    <section className="text-center md:text-start relative w-full h-[400px] overflow-hidden my-6 md:my-8 rounded">
       <img
         src="/src/assets/about-2.jpeg"
         alt="Banner"

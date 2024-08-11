@@ -20,16 +20,13 @@ const ProductCard = ({
   imageUrl,
 }: IProductCard) => {
   return (
-    <div className="bg-card rounded-lg overflow-hidden shadow-lg dark:shadow-xl group">
-      <Link to={`/product/${id}`} className="block">
-        <div className="relative">
+    <div className="bg-card dark:border rounded-lg overflow-hidden shadow-lg group h-80">
+      <Link to={`/product/${id}`} className="block h-full">
+        <div className="relative h-2/3">
           <img
             src={imageUrl}
             alt={name}
-            width={300}
-            height={300}
-            className="w-full h-60 object-cover"
-            style={{ aspectRatio: "300/300", objectFit: "cover" }}
+            className="w-full h-full object-cover"
           />
           <div className="absolute top-4 right-4">
             <Button
@@ -42,7 +39,7 @@ const ProductCard = ({
             </Button>
           </div>
         </div>
-        <div className="p-4">
+        <div className="p-4 h-1/3 flex flex-col justify-between">
           <h3 className="text-lg font-semibold">{name}</h3>
           <div className="flex items-center justify-between mt-2">
             <div className="flex items-center gap-1">
