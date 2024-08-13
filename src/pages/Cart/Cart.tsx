@@ -15,17 +15,17 @@ const CartPage = () => {
 
   const calculateTotalPrice = (): number => {
     return cartProducts.reduce((total: number, product: IProduct) => {
-      const price = product.attributes.price;
+      const price = product.price;
       const quantity = product.quantity ?? 1;
       return total + price * quantity;
     }, 0);
   };
 
   const handleQuantityChange = (
-    productId: number,
+    productId: string,
     action: "increase" | "decrease"
   ): void => {
-    const product = cartProducts.find((prod) => prod.id === productId);
+    const product = cartProducts.find((prod) => prod._id === productId);
     if (product) {
       const newQuantity =
         action === "increase"
@@ -47,14 +47,11 @@ const CartPage = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {cartProducts.length > 0 ? (
             cartProducts.map((product) => (
-              <div key={product.id} className="bg-muted rounded-lg p-4">
+              <div key={product._id} className="bg-muted rounded-lg p-4">
                 <div className="flex items-center gap-4">
                   <img
-                    src={
-                      product.attributes.thumbnail?.data.attributes.url ||
-                      "/placeholder.svg"
-                    }
-                    alt={product.attributes.title || "Product Image"}
+                    src={product.imageCover || "/placeholder.svg"}
+                    alt={product.title || "Product Image"}
                     width={80}
                     height={80}
                     className="rounded-lg"
@@ -62,17 +59,17 @@ const CartPage = () => {
                   />
                   <div className="flex-1">
                     <h3 className="text-lg font-semibold">
-                      {product.attributes.title || "Product Name"}
+                      {product.title || "Product Name"}
                     </h3>
                     <p className="text-muted-foreground">
-                      ${product.attributes.price.toFixed(2)}
+                      ${product.price.toFixed(2)}
                     </p>
                     <p className="text-sm">Quantity: {product.quantity || 1}</p>
                   </div>
                   <div className="ml-auto flex items-center">
                     <Button
                       onClick={() =>
-                        handleQuantityChange(product.id, "decrease")
+                        handleQuantityChange(product._id, "decrease")
                       }
                       variant="ghost"
                       size="sm"
@@ -81,7 +78,7 @@ const CartPage = () => {
                     </Button>
                     <Button
                       onClick={() =>
-                        handleQuantityChange(product.id, "increase")
+                        handleQuantityChange(product._id, "increase")
                       }
                       variant="ghost"
                       size="sm"
@@ -94,9 +91,7 @@ const CartPage = () => {
                       onClick={() => dispatch(removeFromCart(product))}
                     >
                       <XIcon className="h-5 w-5" />
-                      <span className="sr-only">
-                        Remove {product.attributes.title}
-                      </span>
+                      <span className="sr-only">Remove {product.title}</span>
                     </Button>
                   </div>
                 </div>

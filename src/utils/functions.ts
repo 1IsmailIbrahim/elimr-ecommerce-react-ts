@@ -5,12 +5,12 @@ export const addItemToCart = (
   selectedProduct: IProduct
 ) => {
   const exists = cartProducts.find(
-    (item: IProduct) => item.id === selectedProduct.id
+    (item: IProduct) => item._id === selectedProduct._id
   );
 
   if (exists) {
     return cartProducts.map((item: IProduct) =>
-      item.id === selectedProduct.id
+      item._id === selectedProduct._id
         ? { ...item, quantity: (item.quantity ?? 0) + 1 }
         : item
     );
@@ -25,13 +25,15 @@ export const removeItemFromCart = (
 ) => {
   if (selectedProduct.quantity && selectedProduct.quantity > 1) {
     return cartItems.map((item: IProduct) =>
-      item.id === selectedProduct.id
+      item._id === selectedProduct._id
         ? { ...item, quantity: (item.quantity ?? 0) - 1 }
         : item
     );
   }
   if (selectedProduct.quantity === 1) {
-    return cartItems.filter((item: IProduct) => item.id !== selectedProduct.id);
+    return cartItems.filter(
+      (item: IProduct) => item._id !== selectedProduct._id
+    );
   }
   return cartItems;
 };
