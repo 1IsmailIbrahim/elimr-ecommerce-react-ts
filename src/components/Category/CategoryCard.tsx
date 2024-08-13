@@ -1,6 +1,12 @@
 import { Link } from "react-router-dom";
 
 const CategoryCard = ({ name, image }: { name: string; image: string }) => {
+  // Split the name into words
+  const words = name.split(" ");
+
+  // Determine which name to display
+  const displayName = words.length > 1 ? words[0] : name;
+
   return (
     <div className="relative group grid [grid-template-areas:stack] overflow-hidden rounded-full">
       <Link to="#" className="absolute inset-0 z-10">
@@ -15,7 +21,7 @@ const CategoryCard = ({ name, image }: { name: string; image: string }) => {
       />
       <div className="flex-1 [grid-area:stack] bg-black/70 group-hover:opacity-90 transition-opacity text-white p-4 justify-end flex flex-col gap-2">
         <h3 className="font-semibold text-base tracking-tight text-center">
-          {name}
+          {displayName}
         </h3>
       </div>
     </div>

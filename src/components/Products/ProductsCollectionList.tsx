@@ -1,56 +1,49 @@
 import ProductCard from "./ProductCard";
 import SubTitle from "../utils/SubTitle";
+import { IProduct } from "@/interfaces";
+import { useGetProductListQuery } from "@/app/services/productsApiSlice";
 
 const ProductsCollectionList = ({ title }: { title: string }) => {
-  const bestSellingProducts = [
-    {
-      id: 1,
-      name: "Cozy Cashmere Sweater",
-      originalPrice: 99.99,
-      discountedPrice: 79.99,
-      rating: 4.8,
-      imageUrl: "/src/assets/about-1.jpeg",
-    },
-    {
-      id: 2,
-      name: "Sleek Leather Backpack",
-      originalPrice: 149.99,
-      discountedPrice: 119.99,
-      rating: 4.6,
-      imageUrl: "/src/assets/about-1.jpeg",
-    },
-    {
-      id: 3,
-      name: "Stylish Sunglasses",
-      originalPrice: 59.99,
-      discountedPrice: 39.99,
-      rating: 4.7,
-      imageUrl: "/src/assets/about-1.jpeg",
-    },
-    {
-      id: 4,
-      name: "Plush Memory Foam Pillow",
-      originalPrice: 49.99,
-      discountedPrice: 39.99,
-      rating: 4.9,
-      imageUrl: "/src/assets/about-1.jpeg",
-    },
-  ];
+  const {
+    data: productsData,
+    isLoading,
+    error,
+  } = useGetProductListQuery({
+    limit: 4, // Limit to 4 products
+    page: 1,
+  });
+
+  // Check if productsData is defined and extract products array
+  const products: IProduct[] = productsData?.data ?? [];
+
+  // Display loading or error messages if necessary
+  if (isLoading) return <p>Loading...</p>;
+  if (error) return <p>There was an error loading the products.</p>;
 
   return (
-    <section className="bg-background py-8 lg:py-10">
+    <section className="container bg-background py-8 lg:py-10">
       <div className="">
         <SubTitle title={title} btn="View More" />
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {bestSellingProducts.map((product) => (
+          {products.map((product) => (
             <ProductCard
-              key={product.id}
-              id={product.id}
-              name={product.name}
-              originalPrice={product.originalPrice}
-              discountedPrice={product.discountedPrice}
-              rating={product.rating}
-              imageUrl={product.imageUrl}
+              key={product._id} // Assuming _id is the unique identifier from the API
+              _id={product._id}
+              title={product.title}
+              price={product.price}
+              priceAfterDiscount={product.priceAfterDiscount}
+              ratingsQuantity={product.ratingsQuantity} // Assuming you have a rating field
+              imageCover={product.imageCover} // Adjust this field based on the API response
+              slug={""}
+              description={""}
+              quantity={0}
+              sold={0}
+              availableColors={[]}
+              images={[]}
+              category={""}
+              subcategory={[]}
+              reviews={[]}
+              brand={""}
             />
           ))}
         </div>

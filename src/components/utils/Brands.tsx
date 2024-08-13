@@ -1,6 +1,7 @@
-import { useTheme } from "@/providers/theme-provider";
 import { Link } from "react-router-dom";
 import SubTitle from "./SubTitle";
+import { useGetBrandListQuery } from "@/app/services/brandsApiSlice";
+import { IBrand } from "@/interfaces";
 
 const BrandsItem = ({ image }: { image: string }) => (
   <div className="relative group grid overflow-hidden">
@@ -12,27 +13,23 @@ const BrandsItem = ({ image }: { image: string }) => (
 );
 
 const Brands = () => {
-  const { theme } = useTheme();
+  const { data, isLoading, error } = useGetBrandListQuery({
+    limit: 50,
+    page: 1,
+  });
 
-  const brandsImages = [
-    "/src/assets/brands/cannon.png",
-    "/src/assets/brands/apple.png",
-    "/src/assets/brands/huawei.png",
-    "/src/assets/brands/Xiaomi.png",
-    theme === "dark"
-      ? "/src/assets/brands/polo-white.png"
-      : "/src/assets/brands/polo.png",
-  ];
+  if (isLoading) return <p>Loading...</p>;
+  if (error) return <p>Error loading brands</p>;
 
   return (
     <div className="w-full py-8 lg:py-10">
       <section className="w-full">
         <SubTitle title="Brands" btn="View More" />
       </section>
-      <section className="w-full py-8 ">
+      <section className="w-full py-8">
         <div className="container grid grid-cols-1 gap-4 px-4 sm:grid-cols-2 md:grid-cols-3 md:gap-6 lg:grid-cols-5 lg:gap-8">
-          {brandsImages.map((image, index) => (
-            <BrandsItem key={index} image={image} />
+          {data?.data.map((brand: IBrand) => (
+            <BrandsItem key={brand._id} image={brand.image} />
           ))}
         </div>
       </section>

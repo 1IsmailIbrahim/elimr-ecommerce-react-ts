@@ -4,7 +4,7 @@ import Brands from "@/components/utils/Brands";
 import CustomCarousel from "@/components/utils/Carousel";
 import Categories from "@/components/Category/Categories";
 
-export const HomePage = () => {
+const HomePage = () => {
   return (
     <>
       <CustomCarousel />
@@ -18,3 +18,4 @@ export const HomePage = () => {
     </>
   );
 };
+export default HomePage;

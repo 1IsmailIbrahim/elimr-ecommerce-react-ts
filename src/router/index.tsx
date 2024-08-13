@@ -1,7 +1,7 @@
 import CartPage from "@/pages/Cart/Cart";
 import Dashboard from "@/pages/Dashboard";
 import AdminLayout from "@/pages/Dashboard/AdminLayout";
-import { HomePage } from "@/pages/Home";
+import HomePage from "@/pages";
 import RootLayout from "@/pages/Layout";
 import PageNotFound from "@/pages/PageNotFound";
 import ProductPage from "@/pages/Products/Product";
@@ -20,7 +20,7 @@ const router = createBrowserRouter(
         <Route index element={<HomePage />} />
         <Route path="products" element={<ProductPage />} />
         <Route path="cart" element={<CartPage />} />
-        <Route path="product-info" element={<ProductPageInfo />} />
+        <Route path="product/:id" element={<ProductPageInfo />} />
         <Route path="profile" element={<UserProfile />} />
       </Route>
       <Route path="/dashboard" element={<AdminLayout />}>
