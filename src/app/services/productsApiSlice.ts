@@ -11,7 +11,7 @@ export const productsApiSlice = createApi({
   }),
   endpoints: (builder) => ({
     getProductList: builder.query<
-      { data: IProduct[] },
+      { data: IProduct[]; total: number },
       { limit: number; page: number }
     >({
       query: (arg) => {

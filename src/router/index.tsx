@@ -1,6 +1,5 @@
 import CartPage from "@/pages/Cart/Cart";
 import Dashboard from "@/pages/Dashboard";
-import AdminLayout from "@/pages/Dashboard/AdminLayout";
 import HomePage from "@/pages";
 import RootLayout from "@/pages/Layout";
 import PageNotFound from "@/pages/PageNotFound";
@@ -23,9 +22,8 @@ const router = createBrowserRouter(
         <Route path="product/:id" element={<ProductPageInfo />} />
         <Route path="profile" element={<UserProfile />} />
       </Route>
-      <Route path="/dashboard" element={<AdminLayout />}>
-        <Route index element={<Dashboard />} />
-      </Route>
+      <Route path="/dashboard" element={<Dashboard />} />
+
       {/* Page Not Found */}
       <Route path="*" element={<PageNotFound />} />
     </>

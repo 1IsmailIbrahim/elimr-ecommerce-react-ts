@@ -9,8 +9,11 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Slider } from "@/components/ui/slider";
 import ProductCard from "@/components/Products/ProductCard";
-import { IProduct } from "@/interfaces";
+import { IBrand, ICategory, IProduct } from "@/interfaces";
 import { useGetProductListQuery } from "@/app/services/productsApiSlice";
+import { useGetBrandListQuery } from "@/app/services/brandsApiSlice";
+import { useGetCategoryListQuery } from "@/app/services/categoriesApiSlice";
+import { filterProductsByFilters } from "@/utils/functions";
 
 interface Filters {
   category: string[];
@@ -27,50 +30,47 @@ const ProductPage = () => {
 
   const {
     data: productsData,
-    isLoading,
-    error,
-  } = useGetProductListQuery({
-    limit: 100,
-    page: 1,
-  });
+    isLoading: loadingProducts,
+    error: errorProducts,
+  } = useGetProductListQuery({ limit: 100, page: 1 });
+
+  const {
+    data: categoriesData,
+    isLoading: loadingCategories,
+    error: errorCategories,
+  } = useGetCategoryListQuery({ limit: 100, page: 1 });
+
+  const {
+    data: brandsData,
+    isLoading: loadingBrands,
+    error: errorBrands,
+  } = useGetBrandListQuery({ limit: 100, page: 1 });
 
   // Check if productsData is defined and is an array
   const products: IProduct[] = productsData ? productsData.data : [];
 
-  // Filter products based on selected filters
-  const filteredProducts = products.filter((product) => {
-    if (
-      selectedFilters.category.length > 0 &&
-      !selectedFilters.category.includes(product.category)
-    ) {
-      return false;
-    }
-    if (
-      selectedFilters.brand.length > 0 &&
-      !selectedFilters.brand.includes(product.subcategory[0])
-    ) {
-      return false;
-    }
-    if (
-      product.price < selectedFilters.priceRange[0] ||
-      product.price > selectedFilters.priceRange[1]
-    ) {
-      return false;
-    }
-    return true;
-  });
-
   // Handle loading and error states
-  if (isLoading)
+  if (loadingProducts || loadingCategories || loadingBrands) {
     return (
       <div className="container min-h-[calc(100vh-189px)]">Loading...</div>
     );
-  if (error)
+  }
+
+  if (errorProducts || errorCategories || errorBrands) {
     return (
       <div className="container min-h-[calc(100vh-189px)]">
-        Error loading product data.
+        Error loading data.
       </div>
     );
+  }
+
+  // filter products
+  const filteredProducts = filterProductsByFilters(
+    products,
+    selectedFilters,
+    categoriesData?.data || [],
+    brandsData?.data || []
+  );
 
   const handleFilterChange = (
     type: keyof Filters,
@@ -110,21 +110,19 @@ const ProductPage = () => {
               </AccordionTrigger>
               <AccordionContent>
                 <div className="grid gap-2">
-                  {["Accessories", "Decor", "Furniture", "Lighting"].map(
-                    (category) => (
-                      <Label
-                        key={category}
-                        className="flex items-center gap-2 font-normal"
-                      >
-                        <Checkbox
-                          onCheckedChange={() =>
-                            handleFilterChange("category", category)
-                          }
-                        />
-                        {category}
-                      </Label>
-                    )
-                  )}
+                  {categoriesData?.data.map((category: ICategory) => (
+                    <Label
+                      key={category._id}
+                      className="flex items-center gap-2 font-normal"
+                    >
+                      <Checkbox
+                        onCheckedChange={() =>
+                          handleFilterChange("category", category._id)
+                        }
+                      />
+                      {category.name}
+                    </Label>
+                  ))}
                 </div>
               </AccordionContent>
             </AccordionItem>
@@ -134,17 +132,17 @@ const ProductPage = () => {
               <AccordionTrigger className="text-base">Brand</AccordionTrigger>
               <AccordionContent>
                 <div className="grid gap-2">
-                  {["Acme", "Artisan", "Ergo", "Glow"].map((brand) => (
+                  {brandsData?.data.map((brand: IBrand) => (
                     <Label
-                      key={brand}
+                      key={brand._id}
                       className="flex items-center gap-2 font-normal"
                     >
                       <Checkbox
                         onCheckedChange={() =>
-                          handleFilterChange("brand", brand)
+                          handleFilterChange("brand", brand._id)
                         }
                       />
-                      {brand}
+                      {brand.name}
                     </Label>
                   ))}
                 </div>
