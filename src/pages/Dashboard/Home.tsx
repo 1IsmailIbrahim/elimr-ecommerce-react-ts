@@ -9,16 +9,8 @@ import {
   DropdownMenuItem,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-} from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import {
-  Home,
   LineChart,
   Package,
   Package2,
@@ -30,13 +22,13 @@ import ModeToggle from "@/components/utils/mode-toggle";
 import DashboardOrders from "./Orders";
 import DashboardProducts from "./Products";
 import DashboardCustomers from "./Customers";
-import DashboardAnalytics from "./Analytics";
 
 const Dashboard = () => {
-  const [activePage, setActivePage] = useState("dashboard");
+  const [activePage, setActivePage] = useState("products"); // Set initial active page to products
   const handlePageChange = (page: SetStateAction<string>) => {
     setActivePage(page);
   };
+
   return (
     <div className="grid min-h-screen w-full overflow-hidden lg:grid-cols-[280px_1fr]">
       <div className="hidden border-r lg:block">
@@ -52,14 +44,14 @@ const Dashboard = () => {
               <Link
                 to="#"
                 className={`flex items-center gap-3 rounded-lg px-3 py-2 transition-all ${
-                  activePage === "dashboard"
+                  activePage === "products"
                     ? "bg-muted text-primary"
                     : "text-muted-foreground hover:text-primary"
                 }`}
-                onClick={() => handlePageChange("dashboard")}
+                onClick={() => handlePageChange("products")}
               >
-                <Home className="h-4 w-4" />
-                Dashboard
+                <Package className="h-4 w-4" />
+                Products
               </Link>
               <Link
                 to="#"
@@ -75,18 +67,6 @@ const Dashboard = () => {
                 <Badge className="ml-auto flex h-6 w-6 shrink-0 items-center justify-center rounded-full">
                   12
                 </Badge>
-              </Link>
-              <Link
-                to="#"
-                className={`flex items-center gap-3 rounded-lg px-3 py-2 transition-all ${
-                  activePage === "products"
-                    ? "bg-muted text-primary"
-                    : "text-muted-foreground hover:text-primary"
-                }`}
-                onClick={() => handlePageChange("products")}
-              >
-                <Package className="h-4 w-4" />
-                Products
               </Link>
               <Link
                 to="#"
@@ -124,9 +104,7 @@ const Dashboard = () => {
           </Link>
           <div className="flex-1">
             <h1 className="font-semibold text-lg">
-              {activePage === "dashboard"
-                ? "Dashboard"
-                : activePage === "orders"
+              {activePage === "orders"
                 ? "Recent Orders"
                 : activePage === "products"
                 ? "Products"
@@ -158,25 +136,9 @@ const Dashboard = () => {
             </DropdownMenu>
           </div>
         </header>
-        {activePage === "dashboard" && (
-          <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-6">
-            <div className="border shadow-sm rounded-lg p-2">
-              <Card x-chunk="dashboard-06-chunk-0">
-                <CardHeader>
-                  <CardTitle>Dashboard</CardTitle>
-                  <CardDescription>
-                    Manage your business and view performance metrics.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent />
-              </Card>
-            </div>
-          </main>
-        )}
         {activePage === "orders" && <DashboardOrders />}
         {activePage === "products" && <DashboardProducts />}
         {activePage === "customers" && <DashboardCustomers />}
-        {activePage === "analytics" && <DashboardAnalytics />}
       </div>
     </div>
   );

@@ -10,7 +10,7 @@ import {
   createBrowserRouter,
   createRoutesFromElements,
 } from "react-router-dom";
-import Dashboard from "../pages/Dashboard";
+import Dashboard from "@/pages/Dashboard/Home";
 const router = createBrowserRouter(
   createRoutesFromElements(
     <>

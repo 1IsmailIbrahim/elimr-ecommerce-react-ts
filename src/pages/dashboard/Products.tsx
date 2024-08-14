@@ -54,9 +54,6 @@ export default function DashboardProducts() {
 
   return (
     <div className="w-full max-w-6xl mx-auto px-4 py-8">
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold">Products</h1>
-      </div>
       <div className="border rounded-lg overflow-hidden">
         <Table>
           <TableHeader>
