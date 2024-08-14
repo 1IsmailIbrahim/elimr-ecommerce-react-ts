@@ -10,7 +10,6 @@ import {
   createBrowserRouter,
   createRoutesFromElements,
 } from "react-router-dom";
-import Dashboard from "@/pages/Dashboard/Home";
 const router = createBrowserRouter(
   createRoutesFromElements(
     <>
@@ -22,8 +21,6 @@ const router = createBrowserRouter(
         <Route path="product/:id" element={<ProductPageInfo />} />
         <Route path="profile" element={<UserProfile />} />
       </Route>
-      <Route path="/dashboard" element={<Dashboard />} />
-
       {/* Page Not Found */}
       <Route path="*" element={<PageNotFound />} />
     </>
