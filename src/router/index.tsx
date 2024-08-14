@@ -1,5 +1,4 @@
 import CartPage from "@/pages/Cart/Cart";
-import Dashboard from "@/pages/Dashboard";
 import HomePage from "@/pages";
 import RootLayout from "@/pages/Layout";
 import PageNotFound from "@/pages/PageNotFound";
@@ -11,6 +10,7 @@ import {
   createBrowserRouter,
   createRoutesFromElements,
 } from "react-router-dom";
+import Dashboard from "../pages/Dashboard";
 const router = createBrowserRouter(
   createRoutesFromElements(
     <>
