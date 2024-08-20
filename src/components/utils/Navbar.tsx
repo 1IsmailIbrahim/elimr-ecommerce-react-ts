@@ -15,14 +15,29 @@ import {
   Menu,
   User,
   LogOut,
+  LogIn,
 } from "lucide-react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import ModeToggle from "./mode-toggle";
-import Search from "./Search"; // Import your Search component
+import Search from "./Search";
 
 const Navbar = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [isSearchOpen, setIsSearchOpen] = useState(false); // State to control search dialog
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [hasToken, setHasToken] = useState(false);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    setHasToken(!!token);
+  }, []);
+
+  const handleSignOut = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    setHasToken(false);
+    navigate("/login");
+  };
 
   const closeDropdown = () => {
     setIsDropdownOpen(false);
@@ -60,7 +75,7 @@ const Navbar = () => {
               open={isDropdownOpen}
               onOpenChange={setIsDropdownOpen}
             >
-              <DropdownMenuTrigger className="" asChild>
+              <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" className="rounded-full">
                   <Menu className="h-6 w-6" />
                   <span className="sr-only">Toggle menu</span>
@@ -71,27 +86,39 @@ const Navbar = () => {
                 className="w-[90vw] max-w-xs p-4 rounded-lg"
               >
                 <DropdownMenuSeparator />
-                {/* Other Buttons */}
                 <DropdownMenuItem className="py-2">
                   <Button
                     variant="ghost"
                     size="icon"
                     className="w-full justify-start text-lg font-medium"
-                    onClick={() => setIsSearchOpen(true)} // Open the search dialog
+                    onClick={() => setIsSearchOpen(true)}
                   >
                     <SearchIcon className="h-5 w-5" />
                     <span className="ml-2">Search</span>
                   </Button>
                 </DropdownMenuItem>
+                {/* Conditionally render Cart or Register icon */}
                 <DropdownMenuItem className="py-2">
-                  <Link to="/cart" className="w-full">
+                  <Link
+                    to={hasToken ? "/cart" : "/register"}
+                    className="w-full"
+                  >
                     <Button
                       variant="ghost"
                       size="icon"
                       className="w-full justify-start text-lg font-medium"
                     >
-                      <ShoppingCart className="h-5 w-5" />
-                      <span className="ml-2">Cart</span>
+                      {hasToken ? (
+                        <>
+                          <ShoppingCart className="h-5 w-5" />
+                          <span className="ml-2">Cart</span>
+                        </>
+                      ) : (
+                        <>
+                          <LogIn className="h-5 w-5" />
+                          <span className="ml-2">Register</span>
+                        </>
+                      )}
                     </Button>
                   </Link>
                 </DropdownMenuItem>
@@ -111,6 +138,7 @@ const Navbar = () => {
                     variant="ghost"
                     size="icon"
                     className="w-full justify-start text-lg font-medium"
+                    onClick={handleSignOut}
                   >
                     <LogOut className="h-5 w-5" />
                     <span className="ml-2">Sign out</span>
@@ -124,19 +152,23 @@ const Navbar = () => {
             variant="ghost"
             size="icon"
             className="hidden md:flex rounded-full"
-            onClick={() => setIsSearchOpen(true)} // Open the search dialog
+            onClick={() => setIsSearchOpen(true)}
           >
             <SearchIcon className="h-5 w-5" />
             <span className="sr-only">Search</span>
           </Button>
-          <Link to="/cart">
+          <Link to={hasToken ? "/cart" : "/register"}>
             <Button
               variant="ghost"
               size="icon"
               className="hidden md:flex rounded-full"
             >
-              <ShoppingCart className="h-5 w-5" />
-              <span className="sr-only">Cart</span>
+              {hasToken ? (
+                <ShoppingCart className="h-5 w-5" />
+              ) : (
+                <LogIn className="h-5 w-5" />
+              )}
+              <span className="sr-only">{hasToken ? "Cart" : "Register"}</span>
             </Button>
           </Link>
           <ModeToggle />
@@ -169,10 +201,15 @@ const Navbar = () => {
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem>
-                <NavLink to="/signout" className="flex items-center gap-2">
-                  <div className="h-4 w-4" />
-                  <span>Sign out</span>
-                </NavLink>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="w-full justify-center font-medium"
+                  onClick={handleSignOut}
+                >
+                  <LogOut className="h-4 w-4" />
+                  <span className="ml-2">Sign out</span>
+                </Button>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>

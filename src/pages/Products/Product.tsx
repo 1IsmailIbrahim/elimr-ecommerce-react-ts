@@ -98,9 +98,9 @@ const ProductPage = () => {
 
   return (
     <div className="w-full min-h-[calc(100vh-(189px))]">
-      <div className="container grid md:grid-cols-[280px_1fr] gap-8 p-4 md:p-8">
+      <div className="container grid md:grid-cols-[280px_1fr] gap-4 lg:gap-8 p-4 md:p-8">
         {/* Filters Section */}
-        <div className="rounded-lg p-4 md:p-6">
+        <div className="rounded-lg p-2 md:p-6">
           <h2 className="text-xl font-bold mb-4">Filters</h2>
           <Accordion type="single" collapsible>
             {/* Categories */}
@@ -183,7 +183,7 @@ const ProductPage = () => {
         </div>
 
         {/* Products Section */}
-        <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 ">
+        <div className="grid gap-4 lg:gap-8 sm:grid-cols-2 md:grid-cols-2 xl:grid-cols-3 ">
           {filteredProducts.map((product) => (
             <ProductCard key={product._id} {...product} />
           ))}

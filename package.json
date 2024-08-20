@@ -19,11 +19,13 @@
     "@radix-ui/react-separator": "^1.1.0",
     "@radix-ui/react-slider": "^1.2.0",
     "@radix-ui/react-slot": "^1.1.0",
+    "@radix-ui/react-toast": "^1.2.1",
     "@reduxjs/toolkit": "^2.2.7",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.1",
     "embla-carousel-autoplay": "^8.1.8",
     "embla-carousel-react": "^8.1.8",
+    "formik": "^2.4.6",
     "localforage": "^1.10.0",
     "lucide-react": "^0.412.0",
     "match-sorter": "^6.3.4",
@@ -34,7 +36,8 @@
     "sort-by": "^0.0.2",
     "tailwind-merge": "^2.4.0",
     "tailwindcss-animate": "^1.0.7",
-    "universal-cookie": "^7.2.0"
+    "universal-cookie": "^7.2.0",
+    "yup": "^1.4.0"
   },
   "devDependencies": {
     "@types/node": "^20.14.11",

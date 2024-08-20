@@ -1,6 +1,6 @@
 import Banner from "@/components/utils/Banner";
 import ProductsCollectionList from "@/components/Products/ProductsCollectionList";
-import Brands from "@/components/utils/Brands";
+import BrandsFeatured from "@/components/utils/BrandsFeatured";
 import CustomCarousel from "@/components/utils/Carousel";
 import Categories from "@/components/Category/Categories";
 
@@ -13,7 +13,7 @@ const HomePage = () => {
         <ProductsCollectionList title="Best Product" />
         <Banner />
         <ProductsCollectionList title="Latest fashion" />
-        <Brands />
+        <BrandsFeatured />
       </div>
     </>
   );

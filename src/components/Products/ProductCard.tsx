@@ -7,7 +7,7 @@ const ProductCard = ({
   _id,
   title,
   price,
-  ratingsQuantity,
+  ratingsAverage,
   imageCover,
   priceAfterDiscount,
 }: IProduct) => {
@@ -21,7 +21,7 @@ const ProductCard = ({
           <img
             src={imageCover}
             alt={title}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-contain"
           />
           <div className="absolute top-4 right-4">
             <Button
@@ -39,9 +39,7 @@ const ProductCard = ({
           <div className="flex items-center justify-between mt-2">
             <div className="flex items-center gap-1">
               <StarIcon className="w-5 h-5 fill-primary" />
-              <span className="text-sm text-muted-foreground">
-                {ratingsQuantity}
-              </span>
+              <span className="text-sm text-muted-foreground">{ratingsAverage}</span>
             </div>
             <div className="flex flex-col items-end">
               {!priceAfterDiscount ? (

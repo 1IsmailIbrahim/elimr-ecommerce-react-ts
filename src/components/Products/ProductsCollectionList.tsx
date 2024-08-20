@@ -9,7 +9,7 @@ const ProductsCollectionList = ({ title }: { title: string }) => {
     isLoading,
     error,
   } = useGetProductListQuery({
-    limit: 4, // Limit to 4 products
+    limit: 4,
     page: 1,
   });
 
@@ -24,27 +24,9 @@ const ProductsCollectionList = ({ title }: { title: string }) => {
     <section className="container bg-background py-8 lg:py-10">
       <div className="">
         <SubTitle title={title} btn="View More" />
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div className="grid gap-4 lg:gap-8 sm:grid-cols-2 md:grid-cols-2 xl:grid-cols-4">
           {products.map((product) => (
-            <ProductCard
-              key={product._id} // Assuming _id is the unique identifier from the API
-              _id={product._id}
-              title={product.title}
-              price={product.price}
-              priceAfterDiscount={product.priceAfterDiscount}
-              ratingsQuantity={product.ratingsQuantity} // Assuming you have a rating field
-              imageCover={product.imageCover} // Adjust this field based on the API response
-              slug={""}
-              description={""}
-              quantity={0}
-              sold={0}
-              availableColors={[]}
-              images={[]}
-              category={""}
-              subcategory={[]}
-              reviews={[]}
-              brand={""}
-            />
+            <ProductCard key={product._id} {...product} />
           ))}
         </div>
       </div>

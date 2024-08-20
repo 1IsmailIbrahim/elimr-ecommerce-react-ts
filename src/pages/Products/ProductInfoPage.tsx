@@ -1,11 +1,22 @@
-import { Star } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 import { Button } from "../../components/ui/button";
 import { Badge } from "../../components/ui/badge";
-import { useState } from "react";
 import ProductsCollectionList from "../../components/Products/ProductsCollectionList";
 import { IProduct } from "@/interfaces";
 import { useGetProductQuery } from "@/app/services/productsApiSlice";
-import { useParams } from "react-router-dom"; // Import useParams
+import { useGetBrandListQuery } from "@/app/services/brandsApiSlice";
+import { useGetCategoryListQuery } from "@/app/services/categoriesApiSlice";
+import StarRating from "@/components/utils/StarRating";
+import CustomerReviews from "@/components/utils/CustomerReviews";
+import { useAddProductToCartMutation } from "@/app/services/cartApiSlice";
+import { useToast } from "@/components/ui/use-toast";
+import Spinner from "@/components/utils/Spinner";
+
+// Define a User type
+interface User {
+  role: string;
+}
 
 const ProductImage = ({
   src,
@@ -19,19 +30,51 @@ const ProductImage = ({
   <img
     src={src}
     alt={alt}
-    className="aspect-[2/3] object-cover border rounded-lg overflow-hidden cursor-pointer"
+    className="aspect-[2/3] object-contain border rounded-lg overflow-hidden cursor-pointer"
     onClick={onClick}
   />
 );
 
 const ProductPageInfo = () => {
-  const { id } = useParams<{ id: string }>(); // Get the product ID from URL parameters
+  const { id } = useParams<{ id: string }>();
+  const [addToCart, { isLoading: cartLoading }] = useAddProductToCartMutation();
+  const { toast } = useToast();
+
   const productId = id as string;
-  console.log({ id: productId });
   const { data, error, isLoading } = useGetProductQuery({ id: productId });
   const [mainImage, setMainImage] = useState<string>("");
+  const [indexColor, setIndexColor] = useState<number>(0);
+  const [user, setUser] = useState<User | null>(null);
 
-  // Handle loading and error states
+  // Fetch category and brand data
+  const { data: categoryData } = useGetCategoryListQuery({
+    limit: 10,
+    page: 1,
+  });
+  const { data: brandData } = useGetBrandListQuery({
+    limit: 50,
+    page: 1,
+  });
+
+  useEffect(() => {
+    const storedUser = localStorage.getItem("user");
+    if (storedUser) {
+      try {
+        const parsedUser: User = JSON.parse(storedUser);
+        setUser(parsedUser);
+      } catch (error) {
+        console.error("Failed to parse user data:", error);
+        setUser(null);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    if (data) {
+      setMainImage(data.data.imageCover);
+    }
+  }, [data]);
+
   if (isLoading)
     return (
       <div className="container min-h-[calc(100vh-189px)]">Loading...</div>
@@ -43,24 +86,61 @@ const ProductPageInfo = () => {
       </div>
     );
 
-  // Check if data is available and update state with the main image
   if (data) {
     const product: IProduct = data.data;
     const productImages = product.images;
 
-    // Set the main image once the data is loaded
-    if (!mainImage) {
-      setMainImage(product.imageCover);
-    }
+    const getBrandNameById = (id: string) => {
+      const brand = brandData?.data.find((b) => b._id === id);
+      return brand ? brand.name : "Unknown Brand";
+    };
+
+    const getCategoryNameById = (id: string) => {
+      const category = categoryData?.data.find((c) => c._id === id);
+      return category ? category.name : "Unknown Category";
+    };
+
+    const addToCartHandler = async () => {
+      if (!user) {
+        console.error("At first login please");
+        return;
+      }
+      if (product.availableColors && product.availableColors.length > 0) {
+        if (indexColor === null) {
+          toast({
+            title: "Please choose the color of product",
+            variant: "destructive",
+          });
+          return;
+        }
+      }
+      const result = await addToCart({
+        _id: product._id,
+        color: product.availableColors
+          ? product.availableColors[indexColor]
+          : "",
+      });
+      if (result.error) {
+        toast({
+          title: "There was an error, please try again",
+          variant: "destructive",
+        });
+      } else {
+        toast({
+          title: "Product added successfully",
+          variant: "default",
+        });
+      }
+    };
 
     return (
       <>
-        <div className="grid md:grid-cols-2 gap-6 lg:gap-12 items-start max-w-6xl px-4 mx-auto py-6">
-          <div className="grid md:grid-cols-5 gap-3 items-start">
-            <div className="md:col-span-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-12 items-start max-w-6xl px-4 mx-auto py-6">
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-3 items-start">
+            <div className="col-span-5 md:col-span-4">
               <ProductImage src={mainImage} alt="Main Product Image" />
             </div>
-            <div className="grid gap-3 md:col-span-1">
+            <div className="flex md:grid gap-3 col-span-5 md:col-span-1">
               {productImages?.map((src, index) => (
                 <ProductImage
                   key={index}
@@ -71,32 +151,28 @@ const ProductPageInfo = () => {
               ))}
             </div>
           </div>
-
-          <div className="grid gap-4 md:gap-10 items-start">
-            <div className="grid gap-2">
+          <div className="grid gap-4 md:gap-10 items-start space-y-2">
+            <div className="grid gap-2 space-y-2">
               <Badge variant="outline" className="w-fit">
-                {product.category}
+                {getCategoryNameById(product.category)}
               </Badge>
               <h1 className="font-bold text-3xl lg:text-4xl">
                 {product.title}
               </h1>
-              <div className="flex items-center gap-0.5">
-                {[...Array(3)].map((_, i) => (
-                  <Star key={i} className="w-5 h-5 fill-primary" />
-                ))}
-                {[...Array(2)].map((_, i) => (
-                  <Star
-                    key={i}
-                    className="w-5 h-5 fill-muted stroke-muted-foreground"
+              <div>
+                {product.ratingsAverage !== undefined &&
+                product.ratingsQuantity !== undefined ? (
+                  <StarRating
+                    ratingsAverage={product.ratingsAverage}
+                    ratingsQuantity={product.ratingsQuantity}
                   />
-                ))}
-                <span className="text-muted-foreground ml-2">
-                  {product.ratingsQuantity} reviews
-                </span>
+                ) : (
+                  <p className="font-semibold">No ratings available</p>
+                )}
               </div>
               <div className="flex items-center gap-2">
                 <span className="font-semibold">Brand:</span>
-                <span>{product.brand}</span>
+                <span>{getBrandNameById(product.brand)}</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="font-semibold">Price:</span>
@@ -109,8 +185,19 @@ const ProductPageInfo = () => {
                     {product.availableColors.map((color, index) => (
                       <div
                         key={index}
-                        className="w-8 h-8 rounded-full"
-                        style={{ backgroundColor: color }}
+                        onClick={() => setIndexColor(index)}
+                        className={`w-8 h-8 rounded-full cursor-pointer ${
+                          indexColor === index ? "ring-2 ring-primary" : ""
+                        }`}
+                        style={{
+                          backgroundColor: color,
+                          border:
+                            color === "#FFFFFF"
+                              ? "0.5px solid gray"
+                              : color === "#000000"
+                              ? "0.5px solid gray"
+                              : "none",
+                        }}
                       />
                     ))}
                   </div>
@@ -120,7 +207,7 @@ const ProductPageInfo = () => {
                 <div className="grid gap-2">
                   <span className="font-semibold">Size:</span>
                   <div className="flex items-center gap-2">
-                    {product.sizes?.map((size) => (
+                    {product.sizes.map((size) => (
                       <Button key={size} variant="outline" size="sm">
                         {size}
                       </Button>
@@ -128,22 +215,22 @@ const ProductPageInfo = () => {
                   </div>
                 </div>
               )}
-
-              <div className="grid gap-2">
-                <span className="font-semibold">Quantity:</span>
-                <div className="flex items-center gap-2">
-                  <Button variant="outline" size="sm">
-                    -
+              {user?.role &&
+                user.role !== "admin" &&
+                (product.quantity >= 1 && user.role === "user" ? (
+                  <Button
+                    size="lg"
+                    onClick={addToCartHandler}
+                    disabled={cartLoading}
+                  >
+                    {cartLoading ? <Spinner /> : "Add to cart"}
                   </Button>
-                  <span>1</span>
-                  <Button variant="outline" size="sm">
-                    +
-                  </Button>
-                </div>
-              </div>
-              <Button size="lg">Add to cart</Button>
+                ) : (
+                  <div className="product-cart-remove px-3 py-2 d-inline mx-3">
+                    Out of Stock
+                  </div>
+                ))}
             </div>
-
             <div className="grid gap-4">
               <h2 className="font-bold text-2xl">Product Description</h2>
               <div className="prose">
@@ -152,12 +239,13 @@ const ProductPageInfo = () => {
             </div>
           </div>
         </div>
+        <CustomerReviews id={{ id: productId }} />
         <ProductsCollectionList title="Products you may like" />
       </>
     );
   }
 
-  return null; // Fallback if there's no product data
+  return null;
 };
 
 export default ProductPageInfo;

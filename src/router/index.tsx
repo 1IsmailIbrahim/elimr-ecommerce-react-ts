@@ -10,6 +10,16 @@ import {
   createBrowserRouter,
   createRoutesFromElements,
 } from "react-router-dom";
+import ProtectedRoute from "@/components/auth/ProtectedRoute";
+import LoginPage from "@/pages/Auth/LoginPage";
+import RegisterPage from "@/pages/Auth/RegisterPage";
+
+const storedUser = localStorage.getItem("user");
+const user = storedUser ? JSON.parse(storedUser) : null;
+const token = localStorage.getItem("token") ? true : false;
+const isAdmin = user?.role === "admin";
+const isAuthenticated = !!user;
+
 const router = createBrowserRouter(
   createRoutesFromElements(
     <>
@@ -17,9 +27,28 @@ const router = createBrowserRouter(
       <Route path="/" element={<RootLayout />}>
         <Route index element={<HomePage />} />
         <Route path="products" element={<ProductPage />} />
-        <Route path="cart" element={<CartPage />} />
         <Route path="product/:id" element={<ProductPageInfo />} />
         <Route path="profile" element={<UserProfile />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route
+          path="/login"
+          element={
+            <ProtectedRoute isAllowed={!token} redirectPath="/">
+              <LoginPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/cart"
+          element={
+            <ProtectedRoute
+              isAllowed={isAuthenticated && !isAdmin}
+              redirectPath="/"
+            >
+              <CartPage />
+            </ProtectedRoute>
+          }
+        />
       </Route>
       {/* Page Not Found */}
       <Route path="*" element={<PageNotFound />} />

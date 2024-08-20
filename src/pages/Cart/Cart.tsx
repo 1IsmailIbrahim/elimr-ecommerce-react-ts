@@ -1,104 +1,66 @@
-import { useSelector, useDispatch } from "react-redux";
 import { Button } from "@/components/ui/button";
+import { ChevronLeft, ShoppingCart } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
 import {
-  addToCart,
-  removeFromCart,
-  selectCart,
-} from "@/app/features/cartSlice";
-import { ShoppingCart, XIcon } from "lucide-react";
-import { IProduct } from "@/interfaces";
-import { Link } from "react-router-dom";
+  useClearCartMutation,
+  useGetCartQuery,
+} from "@/app/services/cartApiSlice";
+import CartItem from "@/components/Cart/CartItem";
 
 const CartPage = () => {
-  const dispatch = useDispatch();
-  const { cartProducts } = useSelector(selectCart);
+  const navigate = useNavigate();
+  const { data: cartData, isLoading, isError } = useGetCartQuery();
+  const [clearCart] = useClearCartMutation();
+
+  const cartProducts = cartData?.data?.products || [];
 
   const calculateTotalPrice = (): number => {
-    return cartProducts.reduce((total: number, product: IProduct) => {
+    return cartProducts.reduce((total, product) => {
       const price = product.price;
       const quantity = product.quantity ?? 1;
       return total + price * quantity;
     }, 0);
   };
 
-  const handleQuantityChange = (
-    productId: string,
-    action: "increase" | "decrease"
-  ): void => {
-    const product = cartProducts.find((prod) => prod._id === productId);
-    if (product) {
-      const newQuantity =
-        action === "increase"
-          ? (product.quantity || 0) + 1
-          : (product.quantity || 1) - 1;
+  const goBack = () => navigate(-1);
 
-      if (newQuantity > 0) {
-        dispatch(addToCart({ ...product, quantity: newQuantity }));
-      } else {
-        dispatch(removeFromCart(product));
-      }
-    }
-  };
+  if (isLoading)
+    return (
+      <div className="container min-h-[calc(100vh-189px)]">Loading...</div>
+    );
+  if (isError)
+    return (
+      <div className="container min-h-[calc(100vh-189px)]">
+        Error loading Cart data.
+      </div>
+    );
 
   return (
-    <section className="h-screen container mx-auto py-12 px-4 md:px-6">
-      <div className="bg-background rounded-lg shadow-md p-6">
-        <h2 className="text-2xl font-semibold mb-4">Your Cart</h2>
+    <section className="h-screen container mx-auto space-y-4 py-12 px-4 md:px-6">
+      <Button
+        className="inline-flex items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-primary/80 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+        variant={"outline"}
+        onClick={goBack}
+      >
+        <ChevronLeft className="h-4 w-4" />
+        Back
+      </Button>
+      <div className="bg-background border rounded-lg shadow-md p-6">
+        <div className="flex justify-between">
+          <h2 className="text-2xl font-semibold mb-4">Your Cart</h2>
+          {cartProducts.length > 0 && (
+            <Button variant={"outline"} onClick={() => clearCart()}>
+              Clear All
+            </Button>
+          )}
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {cartProducts.length > 0 ? (
             cartProducts.map((product) => (
-              <div key={product._id} className="bg-muted rounded-lg p-4">
-                <div className="flex items-center gap-4">
-                  <img
-                    src={product.imageCover || "/placeholder.svg"}
-                    alt={product.title || "Product Image"}
-                    width={80}
-                    height={80}
-                    className="rounded-lg"
-                    style={{ aspectRatio: "80/80", objectFit: "cover" }}
-                  />
-                  <div className="flex-1">
-                    <h3 className="text-lg font-semibold">
-                      {product.title || "Product Name"}
-                    </h3>
-                    <p className="text-muted-foreground">
-                      ${product.price.toFixed(2)}
-                    </p>
-                    <p className="text-sm">Quantity: {product.quantity || 1}</p>
-                  </div>
-                  <div className="ml-auto flex items-center">
-                    <Button
-                      onClick={() =>
-                        handleQuantityChange(product._id, "decrease")
-                      }
-                      variant="ghost"
-                      size="sm"
-                    >
-                      -
-                    </Button>
-                    <Button
-                      onClick={() =>
-                        handleQuantityChange(product._id, "increase")
-                      }
-                      variant="ghost"
-                      size="sm"
-                    >
-                      +
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => dispatch(removeFromCart(product))}
-                    >
-                      <XIcon className="h-5 w-5" />
-                      <span className="sr-only">Remove {product.title}</span>
-                    </Button>
-                  </div>
-                </div>
-              </div>
+              <CartItem key={product._id} product={product} />
             ))
           ) : (
-            <div className=" flex flex-col items-center justify-center text-center py-10 px-6">
+            <div className="flex flex-col items-center justify-center text-center py-10 px-6">
               <ShoppingCart className="h-12 w-12 text-green-500" />
               <h2 className="text-2xl font-semibold mt-6 mb-2">
                 Your cart is empty

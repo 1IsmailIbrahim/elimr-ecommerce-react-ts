@@ -8,10 +8,11 @@ import {
 } from "@/components/ui/carousel";
 
 const images = [
-  "/src/assets/about-1.jpeg",
-  "/src/assets/about-2.jpeg",
-  "/src/assets/about-3.jpeg",
-  "/src/assets/application-1.png",
+  "/src/images/carousel-image-1.jpg",
+  "/src/images/carousel-image-2.jpg",
+  "/src/images/carousel-image-3.jpg",
+  "/src/images/carousel-image-4.jpg",
+  "/src/images/carousel-image-5.jpg",
 ];
 
 const clonedImages = [...images, images[0]];
@@ -24,6 +25,10 @@ const CustomCarousel = () => {
   return (
     <div className="flex justify-center w-full">
       <Carousel
+        opts={{
+          align: "start",
+          loop: true,
+        }}
         plugins={[plugin.current]}
         className="w-full"
         onMouseEnter={plugin.current.stop}

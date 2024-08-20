@@ -11,7 +11,7 @@ export const categoriesApiSlice = createApi({
   refetchOnReconnect: true,
   refetchOnMountOrArgChange: true,
   baseQuery: fetchBaseQuery({
-    baseUrl: "https://ecommerce-backend-chi-rose.vercel.app/api/v1",
+    baseUrl: import.meta.env.VITE_SERVER_URL,
   }),
   endpoints: (builder) => ({
     //** GET Categories

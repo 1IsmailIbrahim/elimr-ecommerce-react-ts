@@ -12,9 +12,9 @@ const BrandsItem = ({ image }: { image: string }) => (
   </div>
 );
 
-const Brands = () => {
+const BrandsFeatured = () => {
   const { data, isLoading, error } = useGetBrandListQuery({
-    limit: 50,
+    limit: 5,
     page: 1,
   });
 
@@ -37,4 +37,4 @@ const Brands = () => {
   );
 };
 
-export default Brands;
+export default BrandsFeatured;

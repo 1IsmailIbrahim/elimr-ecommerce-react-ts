@@ -12,11 +12,12 @@ export interface IProduct {
   images: string[];
   category: string;
   subcategory: string[];
-  ratingsQuantity: number;
   reviews: string[];
   sizes?: string[]; // Optional if not provided in response
   colors?: string[]; // Optional if not provided in response
   brand: string;
+  ratingsQuantity: number;
+  ratingsAverage: number;
 }
 
 export interface ICategory {
@@ -50,7 +51,6 @@ export interface IBrand {
   image: string;
 }
 
-// Interfaces for API response
 export interface IPaginationResult {
   currentPage: number;
   numberOfPages: number;
@@ -63,61 +63,47 @@ export interface IGetBrandsResponse {
   data: IBrand[];
 }
 
+export interface IReview {
+  _id: string;
+  review: string;
+  rating: number;
+  user: {
+    _id: string;
+    name: string;
+  };
+  product: string;
+  createdAt: string;
+  updatedAt: string;
+}
 
-// export interface ICategory {
-//   id: number;
-//   attributes: {
-//     title: string;
-//   };
-// }
+export interface IGetReviewListResponse {
+  results: number;
+  paginationResult: {
+    currentPage: number;
+    numberOfPages: number;
+    limit: number;
+  };
+  data: IReview[];
+}
 
-// export interface IThumbnail {
-//   data: {
-//     attributes: {
-//       url: string;
-//     };
-//   };
-// }
+export interface IGetReviewListArgs {
+  limit: number;
+  page: number;
+  productId: string;
+}
 
-// export interface IProductAttributes {
-//   title: string;
-//   description: string;
-//   price: number;
-//   stock?: number;
-//   thumbnail: IThumbnail;
-//   categories: {
-//     data: ICategory[];
-//   };
-// }
+export interface ICartResponse {
+  data: {
+    products: IProduct[];
+  };
+}
 
-// export interface IProduct {
-//   id: number;
-//   attributes: IProductAttributes;
-//   quantity?: number | undefined;
-// }
+export interface IAddToCartRequest {
+  _id: string;
+  color?: string;
+  quantity?: number;
+}
 
-// export interface IProductsResponse {
-//   data: IProduct[];
-//   meta: {
-//     pagination: {
-//       total: number;
-//     };
-//   };
-// }
-
-// export interface ICategoryResponse {
-//   data: ICategory[];
-// }
-
-// export interface IUser {
-//   id: number;
-//   attributes: {
-//     username: string;
-//     email: string;
-//   };
-// }
-
-// export interface IUsersResponse {
-//   data: IUser[];
-//   length: number;
-// }
+export interface IUpdateQuantityBody {
+  quantity: number;
+}
