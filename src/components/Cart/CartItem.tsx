@@ -1,75 +1,109 @@
-import React from "react";
-import { IProduct } from "@/interfaces";
-import { useAddProductToCartMutation, useRemoveProductFromCartMutation } from "@/app/services/cartApiSlice";
+import React, { useState } from "react";
+import { ICartProduct } from "@/interfaces";
+import {
+  useRemoveProductFromCartMutation,
+  useUpdateQuantityMutation,
+} from "@/app/services/cartApiSlice";
+import { Button } from "@/components/ui/button";
+import { Trash } from "lucide-react";
+import { Input } from "../ui/input";
+import { useToast } from "../ui/use-toast";
+import Spinner from "../utils/Spinner";
 
 interface CartItemProps {
-  product: IProduct;
+  product: ICartProduct;
 }
 
 const CartItem: React.FC<CartItemProps> = ({ product }) => {
-  const [removeProductFromCart] = useRemoveProductFromCartMutation();
-  const [addProductToCart] = useAddProductToCartMutation();
+  const [quantity, setQuantity] = useState<number>(product.count || 1);
 
-  const handleQuantityChange = (quantity: number) => {
-    if (quantity <= 0) {
-      removeProductFromCart(product._id);
+  const [removeProductFromCart] = useRemoveProductFromCartMutation();
+  const [updateQuantity, { isLoading }] = useUpdateQuantityMutation();
+  const { toast } = useToast();
+
+  const handleQuantityChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const newQuantity = parseInt(e.target.value);
+    setQuantity(newQuantity);
+  };
+  const handeleUpdateCart = async () => {
+    const result = await updateQuantity({
+      id: product._id,
+      body: { quantity: quantity },
+    });
+    if (result.error) {
+      toast({
+        title: "there a problem",
+        variant: "destructive",
+      });
     } else {
-      addProductToCart({
-        _id: product._id,
-        quantity,
+      toast({
+        title: "Quantity updated",
+        variant: "success",
       });
     }
   };
 
+  const handleRemoveProduct = () => {
+    removeProductFromCart(product._id);
+  };
+
   return (
-    <div className="border rounded-lg p-4">
-      <div className="flex items-center gap-4">
+    <div className="border rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow duration-200 ease-in-out">
+      <div className="flex items-start gap-6">
         <img
-          src={product.imageCover || "/placeholder.svg"}
-          alt={product.title || "Product Image"}
-          width={80}
-          height={80}
-          className="rounded-lg"
-          style={{ aspectRatio: "80/80", objectFit: "cover" }}
+          src={product.product.imageCover || "/placeholder.svg"}
+          alt={product.product.title || "Product Image"}
+          width={100}
+          height={100}
+          className="rounded-lg object-contain border"
         />
-        <div className="flex-1 space-y-1">
-          <h3 className="text-lg font-semibold">
-            {product.title || "Product Name"}
-          </h3>
-          <p className="text-muted-foreground">
-            ${product.price.toFixed(2)}
-          </p>
-          <div className="flex items-center gap-4">
-            <p className="text-sm">Quantity:</p>
-            <input
+        <div className="flex-1 space-y-2">
+          <div className="flex justify-between items-start">
+            <div>
+              <h3 className="text-lg font-bold ">
+                {product.product.title || "Product Name"}
+              </h3>
+              <p className="text-sm">${product.price.toFixed(2)}</p>
+            </div>
+            <Button
+              variant="ghost"
+              size={"icon"}
+              className=" hover:text-red-600 p-2 rounded-full"
+              onClick={handleRemoveProduct}
+            >
+              <Trash className="w-5 h-5" />
+            </Button>
+          </div>
+          <div className="flex items-center flex-wrap gap-4 mt-4">
+            <label htmlFor="quantity" className="text-sm">
+              Quantity:
+            </label>
+            <Input
               type="number"
-              value={product.quantity || 1}
+              id="quantity"
+              value={quantity}
               min={1}
-              className="w-16 text-center border rounded"
-              onChange={(e) =>
-                handleQuantityChange(parseInt(e.target.value))
-              }
+              className="w-16 text-center border rounded-lg p-2"
+              onChange={handleQuantityChange}
             />
+            <Button variant="outline" onClick={handeleUpdateCart}>
+              {isLoading ? <Spinner /> : "Apply"}
+            </Button>
           </div>
           <div>
-            {Array.isArray(product.availableColors) &&
-              product.availableColors.length > 0 && (
-                <div className="flex items-center gap-2 mt-2">
-                  {product.availableColors.map((color, index) => (
-                    <div
-                      key={index}
-                      className={`w-6 h-6 rounded-full`}
-                      style={{
-                        backgroundColor: color,
-                        border:
-                          color === "#FFFFFF" || color === "#000000"
-                            ? "0.5px solid gray"
-                            : "none",
-                      }}
-                    />
-                  ))}
-                </div>
-              )}
+            <div className="flex items-center gap-2 mt-4">
+              <p className="text-sm">Color: </p>
+              <div
+                className={`w-4 h-4 rounded-full shadow-md`}
+                style={{
+                  backgroundColor: product.color,
+                  border:
+                    product.color === "#FFFFFF" || product.color === "#000000"
+                      ? "0.5px solid gray"
+                      : "none",
+                }}
+              />
+            </div>
           </div>
         </div>
       </div>

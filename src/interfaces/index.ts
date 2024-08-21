@@ -92,18 +92,80 @@ export interface IGetReviewListArgs {
   productId: string;
 }
 
+// export interface ICartResponse {
+//   data: {
+//     products: IProduct[];
+//   };
+// }
+
+// export interface IAddToCartRequest {
+//   _id: string;
+//   color?: string;
+//   quantity?: number;
+// }
+
+// export interface IUpdateQuantityBody {
+//   quantity: number;
+// }
+
+export interface ICartProduct {
+  product: IProduct;
+  count: number;
+  color: string;
+  priceAfterDiscount: number;
+  price: number;
+  _id: string;
+}
+
+export interface ICartData {
+  products: ICartProduct[];
+  cartOwner: string;
+  _id: string;
+  totalCartPrice: number;
+}
+
 export interface ICartResponse {
-  data: {
-    products: IProduct[];
+  status: string;
+  message: string;
+  numOfCartItems: number;
+  data: ICartData;
+}
+
+export interface IAddProductToCartRequest {
+  productId: string;
+  color: string;
+}
+
+export interface IUpdateQuantityRequest {
+  id: string;
+  body: {
+    quantity: number;
   };
 }
 
-export interface IAddToCartRequest {
-  _id: string;
-  color?: string;
-  quantity?: number;
+export interface IUser {
+  data: {
+    _id: string;
+    name: string;
+    slug?: string;
+    email: string;
+    phone: string;
+    password: string;
+    role: string;
+    active: boolean;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    wishlist?: any[];
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    addresses?: any[];
+  };
 }
 
-export interface IUpdateQuantityBody {
-  quantity: number;
+export interface UpdateUserRequest {
+  username?: string;
+  email?: string;
+}
+
+export interface ChangePasswordRequest {
+  currentPassword: string;
+  newPassword: string;
 }

@@ -1,89 +1,89 @@
-// import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { ChangePasswordRequest, UpdateUserRequest, IUser } from "@/interfaces";
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
-// export const userApiSlice = createApi({
-//   //name of the slice = name in const cartSlice = createSlice({ name: "cart",
-//   reducerPath: "userapi",
-//   //= queryKey in react-query, for caching
-//   tagTypes: ["UserApi"],
-//   refetchOnReconnect: true,
-//   refetchOnMountOrArgChange: true,
-//   baseQuery: fetchBaseQuery({
-//     baseUrl: "https://happy-shop-backend-eight.vercel.app/api/v1/users",
-//   }),
-//   endpoints: (builder) => ({
-//     //return hook for fetching data
+export const userApiSlice = createApi({
+  reducerPath: "userapi",
+  tagTypes: ["UserApi"],
+  refetchOnReconnect: true,
+  refetchOnMountOrArgChange: true,
+  baseQuery: fetchBaseQuery({
+    baseUrl: `${import.meta.env.VITE_SERVER_URL}/users`,
+  }),
+  endpoints: (builder) => ({
+    getUser: builder.query<IUser, void>({
+      query: () => {
+        return {
+          url: `/getMe`,
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
+          },
+        };
+      },
+      providesTags: [{ type: "UserApi", id: "LIST" }],
+    }),
 
-//     //** GET User
-//     getUser: builder.query({
-//       query: () => {
-//         return {
-//           url: `/getMe`,
-//           headers: {
-//             Authorization: `Bearer ${localStorage.getItem("token")}`,
-//           },
-//         };
-//       },
-//       invalidatesTags: [{ type: "UserApi", id: "LIST" }],
-//     }),
+    updateUser: builder.mutation<IUser, UpdateUserRequest>({
+      query: (body) => {
+        return {
+          url: `/updateMe`,
+          method: "PUT",
+          body,
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
+          },
+        };
+      },
+      async onQueryStarted(patch, { dispatch, queryFulfilled }) {
+        const id = localStorage.getItem("userId");
+        if (!id) return;
 
-//     updateUser: builder.mutation({
-//       query: (body) => {
-//         return {
-//           url: `/updateMe`,
-//           method: "PUT",
-//           body,
-//           headers: {
-//             Authorization: `Bearer ${localStorage.getItem("token")}`,
-//           },
-//         };
-//       },
-//       //for caching updates
-//       async onQueryStarted({ id, ...patch }, { dispatch, queryFulfilled }) {
-//         const patchResult = dispatch(
-//           userApiSlice.util.updateQueryData("getUser", id, (draft) => {
-//             Object.assign(draft, patch);
-//           })
-//         );
-//         try {
-//           await queryFulfilled;
-//         } catch {
-//           patchResult.undo();
-//         }
-//       },
-//       invalidatesTags: [{ type: "UserApi", id: "LIST" }],
-//     }),
+        const patchResult = dispatch(
+          userApiSlice.util.updateQueryData("getUser", undefined, (draft) => {
+            Object.assign(draft, patch);
+          })
+        );
+        try {
+          await queryFulfilled;
+        } catch {
+          patchResult.undo();
+        }
+      },
+      invalidatesTags: [{ type: "UserApi", id: "LIST" }],
+    }),
 
-//     changeMyPassword: builder.mutation({
-//       query: (body) => {
-//         return {
-//           url: `/changeMyPassword`,
-//           method: "PUT",
-//           body,
-//           headers: {
-//             Authorization: `Bearer ${localStorage.getItem("token")}`,
-//           },
-//         };
-//       },
-//       //for caching updates
-//       async onQueryStarted({ id, ...patch }, { dispatch, queryFulfilled }) {
-//         const patchResult = dispatch(
-//           userApiSlice.util.updateQueryData("getUser", id, (draft) => {
-//             Object.assign(draft, patch);
-//           })
-//         );
-//         try {
-//           await queryFulfilled;
-//         } catch {
-//           patchResult.undo();
-//         }
-//       },
-//       invalidatesTags: [{ type: "UserApi", id: "LIST" }],
-//     }),
-//   }),
-// });
+    changeMyPassword: builder.mutation<void, ChangePasswordRequest>({
+      query: (body) => {
+        return {
+          url: `/changeMyPassword`,
+          method: "PUT",
+          body,
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
+          },
+        };
+      },
+      async onQueryStarted(patch, { dispatch, queryFulfilled }) {
+        const id = localStorage.getItem("userId");
+        if (!id) return;
 
-// export const {
-//   useGetUserQuery,
-//   useUpdateUserMutation,
-//   useChangeMyPasswordMutation,
-// } = userApiSlice;
+        const patchResult = dispatch(
+          userApiSlice.util.updateQueryData("getUser", undefined, (draft) => {
+            Object.assign(draft, patch);
+          })
+        );
+        try {
+          await queryFulfilled;
+        } catch {
+          patchResult.undo();
+        }
+      },
+      invalidatesTags: [{ type: "UserApi", id: "LIST" }],
+    }),
+  }),
+});
+
+export const {
+  useGetUserQuery,
+  useUpdateUserMutation,
+  useChangeMyPasswordMutation,
+} = userApiSlice;

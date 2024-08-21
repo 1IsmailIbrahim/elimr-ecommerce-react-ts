@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
 import {
@@ -26,11 +25,57 @@ import {
   CreditCard,
   MapPin,
   Package,
-  Pencil,
   Star,
   User,
   WalletCards,
 } from "lucide-react";
+import {
+  useGetUserQuery,
+  useUpdateUserMutation,
+} from "@/app/features/userSlice";
+import { useGetReviewListQuery } from "@/app/services/reviewsApiSlice";
+
+// Define static data
+const staticAddress = {
+  address: "1234 Elm Street",
+  city: "Springfield",
+  state: "IL",
+  zip: "62704",
+  country: "USA",
+};
+
+const staticPaymentMethods = [
+  {
+    type: "Credit Card",
+    number: "**** **** **** 1234",
+    expiration: "12/24",
+    email: "user@example.com",
+  },
+  {
+    type: "PayPal",
+    email: "user@paypal.com",
+  },
+];
+
+const staticOrders = [
+  {
+    id: "order001",
+    date: "2024-08-01",
+    total: "$120.00",
+    status: "Shipped",
+  },
+  {
+    id: "order002",
+    date: "2024-07-25",
+    total: "$75.00",
+    status: "Delivered",
+  },
+];
+
+// Define TypeScript types
+interface IUser {
+  _id: string;
+}
 
 interface PaymentMethod {
   type: string;
@@ -52,7 +97,7 @@ interface Review {
   review: string;
 }
 
-interface User {
+interface UserProfileData {
   name: string;
   email: string;
   address: string;
@@ -66,62 +111,35 @@ interface User {
 }
 
 export default function UserProfile() {
-  const [user, setUser] = useState<User>({
-    name: "John Doe",
-    email: "john@example.com",
-    address: "123 Main St, Anytown USA",
-    city: "Anytown",
-    state: "CA",
-    zip: "12345",
-    country: "USA",
-    paymentMethods: [
-      {
-        type: "Visa",
-        number: "1234",
-        expiration: "12/24",
-      },
-      {
-        type: "PayPal",
-        email: "john@example.com",
-      },
-    ],
-    orders: [
-      {
-        id: "#12345",
-        date: "June 1, 2023",
-        total: "$99.99",
-        status: "Delivered",
-      },
-      {
-        id: "#12346",
-        date: "May 15, 2023",
-        total: "$49.99",
-        status: "Processing",
-      },
-      {
-        id: "#12347",
-        date: "April 20, 2023",
-        total: "$79.99",
-        status: "Cancelled",
-      },
-    ],
-    reviews: [
-      {
-        name: "John Doe",
-        rating: 5,
-        review: "This product is amazing! I highly recommend it.",
-      },
-      {
-        name: "Jane Smith",
-        rating: 4,
-        review: "The product is good, but I had some issues with the shipping.",
-      },
-    ],
+  const { data: user, error, isLoading } = useGetUserQuery();
+  const [updateUser] = useUpdateUserMutation();
+
+  const storedUser = localStorage.getItem("user");
+
+  // Check if storedUser is not null before parsing
+  let parsedUser: IUser | null = null;
+
+  if (storedUser) {
+    parsedUser = JSON.parse(storedUser) as IUser;
+  }
+
+  const productId = parsedUser ? parsedUser._id : "";
+
+  // Fetch reviews using the API slice
+  const { data: reviewsData, error: reviewsError } = useGetReviewListQuery({
+    limit: 10, // Adjust limit as needed
+    page: 1, // Adjust page as needed
+    productId: productId, // Add the appropriate product ID or other identifier
   });
 
-  const handleUserUpdate = (updatedUser: Partial<User>) => {
-    setUser((prevUser) => ({ ...prevUser, ...updatedUser }));
+  const handleUserUpdate = async (updatedUser: Partial<UserProfileData>) => {
+    try {
+      await updateUser(updatedUser).unwrap();
+    } catch (err) {
+      console.error("Failed to update user", err);
+    }
   };
+
   const handleScroll = (
     e: React.MouseEvent<HTMLAnchorElement, MouseEvent>,
     id: string
@@ -133,6 +151,29 @@ export default function UserProfile() {
     }
   };
 
+  if (isLoading)
+    return (
+      <div className="container min-h-[calc(100vh-189px)]">Loading...</div>
+    );
+  if (error)
+    return (
+      <div className="container min-h-[calc(100vh-189px)]">
+        Error loading user data.
+      </div>
+    );
+  if (!user)
+    return (
+      <div className="container min-h-[calc(100vh-189px)]">
+        User data not found.
+      </div>
+    );
+  if (reviewsError)
+    return (
+      <div className="container min-h-[calc(100vh-189px)]">
+        Error loading reviews.
+      </div>
+    );
+
   return (
     <div className="container mx-auto px-4 md:px-6 py-8">
       <div className="grid md:grid-cols-[300px_1fr] gap-8">
@@ -140,11 +181,11 @@ export default function UserProfile() {
           <div className="flex flex-col items-center gap-4">
             <Avatar className="w-24 h-24">
               <AvatarImage src="/placeholder-user.jpg" alt="User Avatar" />
-              <AvatarFallback>JD</AvatarFallback>
+              <AvatarFallback>{user.data.name?.[0]}</AvatarFallback>
             </Avatar>
             <div className="text-center">
-              <h2 className="text-2xl font-bold">{user.name}</h2>
-              <p className="text-muted-foreground">{user.email}</p>
+              <h2 className="text-2xl font-bold">{user.data.name}</h2>
+              <p className="text-muted-foreground">{user.data.email}</p>
             </div>
           </div>
           <Separator className="my-6" />
@@ -203,7 +244,7 @@ export default function UserProfile() {
                     <Label htmlFor="name">Name</Label>
                     <Input
                       id="name"
-                      defaultValue={user.name}
+                      defaultValue={user.data.name}
                       onChange={(e) =>
                         handleUserUpdate({ name: e.target.value })
                       }
@@ -214,7 +255,7 @@ export default function UserProfile() {
                     <Input
                       id="email"
                       type="email"
-                      defaultValue={user.email}
+                      defaultValue={user.data.email}
                       onChange={(e) =>
                         handleUserUpdate({ email: e.target.value })
                       }
@@ -226,7 +267,7 @@ export default function UserProfile() {
                 <Button className="ml-auto">Save Changes</Button>
               </CardFooter>
             </Card>
-            <Card id="adress">
+            <Card id="address">
               <CardHeader>
                 <CardTitle>Shipping Address</CardTitle>
               </CardHeader>
@@ -236,10 +277,8 @@ export default function UserProfile() {
                     <Label htmlFor="address">Address</Label>
                     <Textarea
                       id="address"
-                      defaultValue={user.address}
-                      onChange={(e) =>
-                        handleUserUpdate({ address: e.target.value })
-                      }
+                      defaultValue={staticAddress.address}
+                      readOnly
                     />
                   </div>
                   <div className="grid sm:grid-cols-2 gap-4">
@@ -247,83 +286,73 @@ export default function UserProfile() {
                       <Label htmlFor="city">City</Label>
                       <Input
                         id="city"
-                        defaultValue={user.city}
-                        onChange={(e) =>
-                          handleUserUpdate({ city: e.target.value })
-                        }
+                        defaultValue={staticAddress.city}
+                        readOnly
                       />
                     </div>
                     <div className="grid gap-2">
                       <Label htmlFor="state">State</Label>
                       <Input
                         id="state"
-                        defaultValue={user.state}
-                        onChange={(e) =>
-                          handleUserUpdate({ state: e.target.value })
-                        }
+                        defaultValue={staticAddress.state}
+                        readOnly
                       />
                     </div>
                     <div className="grid gap-2">
                       <Label htmlFor="zip">Zip</Label>
                       <Input
                         id="zip"
-                        defaultValue={user.zip}
-                        onChange={(e) =>
-                          handleUserUpdate({ zip: e.target.value })
-                        }
+                        defaultValue={staticAddress.zip}
+                        readOnly
                       />
                     </div>
                     <div className="grid gap-2">
                       <Label htmlFor="country">Country</Label>
                       <Input
                         id="country"
-                        defaultValue={user.country}
-                        onChange={(e) =>
-                          handleUserUpdate({ country: e.target.value })
-                        }
+                        defaultValue={staticAddress.country}
+                        readOnly
                       />
                     </div>
                   </div>
                 </div>
               </CardContent>
-              <CardFooter>
-                <Button className="ml-auto">Save Address</Button>
-              </CardFooter>
             </Card>
             <Card id="payment">
               <CardHeader>
                 <CardTitle>Payment Methods</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="grid gap-4">
-                  {user.paymentMethods.map((method, index) => (
-                    <div
-                      key={index}
-                      className="flex items-center justify-between"
-                    >
-                      <div className="flex items-center gap-4">
-                        <WalletCards className="h-8 w-8" />
-                        <div>
-                          <div className="font-medium">
-                            {method.type} - {method.number || method.email}
-                          </div>
-                          {method.type === "Visa" && (
-                            <div className="text-muted-foreground">
-                              Expires {method.expiration}
-                            </div>
-                          )}
+                <div>
+                  {staticPaymentMethods.length > 0 ? (
+                    staticPaymentMethods.map((method, index) => (
+                      <div key={index} className="border-b py-4">
+                        <div className="flex items-center gap-2">
+                          <WalletCards className="h-5 w-5" />
+                          <div className="font-medium">{method.type}</div>
                         </div>
+                        {method.number && (
+                          <div className="text-muted-foreground">
+                            Card Number: {method.number}
+                          </div>
+                        )}
+                        {method.expiration && (
+                          <div className="text-muted-foreground">
+                            Expiration: {method.expiration}
+                          </div>
+                        )}
+                        {method.email && (
+                          <div className="text-muted-foreground">
+                            Email: {method.email}
+                          </div>
+                        )}
                       </div>
-                      <Button variant="outline" size="sm">
-                        Edit
-                      </Button>
-                    </div>
-                  ))}
+                    ))
+                  ) : (
+                    <div>No payment methods found.</div>
+                  )}
                 </div>
               </CardContent>
-              <CardFooter>
-                <Button className="ml-auto">Add Payment Method</Button>
-              </CardFooter>
             </Card>
             <Card id="order">
               <CardHeader>
@@ -340,23 +369,13 @@ export default function UserProfile() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {user.orders.map((order) => (
+                    {staticOrders.map((order) => (
                       <TableRow key={order.id}>
                         <TableCell>{order.id}</TableCell>
                         <TableCell>{order.date}</TableCell>
                         <TableCell>{order.total}</TableCell>
                         <TableCell>
-                          <Badge
-                            variant={
-                              order.status === "Delivered"
-                                ? "success"
-                                : order.status === "Processing"
-                                ? "warning"
-                                : "destructive"
-                            }
-                          >
-                            {order.status}
-                          </Badge>
+                          <Badge variant="outline">{order.status}</Badge>
                         </TableCell>
                       </TableRow>
                     ))}
@@ -369,24 +388,21 @@ export default function UserProfile() {
                 <CardTitle>Product Reviews</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="space-y-4">
-                  {user.reviews.map((review, index) => (
-                    <div key={index} className="p-4 bg-muted rounded-lg">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <div className="font-medium">{review.name}</div>
-                          <div className="text-muted-foreground">
-                            Rating: {review.rating} / 5
-                          </div>
-                        </div>
-                        <Button variant="outline" size="sm">
-                          <Pencil className="mr-2 h-4 w-4" /> Edit
-                        </Button>
+                {reviewsData && reviewsData.data.length > 0 ? (
+                  reviewsData.data.map((review, index) => (
+                    <div key={index} className="border-b py-4">
+                      <div className="flex items-center gap-2">
+                        <Star className="h-5 w-5 text-yellow-500" />
+                        <div className="font-medium">{review.user.name}</div>
                       </div>
-                      <p className="mt-2">{review.review}</p>
+                      <div className="text-muted-foreground">
+                        {review.review}
+                      </div>
                     </div>
-                  ))}
-                </div>
+                  ))
+                ) : (
+                  <div>No reviews found.</div>
+                )}
               </CardContent>
             </Card>
           </div>

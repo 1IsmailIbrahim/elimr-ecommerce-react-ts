@@ -15,7 +15,6 @@ const LoginPage = () => {
   const { toast } = useToast();
 
   const [showPassword, setShowPassword] = useState(false);
-
   const togglePasswordVisibility = () => setShowPassword(!showPassword);
 
   const formik = useFormik({

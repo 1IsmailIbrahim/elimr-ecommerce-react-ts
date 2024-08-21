@@ -6,21 +6,17 @@ import {
   useGetCartQuery,
 } from "@/app/services/cartApiSlice";
 import CartItem from "@/components/Cart/CartItem";
+import { Input } from "@/components/ui/input";
+import { useState } from "react";
+import { ICartProduct } from "@/interfaces";
 
 const CartPage = () => {
   const navigate = useNavigate();
+  const [promoCode, setPromoCode] = useState<string>("");
   const { data: cartData, isLoading, isError } = useGetCartQuery();
   const [clearCart] = useClearCartMutation();
 
-  const cartProducts = cartData?.data?.products || [];
-
-  const calculateTotalPrice = (): number => {
-    return cartProducts.reduce((total, product) => {
-      const price = product.price;
-      const quantity = product.quantity ?? 1;
-      return total + price * quantity;
-    }, 0);
-  };
+  const cartProducts: ICartProduct[] = cartData?.data?.products || [];
 
   const goBack = () => navigate(-1);
 
@@ -36,7 +32,7 @@ const CartPage = () => {
     );
 
   return (
-    <section className="h-screen container mx-auto space-y-4 py-12 px-4 md:px-6">
+    <section className="min-h-[calc(100vh-189px)] container mx-auto space-y-4 py-12 px-4 md:px-6">
       <Button
         className="inline-flex items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-primary/80 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
         variant={"outline"}
@@ -54,7 +50,7 @@ const CartPage = () => {
             </Button>
           )}
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
           {cartProducts.length > 0 ? (
             cartProducts.map((product) => (
               <CartItem key={product._id} product={product} />
@@ -72,11 +68,27 @@ const CartPage = () => {
             </div>
           )}
         </div>
+        <div className="mt-6">
+          <label htmlFor="promoCode" className="block text-lg font-semibold">
+            Promo Code
+          </label>
+          <div className="flex items-center gap-2 mt-2">
+            <Input
+              type="text"
+              id="promoCode"
+              value={promoCode}
+              onChange={(e) => setPromoCode(e.target.value)}
+              className="w-1/3 border rounded-lg p-2"
+              placeholder="Enter promo code"
+            />
+            <Button onClick={() => alert("Promo code applied!")}>Apply</Button>
+          </div>
+        </div>
         <div className="mt-6 flex justify-between items-center">
           <div className="flex flex-col md:flex-row gap-4">
             <p className="text-lg font-semibold">Total:</p>
             <span className="text-lg font-semibold">
-              ${calculateTotalPrice().toFixed(2)}
+              ${cartData?.data.totalCartPrice.toFixed(2)}
             </span>
           </div>
           <div className="flex flex-col md:flex-row gap-4">

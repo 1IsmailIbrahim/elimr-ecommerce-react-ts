@@ -1,4 +1,8 @@
-import { IAddToCartRequest, ICartResponse } from "@/interfaces";
+import {
+  IAddProductToCartRequest,
+  ICartResponse,
+  IUpdateQuantityRequest,
+} from "@/interfaces";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 export const cartApiSlice = createApi({
@@ -10,7 +14,6 @@ export const cartApiSlice = createApi({
     baseUrl: import.meta.env.VITE_SERVER_URL,
     prepareHeaders: (headers) => {
       const token = localStorage.getItem("token");
-      console.log(token);
       if (token) {
         headers.set("Authorization", `Bearer ${token}`);
       }
@@ -42,44 +45,52 @@ export const cartApiSlice = createApi({
       invalidatesTags: [{ type: "CartApi", id: "LIST" }],
     }),
 
-    addProductToCart: builder.mutation<void, IAddToCartRequest>({
+    applyCoupon: builder.mutation<void, { couponCode: string }>({
       query: (body) => ({
-        url: "/cart",
-        method: "POST",
+        url: "/cart/applyCoupon",
+        method: "PUT",
         body,
       }),
       invalidatesTags: [{ type: "CartApi", id: "LIST" }],
     }),
 
-    // updateQuantity: builder.mutation<
-    //   void,
-    //   { id: string; body: IUpdateQuantityBody }
-    // >({
-    //   query: ({ id, body }) => ({
-    //     url: `/cart/${id}`,
-    //     method: "PUT",
-    //     body,
-    //   }),
-    //   async onQueryStarted({ id, body }, { dispatch, queryFulfilled }) {
-    //     // Create a patch to optimistically update the cache
-    //     const patchResult = dispatch(
-    //       cartApiSlice.util.updateQueryData("getCart", undefined, (draft) => {
-    //         const item = draft.data.products.find(
-    //           (product) => product._id === id
-    //         );
-    //         if (item) {
-    //           item.count = body.quantity; // Update the quantity in the draft
-    //         }
-    //       })
-    //     );
-    //     try {
-    //       await queryFulfilled; // Wait for the query to be fulfilled
-    //     } catch {
-    //       patchResult.undo(); // Revert the patch if the query fails
-    //     }
-    //   },
-    //   invalidatesTags: [{ type: "CartApi", id: "LIST" }],
-    // }),
+    addProductToCart: builder.mutation<ICartResponse, IAddProductToCartRequest>(
+      {
+        query: (body) => ({
+          url: "/cart",
+          method: "POST",
+          body,
+        }),
+        invalidatesTags: [{ type: "CartApi", id: "LIST" }],
+      }
+    ),
+
+    updateQuantity: builder.mutation<void, IUpdateQuantityRequest>({
+      query: ({ id, body }) => ({
+        url: `/cart/${id}`,
+        method: "PUT",
+        body,
+      }),
+      async onQueryStarted({ id, body }, { dispatch, queryFulfilled }) {
+        // Create a patch to optimistically update the cache
+        const patchResult = dispatch(
+          cartApiSlice.util.updateQueryData("getCart", undefined, (draft) => {
+            const item = draft.data.products.find(
+              (product) => product._id === id
+            );
+            if (item) {
+              item.count = body.quantity; // Update the quantity in the draft
+            }
+          })
+        );
+        try {
+          await queryFulfilled;
+        } catch {
+          patchResult.undo();
+        }
+      },
+      invalidatesTags: [{ type: "CartApi", id: "LIST" }],
+    }),
 
     removeProductFromCart: builder.mutation<void, string>({
       query: (id) => ({
@@ -94,6 +105,8 @@ export const cartApiSlice = createApi({
 export const {
   useGetCartQuery,
   useClearCartMutation,
+  useApplyCouponMutation,
   useAddProductToCartMutation,
   useRemoveProductFromCartMutation,
+  useUpdateQuantityMutation,
 } = cartApiSlice;

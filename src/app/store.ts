@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { reviewsApiSlice } from "./services/reviewsApiSlice";
 import { cartApiSlice } from "./services/cartApiSlice";
 import { authApiSlice } from "./features/authSlice";
+import { userApiSlice } from "./features/userSlice";
 
 export const store = configureStore({
   reducer: {
@@ -15,6 +16,7 @@ export const store = configureStore({
     [brandsApiSlice.reducerPath]: brandsApiSlice.reducer,
     [reviewsApiSlice.reducerPath]: reviewsApiSlice.reducer,
     [authApiSlice.reducerPath]: authApiSlice.reducer,
+    [userApiSlice.reducerPath]: userApiSlice.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware()
@@ -23,7 +25,8 @@ export const store = configureStore({
       .concat(categoriesApiSlice.middleware)
       .concat(brandsApiSlice.middleware)
       .concat(reviewsApiSlice.middleware)
-      .concat(authApiSlice.middleware),
+      .concat(authApiSlice.middleware)
+      .concat(userApiSlice.middleware),
 });
 
 export type RootState = ReturnType<typeof store.getState>;

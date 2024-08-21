@@ -1,45 +1,5 @@
 import { IProduct, ICategory, IBrand } from "../interfaces";
 
-// function to add an item to the cart
-export const addItemToCart = (
-  cartProducts: IProduct[],
-  selectedProduct: IProduct
-) => {
-  const exists = cartProducts.find(
-    (item: IProduct) => item._id === selectedProduct._id
-  );
-
-  if (exists) {
-    return cartProducts.map((item: IProduct) =>
-      item._id === selectedProduct._id
-        ? { ...item, quantity: (item.quantity ?? 0) + 1 }
-        : item
-    );
-  }
-
-  return [...cartProducts, { ...selectedProduct, quantity: 1 }];
-};
-
-// function to remove an item from the cart
-export const removeItemFromCart = (
-  cartItems: IProduct[],
-  selectedProduct: IProduct
-) => {
-  if (selectedProduct.quantity && selectedProduct.quantity > 1) {
-    return cartItems.map((item: IProduct) =>
-      item._id === selectedProduct._id
-        ? { ...item, quantity: (item.quantity ?? 0) - 1 }
-        : item
-    );
-  }
-  if (selectedProduct.quantity === 1) {
-    return cartItems.filter(
-      (item: IProduct) => item._id !== selectedProduct._id
-    );
-  }
-  return cartItems;
-};
-
 // function to filter products by selected filters
 export const filterProductsByFilters = (
   products: IProduct[],

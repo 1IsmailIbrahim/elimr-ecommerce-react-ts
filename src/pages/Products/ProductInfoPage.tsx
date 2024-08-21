@@ -14,7 +14,7 @@ import { useToast } from "@/components/ui/use-toast";
 import Spinner from "@/components/utils/Spinner";
 
 // Define a User type
-interface User {
+interface IUser {
   role: string;
 }
 
@@ -44,7 +44,7 @@ const ProductPageInfo = () => {
   const { data, error, isLoading } = useGetProductQuery({ id: productId });
   const [mainImage, setMainImage] = useState<string>("");
   const [indexColor, setIndexColor] = useState<number>(0);
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<IUser | null>(null);
 
   // Fetch category and brand data
   const { data: categoryData } = useGetCategoryListQuery({
@@ -60,7 +60,7 @@ const ProductPageInfo = () => {
     const storedUser = localStorage.getItem("user");
     if (storedUser) {
       try {
-        const parsedUser: User = JSON.parse(storedUser);
+        const parsedUser: IUser = JSON.parse(storedUser);
         setUser(parsedUser);
       } catch (error) {
         console.error("Failed to parse user data:", error);
@@ -115,20 +115,21 @@ const ProductPageInfo = () => {
         }
       }
       const result = await addToCart({
-        _id: product._id,
+        productId: product._id,
         color: product.availableColors
           ? product.availableColors[indexColor]
           : "",
       });
       if (result.error) {
         toast({
-          title: "There was an error, please try again",
+          description: `Failed to add ${product.title} to the cart.`,
           variant: "destructive",
         });
       } else {
         toast({
-          title: "Product added successfully",
-          variant: "default",
+          title: "Product added",
+          description: `${product.title} has been added to your cart.`,
+          variant: "success",
         });
       }
     };
