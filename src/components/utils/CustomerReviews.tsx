@@ -1,21 +1,71 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Star } from "lucide-react";
 import { IReview } from "@/interfaces";
-import { useGetReviewListQuery } from "@/app/services/reviewsApiSlice";
+import {
+  useGetReviewListQuery,
+  useCreateReviewMutation,
+} from "@/app/services/reviewsApiSlice";
+import { toast } from "@/components/ui/use-toast";
 
 interface IProps {
   id: { id: string };
 }
-const CustomerReviews = (id: IProps) => {
-  // Replace static data with API call
+
+const CustomerReviews = ({ id }: IProps) => {
+  // State for form input
+  const [rating, setRating] = useState<number>(0);
+  const [comment, setComment] = useState<string>("");
+
+  // API hooks
   const { data, isLoading, isError } = useGetReviewListQuery({
     limit: 10,
     page: 1,
-    productId: id.id.id,
+    productId: id.id,
   });
+
+  const [createReview, { isLoading: isSubmitting }] = useCreateReviewMutation();
+
+  const handleRatingChange = (newRating: number) => {
+    setRating(newRating);
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!rating || !comment) {
+      toast({
+        title: "Please fill in all fields.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    try {
+      await createReview({
+        rating,
+        review: comment,
+        product: id.id,
+      }).unwrap();
+
+      toast({
+        title: "Your review has been submitted!",
+        variant: "success",
+      });
+
+      // Reset form
+      setRating(0);
+      setComment("");
+    } catch (error) {
+      toast({
+        title: "You have already given your rating. Thank you for that",
+        variant: "warning",
+      });
+    }
+  };
 
   if (isLoading)
     return (
@@ -27,6 +77,7 @@ const CustomerReviews = (id: IProps) => {
         Error loading product data.
       </div>
     );
+
   const reviews: IReview[] = data?.data || [];
 
   return (
@@ -70,7 +121,7 @@ const CustomerReviews = (id: IProps) => {
         )}
         <div className="mt-8">
           <h2 className="text-2xl font-bold mb-4">Leave a Review</h2>
-          <form className="grid gap-4">
+          <form className="grid gap-4" onSubmit={handleSubmit}>
             <div className="flex items-center gap-2">
               <Label htmlFor="rating" className="text-base">
                 Rating:
@@ -80,10 +131,11 @@ const CustomerReviews = (id: IProps) => {
                   <Star
                     key={i}
                     className={`w-5 h-5 cursor-pointer ${
-                      i < 3
+                      i < rating
                         ? "fill-primary"
                         : "fill-muted stroke-muted-foreground"
                     }`}
+                    onClick={() => handleRatingChange(i + 1)}
                   />
                 ))}
               </div>
@@ -94,16 +146,18 @@ const CustomerReviews = (id: IProps) => {
               </Label>
               <Textarea
                 id="comment"
+                value={comment}
+                onChange={(e) => setComment(e.target.value)}
                 placeholder="Share your thoughts about the product..."
                 className="resize-none"
               />
             </div>
             <Button
               type="submit"
-              onClick={(e) => e.preventDefault()}
+              disabled={isSubmitting}
               className="w-full md:w-auto"
             >
-              Submit Review
+              {isSubmitting ? "Submitting..." : "Submit Review"}
             </Button>
           </form>
         </div>

@@ -28,7 +28,7 @@ const CartItem: React.FC<CartItemProps> = ({ product }) => {
   const handeleUpdateCart = async () => {
     const result = await updateQuantity({
       id: product._id,
-      body: { quantity: quantity },
+      body: { count: quantity },
     });
     if (result.error) {
       toast({
@@ -63,7 +63,9 @@ const CartItem: React.FC<CartItemProps> = ({ product }) => {
               <h3 className="text-lg font-bold ">
                 {product.product.title || "Product Name"}
               </h3>
-              <p className="text-sm">${product.price.toFixed(2)}</p>
+              <p className="text-sm">
+                ${product.priceAfterDiscount.toFixed(2)}
+              </p>
             </div>
             <Button
               variant="ghost"

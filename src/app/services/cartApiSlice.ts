@@ -1,5 +1,6 @@
 import {
   IAddProductToCartRequest,
+  ICartCouponResponse,
   ICartResponse,
   IUpdateQuantityRequest,
 } from "@/interfaces";
@@ -45,7 +46,7 @@ export const cartApiSlice = createApi({
       invalidatesTags: [{ type: "CartApi", id: "LIST" }],
     }),
 
-    applyCoupon: builder.mutation<void, { couponCode: string }>({
+    applyCoupon: builder.mutation<ICartCouponResponse, { couponName: string }>({
       query: (body) => ({
         url: "/cart/applyCoupon",
         method: "PUT",
@@ -79,7 +80,7 @@ export const cartApiSlice = createApi({
               (product) => product._id === id
             );
             if (item) {
-              item.count = body.quantity; // Update the quantity in the draft
+              item.count = body.count; // Update the quantity in the draft
             }
           })
         );

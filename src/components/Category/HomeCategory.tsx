@@ -2,10 +2,10 @@ import { useGetCategoryListQuery } from "@/app/services/categoriesApiSlice";
 import SubTitle from "../utils/SubTitle";
 import CategoryCard from "./CategoryCard";
 
-const Categories = () => {
+const HomeCategories = () => {
   // Fetch categories data from the API
   const { data, isLoading, isError } = useGetCategoryListQuery({
-    limit: 10,
+    limit: 5,
     page: 1,
   });
 
@@ -24,7 +24,7 @@ const Categories = () => {
   return (
     <div className="w-full">
       <section className="w-full pt-8 lg:pt-10">
-        <SubTitle title="Category" btn="View More" />
+        <SubTitle title="Category" btn="View More" link="/categories" />
       </section>
       <section className="w-full pt-12">
         <div className="grid grid-cols-2 gap-4 px-4 md:grid-cols-3 md:gap-6 lg:grid-cols-5 lg:gap-8">
@@ -41,4 +41,4 @@ const Categories = () => {
   );
 };
 
-export default Categories;
+export default HomeCategories;

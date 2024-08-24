@@ -13,17 +13,21 @@ const ProductsCollectionList = ({ title }: { title: string }) => {
     page: 1,
   });
 
-  // Check if productsData is defined and extract products array
   const products: IProduct[] = productsData?.data ?? [];
 
-  // Display loading or error messages if necessary
-  if (isLoading) return <p>Loading...</p>;
-  if (error) return <p>There was an error loading the products.</p>;
+  if (isLoading)
+    return <p className="container min-h-[calc(100vh-189px)]">Loading...</p>;
+  if (error)
+    return (
+      <p className="container min-h-[calc(100vh-189px)]">
+        There was an error loading the products.
+      </p>
+    );
 
   return (
     <section className="container bg-background py-8 lg:py-10">
       <div className="">
-        <SubTitle title={title} btn="View More" />
+        <SubTitle title={title} btn="View More" link="/products" />
         <div className="grid gap-4 lg:gap-8 sm:grid-cols-2 md:grid-cols-2 xl:grid-cols-4">
           {products.map((product) => (
             <ProductCard key={product._id} {...product} />

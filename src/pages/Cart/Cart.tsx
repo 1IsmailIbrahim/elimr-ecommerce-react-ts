@@ -4,22 +4,46 @@ import { Link, useNavigate } from "react-router-dom";
 import {
   useClearCartMutation,
   useGetCartQuery,
+  useApplyCouponMutation,
 } from "@/app/services/cartApiSlice";
 import CartItem from "@/components/Cart/CartItem";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
 import { ICartProduct } from "@/interfaces";
+import { useToast } from "@/components/ui/use-toast";
 
 const CartPage = () => {
   const navigate = useNavigate();
-  const [promoCode, setPromoCode] = useState<string>("");
+  const [coupon, setCoupon] = useState<string>("");
   const { data: cartData, isLoading, isError } = useGetCartQuery();
   const [clearCart] = useClearCartMutation();
+  const [applyCoupon] = useApplyCouponMutation();
+  const { toast } = useToast();
+  const [totalAfterDiscount, setTotalAfterDiscount] = useState<
+    number | undefined
+  >(0);
 
   const cartProducts: ICartProduct[] = cartData?.data?.products || [];
 
-  const goBack = () => navigate(-1);
+  const handleApplyCoupon = async () => {
+    try {
+      const res = await applyCoupon({ couponName: coupon });
+      setTotalAfterDiscount(res.data?.data.totalAfterDiscount);
+      toast({
+        title: "Promo code applied successfully!",
+        variant: "success",
+      });
+    } catch (error) {
+      toast({
+        title: "Error applying promo code",
+        variant: "destructive",
+      });
+      console.error("Error applying promo code:", error);
+    }
+  };
 
+  console.log(cartData);
+  const goBack = () => navigate(-1);
   if (isLoading)
     return (
       <div className="container min-h-[calc(100vh-189px)]">Loading...</div>
@@ -69,26 +93,29 @@ const CartPage = () => {
           )}
         </div>
         <div className="mt-6">
-          <label htmlFor="promoCode" className="block text-lg font-semibold">
+          <label htmlFor="coupon" className="block text-lg font-semibold">
             Promo Code
           </label>
           <div className="flex items-center gap-2 mt-2">
             <Input
               type="text"
-              id="promoCode"
-              value={promoCode}
-              onChange={(e) => setPromoCode(e.target.value)}
+              id="coupon"
+              value={coupon}
+              onChange={(e) => setCoupon(e.target.value)}
               className="w-1/3 border rounded-lg p-2"
               placeholder="Enter promo code"
             />
-            <Button onClick={() => alert("Promo code applied!")}>Apply</Button>
+            <Button onClick={handleApplyCoupon}>Apply</Button>
           </div>
         </div>
         <div className="mt-6 flex justify-between items-center">
           <div className="flex flex-col md:flex-row gap-4">
             <p className="text-lg font-semibold">Total:</p>
             <span className="text-lg font-semibold">
-              ${cartData?.data.totalCartPrice.toFixed(2)}
+              $
+              {(totalAfterDiscount ?? 0) >= 1
+                ? totalAfterDiscount?.toFixed(2)
+                : cartData?.data.totalCartPrice.toFixed(2)}
             </span>
           </div>
           <div className="flex flex-col md:flex-row gap-4">

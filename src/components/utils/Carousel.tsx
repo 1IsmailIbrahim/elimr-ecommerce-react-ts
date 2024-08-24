@@ -1,5 +1,10 @@
 import * as React from "react";
 import Autoplay from "embla-carousel-autoplay";
+import image1 from "@/images/carousel-image-1.jpg";
+import image2 from "@/images/carousel-image-2.jpg";
+import image3 from "@/images/carousel-image-3.jpg";
+import image4 from "@/images/carousel-image-4.jpg";
+import image5 from "@/images/carousel-image-5.jpg";
 
 import {
   Carousel,
@@ -7,13 +12,7 @@ import {
   CarouselItem,
 } from "@/components/ui/carousel";
 
-const images = [
-  "/src/images/carousel-image-1.jpg",
-  "/src/images/carousel-image-2.jpg",
-  "/src/images/carousel-image-3.jpg",
-  "/src/images/carousel-image-4.jpg",
-  "/src/images/carousel-image-5.jpg",
-];
+const images = [image1, image2, image3, image4, image5];
 
 const clonedImages = [...images, images[0]];
 

@@ -72,8 +72,6 @@ export interface IReview {
     name: string;
   };
   product: string;
-  createdAt: string;
-  updatedAt: string;
 }
 
 export interface IGetReviewListResponse {
@@ -91,22 +89,6 @@ export interface IGetReviewListArgs {
   page: number;
   productId: string;
 }
-
-// export interface ICartResponse {
-//   data: {
-//     products: IProduct[];
-//   };
-// }
-
-// export interface IAddToCartRequest {
-//   _id: string;
-//   color?: string;
-//   quantity?: number;
-// }
-
-// export interface IUpdateQuantityBody {
-//   quantity: number;
-// }
 
 export interface ICartProduct {
   product: IProduct;
@@ -139,7 +121,22 @@ export interface IAddProductToCartRequest {
 export interface IUpdateQuantityRequest {
   id: string;
   body: {
-    quantity: number;
+    count: number;
+  };
+}
+
+// Add the updated fields to your ICartResponse interface
+export interface ICartCouponResponse {
+  status: string;
+  numOfCartItems: number;
+  coupon?: string;
+  data: {
+    _id: string;
+    products: ICartProduct[];
+    cartOwner: string;
+    totalCartPrice: number;
+    totalAfterDiscount?: number;
+    coupon?: string;
   };
 }
 
@@ -168,4 +165,21 @@ export interface UpdateUserRequest {
 export interface ChangePasswordRequest {
   currentPassword: string;
   newPassword: string;
+}
+
+// Define the address interface
+export interface IAddress {
+  alias: string;
+  details: string;
+  phone: string;
+  city: string;
+  postalCode: string;
+  _id: string;
+}
+
+// Define the API response structure
+export interface IAddressResponse {
+  status: string;
+  message: string;
+  data: IAddress[];
 }

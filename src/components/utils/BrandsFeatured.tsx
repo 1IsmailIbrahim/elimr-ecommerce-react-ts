@@ -24,7 +24,7 @@ const BrandsFeatured = () => {
   return (
     <div className="w-full py-8 lg:py-10">
       <section className="w-full">
-        <SubTitle title="Brands" btn="View More" />
+        <SubTitle title="Brands" btn="View More" link="/brands" />
       </section>
       <section className="w-full py-8">
         <div className="container grid grid-cols-1 gap-4 px-4 sm:grid-cols-2 md:grid-cols-3 md:gap-6 lg:grid-cols-5 lg:gap-8">

@@ -13,6 +13,8 @@ import {
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import LoginPage from "@/pages/Auth/LoginPage";
 import RegisterPage from "@/pages/Auth/RegisterPage";
+import AllCategoryPage from "@/pages/Category/AllCategory";
+import AllBrands from "@/pages/brands/AllBrands";
 
 const storedUser = localStorage.getItem("user");
 const user = storedUser ? JSON.parse(storedUser) : null;
@@ -28,10 +30,12 @@ const router = createBrowserRouter(
         <Route index element={<HomePage />} />
         <Route path="products" element={<ProductPage />} />
         <Route path="product/:id" element={<ProductPageInfo />} />
+        <Route path="categories" element={<AllCategoryPage />} />
+        <Route path="brands" element={<AllBrands />} />
         <Route path="profile" element={<UserProfile />} />
-        <Route path="/register" element={<RegisterPage />} />
+        <Route path="register" element={<RegisterPage />} />
         <Route
-          path="/login"
+          path="login"
           element={
             <ProtectedRoute isAllowed={!token} redirectPath="/">
               <LoginPage />

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useToast } from "@/components/ui/use-toast";
@@ -11,9 +11,7 @@ import { useLogInMutation } from "@/app/features/authSlice";
 
 const LoginPage = () => {
   const [login, { isLoading }] = useLogInMutation();
-  const navigate = useNavigate();
   const { toast } = useToast();
-
   const [showPassword, setShowPassword] = useState(false);
   const togglePasswordVisibility = () => setShowPassword(!showPassword);
 
@@ -42,7 +40,7 @@ const LoginPage = () => {
         formik.resetForm();
 
         setTimeout(() => {
-          navigate("/");
+          location.replace("/");
         }, 2000);
       } catch (error) {
         toast({

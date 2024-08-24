@@ -32,6 +32,8 @@ const toastVariants = cva(
           "border-transparent bg-green-500 dark:bg-green-600 text-white hover:bg-green-400 dark:hover:bg-green-900",
         destructive:
           "border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80",
+        warning:
+          "border-transparent bg-yellow-500 dark:bg-yellow-600 text-white hover:bg-yellow-400 dark:hover:bg-yellow-900",
       },
     },
     defaultVariants: {

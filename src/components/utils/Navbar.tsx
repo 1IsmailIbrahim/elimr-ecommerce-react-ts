@@ -21,21 +21,53 @@ import { Link, NavLink, useNavigate } from "react-router-dom";
 import ModeToggle from "./mode-toggle";
 import Search from "./Search";
 
+interface User {
+  name: string;
+}
+
 const Navbar = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [hasToken, setHasToken] = useState(false);
+  const [hasToken, setHasToken] = useState(!!localStorage.getItem("token"));
+  const [user, setUser] = useState<User | null>(null);
+
   const navigate = useNavigate();
 
+  // Handle token and user changes in localStorage
   useEffect(() => {
-    const token = localStorage.getItem("token");
-    setHasToken(!!token);
+    const updateUserData = () => {
+      const token = localStorage.getItem("token");
+      const storedUser = localStorage.getItem("user");
+
+      setHasToken(!!token);
+
+      if (storedUser) {
+        try {
+          const parsedUser: User = JSON.parse(storedUser);
+          setUser(parsedUser);
+        } catch (error) {
+          console.error("Failed to parse user data:", error);
+          setUser(null);
+        }
+      } else {
+        setUser(null);
+      }
+    };
+
+    updateUserData();
+
+    window.addEventListener("storage", updateUserData);
+
+    return () => {
+      window.removeEventListener("storage", updateUserData);
+    };
   }, []);
 
   const handleSignOut = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
     setHasToken(false);
+    setUser(null);
     navigate("/login");
   };
 
@@ -98,39 +130,32 @@ const Navbar = () => {
                   </Button>
                 </DropdownMenuItem>
                 {/* Conditionally render Cart or Register icon */}
-                <DropdownMenuItem className="py-2">
+                <DropdownMenuItem className="py-2 hover:bg-muted">
                   <Link
                     to={hasToken ? "/cart" : "/register"}
                     className="w-full"
                   >
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="w-full justify-start text-lg font-medium"
+                    <NavLink
+                      to="/cart"
+                      className="w-full flex items-center justify-start text-lg font-medium"
                     >
-                      {hasToken ? (
+                      {hasToken && (
                         <>
                           <ShoppingCart className="h-5 w-5" />
                           <span className="ml-2">Cart</span>
                         </>
-                      ) : (
-                        <>
-                          <LogIn className="h-5 w-5" />
-                          <span className="ml-2">Register</span>
-                        </>
                       )}
-                    </Button>
+                    </NavLink>
                   </Link>
                 </DropdownMenuItem>
-                <DropdownMenuItem className="py-2">
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="w-full justify-start text-lg font-medium"
+                <DropdownMenuItem className="py-2 hover:bg-muted">
+                  <NavLink
+                    to="/profile"
+                    className="w-full flex items-center justify-start text-lg font-medium"
                   >
                     <User className="h-5 w-5" />
                     <span className="ml-2">Profile</span>
-                  </Button>
+                  </NavLink>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem className="py-2">
@@ -157,62 +182,73 @@ const Navbar = () => {
             <SearchIcon className="h-5 w-5" />
             <span className="sr-only">Search</span>
           </Button>
-          <Link to={hasToken ? "/cart" : "/register"}>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="hidden md:flex rounded-full"
-            >
-              {hasToken ? (
-                <ShoppingCart className="h-5 w-5" />
-              ) : (
-                <LogIn className="h-5 w-5" />
-              )}
-              <span className="sr-only">{hasToken ? "Cart" : "Register"}</span>
-            </Button>
-          </Link>
-          <ModeToggle />
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
+          {/* Conditionally render Cart or Register button */}
+          {hasToken && (
+            <Link to="/cart">
               <Button
                 variant="ghost"
                 size="icon"
                 className="hidden md:flex rounded-full"
               >
-                <Avatar className="h-8 w-8">
-                  <AvatarImage src="/placeholder-user.jpg" alt="User" />
-                  <AvatarFallback>ER</AvatarFallback>
-                </Avatar>
-                <span className="sr-only">Toggle user menu</span>
+                <ShoppingCart className="h-5 w-5" />
+                <span className="sr-only">Cart</span>
               </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem>
-                <NavLink to="/profile" className="flex items-center gap-2">
-                  <div className="h-4 w-4" />
-                  <span>Profile</span>
-                </NavLink>
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <NavLink to="/settings" className="flex items-center gap-2">
-                  <div className="h-4 w-4" />
-                  <span>Settings</span>
-                </NavLink>
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem>
+            </Link>
+          )}
+          <ModeToggle />
+          {/* User Avatar or Register Button */}
+          {hasToken ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="w-full justify-center font-medium"
-                  onClick={handleSignOut}
+                  className="hidden md:flex rounded-full"
                 >
-                  <LogOut className="h-4 w-4" />
-                  <span className="ml-2">Sign out</span>
+                  <Avatar className="h-8 w-8">
+                    <AvatarImage src="/placeholder-user.jpg" alt="User" />
+                    <AvatarFallback>
+                      {`${user?.name[0].toUpperCase()}${user?.name
+                        .slice(-1)
+                        .toUpperCase()}` || "UN"}
+                    </AvatarFallback>
+                  </Avatar>
+                  <span className="sr-only">Toggle user menu</span>
                 </Button>
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem>
+                  <NavLink to="/profile" className="flex items-center gap-2">
+                    <div className="h-4 w-4" />
+                    <span>Profile</span>
+                  </NavLink>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="w-full justify-center font-medium"
+                    onClick={handleSignOut}
+                  >
+                    <LogOut className="h-4 w-4" />
+                    <span className="ml-2">Sign out</span>
+                  </Button>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <Link to="/register">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="hidden md:flex rounded-full"
+              >
+                <LogIn className="h-5 w-5" />
+                <span className="sr-only">Register</span>
+              </Button>
+            </Link>
+          )}
         </div>
       </div>
       <Search isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />

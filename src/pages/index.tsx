@@ -2,14 +2,14 @@ import Banner from "@/components/utils/Banner";
 import ProductsCollectionList from "@/components/Products/ProductsCollectionList";
 import BrandsFeatured from "@/components/utils/BrandsFeatured";
 import CustomCarousel from "@/components/utils/Carousel";
-import Categories from "@/components/Category/Categories";
+import HomeCategories from "@/components/Category/HomeCategory";
 
 const HomePage = () => {
   return (
     <>
       <CustomCarousel />
       <div className="container mt-8">
-        <Categories />
+        <HomeCategories />
         <ProductsCollectionList title="Best Product" />
         <Banner />
         <ProductsCollectionList title="Latest fashion" />
