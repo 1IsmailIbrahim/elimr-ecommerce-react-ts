@@ -14,7 +14,6 @@ export interface IProduct {
   subcategory: string[];
   reviews: string[];
   sizes?: string[]; // Optional if not provided in response
-  colors?: string[]; // Optional if not provided in response
   brand: string;
   ratingsQuantity: number;
   ratingsAverage: number;
@@ -23,7 +22,6 @@ export interface IProduct {
 export interface ICategory {
   _id: string;
   name: string;
-  slug: string;
   image: string;
 }
 
@@ -55,6 +53,7 @@ export interface IPaginationResult {
   currentPage: number;
   numberOfPages: number;
   limit: number;
+  nextPage: number;
 }
 
 export interface IGetBrandsResponse {

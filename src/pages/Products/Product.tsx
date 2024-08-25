@@ -14,6 +14,7 @@ import { useGetProductListQuery } from "@/app/services/productsApiSlice";
 import { useGetBrandListQuery } from "@/app/services/brandsApiSlice";
 import { useGetCategoryListQuery } from "@/app/services/categoriesApiSlice";
 import { filterProductsByFilters } from "@/utils/functions";
+import { CustomPagination } from "@/components/ui/CustomPagination";
 
 interface Filters {
   category: string[];
@@ -27,12 +28,14 @@ const ProductPage = () => {
     brand: [],
     priceRange: [0, 10000],
   });
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
 
   const {
     data: productsData,
     isLoading: loadingProducts,
     error: errorProducts,
-  } = useGetProductListQuery({ limit: 100, page: 1 });
+  } = useGetProductListQuery({ limit: itemsPerPage, page: currentPage });
 
   const {
     data: categoriesData,
@@ -46,10 +49,8 @@ const ProductPage = () => {
     error: errorBrands,
   } = useGetBrandListQuery({ limit: 100, page: 1 });
 
-  // Check if productsData is defined and is an array
   const products: IProduct[] = productsData ? productsData.data : [];
 
-  // Handle loading and error states
   if (loadingProducts || loadingCategories || loadingBrands) {
     return (
       <div className="container min-h-[calc(100vh-189px)]">Loading...</div>
@@ -64,7 +65,6 @@ const ProductPage = () => {
     );
   }
 
-  // filter products
   const filteredProducts = filterProductsByFilters(
     products,
     selectedFilters,
@@ -96,14 +96,16 @@ const ProductPage = () => {
     });
   };
 
+  const handlePageChange = (pageNumber: number) => {
+    setCurrentPage(pageNumber);
+  };
+
   return (
     <div className="w-full min-h-[calc(100vh-(189px))]">
       <div className="container grid md:grid-cols-[280px_1fr] gap-4 lg:gap-8 p-4 md:p-8">
-        {/* Filters Section */}
         <div className="rounded-lg p-2 md:p-6">
           <h2 className="text-xl font-bold mb-4">Filters</h2>
           <Accordion type="single" collapsible>
-            {/* Categories */}
             <AccordionItem value="category">
               <AccordionTrigger className="text-base">
                 Category
@@ -127,7 +129,6 @@ const ProductPage = () => {
               </AccordionContent>
             </AccordionItem>
 
-            {/* Brands */}
             <AccordionItem value="brand">
               <AccordionTrigger className="text-base">Brand</AccordionTrigger>
               <AccordionContent>
@@ -149,7 +150,6 @@ const ProductPage = () => {
               </AccordionContent>
             </AccordionItem>
 
-            {/* Price Range */}
             <AccordionItem value="priceRange">
               <AccordionTrigger className="text-base">
                 Price Range
@@ -181,12 +181,17 @@ const ProductPage = () => {
             </AccordionItem>
           </Accordion>
         </div>
-
-        {/* Products Section */}
-        <div className="grid gap-4 lg:gap-8 sm:grid-cols-2 md:grid-cols-2 xl:grid-cols-3 ">
-          {filteredProducts.map((product) => (
-            <ProductCard key={product._id} {...product} />
-          ))}
+        <div className="space-y-28">
+          <div className=" grid gap-4 lg:gap-8 sm:grid-cols-2 md:grid-cols-2 xl:grid-cols-3 ">
+            {filteredProducts.map((product) => (
+              <ProductCard key={product._id} {...product} />
+            ))}
+          </div>
+          <CustomPagination
+            currentPage={currentPage}
+            totalPages={productsData?.paginationResult.numberOfPages || 0}
+            onPageChange={handlePageChange}
+          />
         </div>
       </div>
     </div>

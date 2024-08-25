@@ -1,0 +1,21 @@
+import DashboardOrders from "./Orders";
+import DashboardProducts from "./Products";
+import DashboardCustomers from "./Customers";
+import DashboardCategories from "./Categories";
+import { useState } from "react";
+import SidebarDashboard from "./SidebarDashboard";
+
+const AdminDashboard = () => {
+  const [activePage, setActivePage] = useState("products");
+
+  return (
+    <SidebarDashboard activePage={activePage} setActivePage={setActivePage}>
+      {activePage === "orders" && <DashboardOrders />}
+      {activePage === "products" && <DashboardProducts />}
+      {activePage === "customers" && <DashboardCustomers />}
+      {activePage === "categories" && <DashboardCategories />}
+    </SidebarDashboard>
+  );
+};
+
+export default AdminDashboard;

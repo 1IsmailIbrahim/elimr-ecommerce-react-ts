@@ -1,4 +1,4 @@
-import { IProduct } from "@/interfaces";
+import { IPaginationResult, IProduct } from "@/interfaces";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 export const productsApiSlice = createApi({
@@ -11,7 +11,11 @@ export const productsApiSlice = createApi({
   }),
   endpoints: (builder) => ({
     getProductList: builder.query<
-      { data: IProduct[]; total: number },
+      {
+        data: IProduct[];
+        paginationResult: IPaginationResult;
+        results: number;
+      },
       { limit: number; page: number }
     >({
       query: (arg) => {
@@ -50,7 +54,7 @@ export const productsApiSlice = createApi({
       },
     }),
 
-    createProduct: builder.mutation<IProduct, Partial<IProduct>>({
+    createProduct: builder.mutation<IProduct, FormData>({
       query: (body) => {
         return {
           url: `/products`,
@@ -63,50 +67,48 @@ export const productsApiSlice = createApi({
       },
       invalidatesTags: [{ type: "Products", id: "LIST" }],
     }),
-    //     updateProduct: builder.mutation<
-    //       IProduct,
-    //       { id: string; body: Partial<IProduct> }
-    //     >({
-    //       query: ({ id, body }) => {
-    //         return {
-    //           url: `/products/${id}`,
-    //           method: "PUT",
-    //           body,
-    //           headers: {
-    //             Authorization: `Bearer ${localStorage.getItem("token")}`,
-    //           },
-    //         };
-    //       },
-    //       async onQueryStarted({ id, ...patch }, { dispatch, queryFulfilled }) {
-    //         const patchResult = dispatch(
-    //           productsApiSlice.util.updateQueryData(
-    //             "getProductList",
-    //             id,
-    //             (draft) => {
-    //               Object.assign(draft, patch);
-    //             }
-    //           )
-    //         );
-    //         try {
-    //           await queryFulfilled;
-    //         } catch {
-    //           patchResult.undo();
-    //         }
-    //       },
-    //       invalidatesTags: [{ type: "Products", id: "LIST" }],
-    //     }),
-    //     deleteProduct: builder.mutation<{ success: boolean }, string>({
-    //       query: (id) => {
-    //         return {
-    //           url: `/products/${id}`,
-    //           method: "DELETE",
-    //           headers: {
-    //             Authorization: `Bearer ${localStorage.getItem("token")}`,
-    //           },
-    //         };
-    //       },
-    //       invalidatesTags: [{ type: "Products", id: "LIST" }],
-    //     }),
+    updateProduct: builder.mutation<void, { id: string; body: FormData }>({
+      query: ({ id, body }) => {
+        return {
+          url: `/products/${id}`,
+          method: "PUT",
+          body,
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
+          },
+        };
+      },
+      async onQueryStarted({ body }, { dispatch, queryFulfilled }) {
+        const patchResult = dispatch(
+          productsApiSlice.util.updateQueryData(
+            "getProductList",
+            { limit: 5, page: 1 },
+            (draft) => {
+              Object.assign(draft, body);
+            }
+          )
+        );
+        try {
+          await queryFulfilled;
+        } catch {
+          patchResult.undo();
+        }
+      },
+      invalidatesTags: [{ type: "Products", id: "LIST" }],
+    }),
+
+    deleteProduct: builder.mutation<{ success: boolean }, string>({
+      query: (id) => {
+        return {
+          url: `/products/${id}`,
+          method: "DELETE",
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
+          },
+        };
+      },
+      invalidatesTags: [{ type: "Products", id: "LIST" }],
+    }),
     //     getProductListByCategory: builder.query<
     //       { data: IProduct[] },
     //       { id: string; limit: number; page: number }
@@ -177,8 +179,8 @@ export const {
   useCreateProductMutation,
   useGetProductQuery,
   useGetProductListLikeQuery,
-  // useDeleteProductMutation,
-  // useUpdateProductMutation,
+  useDeleteProductMutation,
+  useUpdateProductMutation,
   // useGetProductListByCategoryQuery,
   // useGetProductListByBrandQuery,
   // useSearchProductsQuery,

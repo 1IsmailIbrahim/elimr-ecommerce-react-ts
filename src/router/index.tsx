@@ -15,6 +15,8 @@ import LoginPage from "@/pages/Auth/LoginPage";
 import RegisterPage from "@/pages/Auth/RegisterPage";
 import AllCategoryPage from "@/pages/Category/AllCategory";
 import AllBrands from "@/pages/brands/AllBrands";
+import AdminDashboard from "@/pages/Admin";
+import AdminLayout from "@/pages/Admin/AdminLayout";
 
 const storedUser = localStorage.getItem("user");
 const user = storedUser ? JSON.parse(storedUser) : null;
@@ -55,6 +57,19 @@ const router = createBrowserRouter(
         />
       </Route>
       {/* Page Not Found */}
+      <Route path="/dashboard" element={<AdminLayout />}>
+        <Route
+          index
+          element={
+            <ProtectedRoute
+              isAllowed={isAuthenticated && isAdmin}
+              redirectPath="/"
+            >
+              <AdminDashboard />
+            </ProtectedRoute>
+          }
+        />
+      </Route>
       <Route path="*" element={<PageNotFound />} />
     </>
   )
