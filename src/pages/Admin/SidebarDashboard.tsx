@@ -93,8 +93,8 @@ const SidebarDashboard: React.FC<SidebarLayoutProps> = ({
           </div>
           <div>
             <DropdownMenu>
-              <DropdownMenuTrigger className="lg:hidden">
-                <Button variant="ghost" className="rounded-full">
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" className="rounded-full lg:hidden">
                   <Menu className="h-6 w-6" />
                 </Button>
               </DropdownMenuTrigger>
@@ -129,8 +129,8 @@ const SidebarDashboard: React.FC<SidebarLayoutProps> = ({
             </DropdownMenu>
           </div>
           <div className="flex items-center gap-4 md:ml-auto md:gap-2 lg:gap-4">
+            <ModeToggle />
             <DropdownMenu>
-              <ModeToggle />
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="rounded-full">
                   <Avatar className="h-8 w-8">

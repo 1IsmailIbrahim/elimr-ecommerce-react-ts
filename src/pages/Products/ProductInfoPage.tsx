@@ -13,7 +13,6 @@ import { useAddProductToCartMutation } from "@/app/services/cartApiSlice";
 import { useToast } from "@/components/ui/use-toast";
 import Spinner from "@/components/utils/Spinner";
 
-// Define a User type
 interface IUser {
   role: string;
 }

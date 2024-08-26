@@ -1,4 +1,9 @@
-import { ChangePasswordRequest, UpdateUserRequest, IUser } from "@/interfaces";
+import {
+  ChangePasswordRequest,
+  UpdateUserRequest,
+  IUser,
+  IUserResponse,
+} from "@/interfaces";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 export const userApiSlice = createApi({
@@ -21,7 +26,14 @@ export const userApiSlice = createApi({
       },
       providesTags: [{ type: "UserApi", id: "LIST" }],
     }),
-
+    getUsersList: builder.query<IUserResponse, void>({
+      query: () => ({
+        url: ``,
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+        },
+      }),
+    }),
     updateUser: builder.mutation<IUser, UpdateUserRequest>({
       query: (body) => {
         return {
@@ -86,4 +98,5 @@ export const {
   useGetUserQuery,
   useUpdateUserMutation,
   useChangeMyPasswordMutation,
+  useGetUsersListQuery,
 } = userApiSlice;

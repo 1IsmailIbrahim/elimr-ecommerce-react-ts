@@ -139,6 +139,21 @@ export interface ICartCouponResponse {
   };
 }
 
+export interface User {
+  _id: string;
+  name: string;
+  slug?: string;
+  email: string;
+  phone: string;
+  password: string;
+  role: string;
+  active: boolean;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  wishlist?: any[];
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  addresses?: any[];
+}
+
 export interface IUser {
   data: {
     _id: string;
@@ -154,6 +169,12 @@ export interface IUser {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     addresses?: any[];
   };
+}
+// Define the API response structure
+export interface IUserResponse {
+  results: number;
+  paginationResult: IPaginationResult;
+  data: User[];
 }
 
 export interface UpdateUserRequest {

@@ -1,8 +1,10 @@
+import image from "@/images/bannar-2.jpg";
+
 const Banner = () => {
   return (
     <section className="text-center md:text-start relative w-full h-[400px] overflow-hidden my-6 md:my-8 rounded">
       <img
-        src="/src/images/bannar-2.jpg"
+        src={image}
         alt="Banner"
         width={1920}
         height={270}

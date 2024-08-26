@@ -16,6 +16,7 @@ import {
   User,
   LogOut,
   LogIn,
+  LayoutDashboard,
 } from "lucide-react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import ModeToggle from "./mode-toggle";
@@ -23,6 +24,7 @@ import Search from "./Search";
 
 interface User {
   name: string;
+  role?: string;
 }
 
 const Navbar = () => {
@@ -139,7 +141,7 @@ const Navbar = () => {
                       to="/cart"
                       className="w-full flex items-center justify-start text-lg font-medium"
                     >
-                      {hasToken && (
+                      {hasToken && user?.role !== "admin" && (
                         <>
                           <ShoppingCart className="h-5 w-5" />
                           <span className="ml-2">Cart</span>
@@ -157,7 +159,19 @@ const Navbar = () => {
                     <span className="ml-2">Profile</span>
                   </NavLink>
                 </DropdownMenuItem>
-                <DropdownMenuSeparator />
+                {user?.role && user.role == "admin" && (
+                  <>
+                    <DropdownMenuItem>
+                      <NavLink
+                        to="/Dashboard"
+                        className="w-full flex items-center justify-start text-lg font-medium"
+                      >
+                        <LayoutDashboard className="h-5 w-5" />
+                        <span className="ml-2">Dashboard</span>
+                      </NavLink>
+                    </DropdownMenuItem>
+                  </>
+                )}
                 <DropdownMenuItem className="py-2">
                   <Button
                     variant="ghost"
@@ -183,7 +197,7 @@ const Navbar = () => {
             <span className="sr-only">Search</span>
           </Button>
           {/* Conditionally render Cart or Register button */}
-          {hasToken && (
+          {hasToken && user?.role !== "admin" && (
             <Link to="/cart">
               <Button
                 variant="ghost"
@@ -224,6 +238,20 @@ const Navbar = () => {
                   </NavLink>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
+                {user?.role && user.role == "admin" && (
+                  <>
+                    <DropdownMenuItem>
+                      <NavLink
+                        to="/Dashboard"
+                        className="flex items-center gap-2"
+                      >
+                        <div className="h-4 w-4" />
+                        <span>Dashboard</span>
+                      </NavLink>
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                  </>
+                )}
                 <DropdownMenuItem>
                   <Button
                     variant="ghost"
