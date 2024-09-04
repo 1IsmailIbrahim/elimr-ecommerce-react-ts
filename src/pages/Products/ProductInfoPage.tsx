@@ -2,9 +2,11 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Button } from "../../components/ui/button";
 import { Badge } from "../../components/ui/badge";
-import ProductsCollectionList from "../../components/Products/ProductsCollectionList";
 import { IProduct } from "@/interfaces";
-import { useGetProductQuery } from "@/app/services/productsApiSlice";
+import {
+  useGetProductListByCategoryQuery,
+  useGetProductQuery,
+} from "@/app/services/productsApiSlice";
 import { useGetBrandListQuery } from "@/app/services/brandsApiSlice";
 import { useGetCategoryListQuery } from "@/app/services/categoriesApiSlice";
 import StarRating from "@/components/utils/StarRating";
@@ -12,6 +14,7 @@ import CustomerReviews from "@/components/utils/CustomerReviews";
 import { useAddProductToCartMutation } from "@/app/services/cartApiSlice";
 import { useToast } from "@/components/ui/use-toast";
 import Spinner from "@/components/utils/Spinner";
+import ProductsCollectionItem from "@/components/Products/ProductsCollectionItem";
 
 interface IUser {
   role: string;
@@ -36,16 +39,23 @@ const ProductImage = ({
 
 const ProductPageInfo = () => {
   const { id } = useParams<{ id: string }>();
-  const [addToCart, { isLoading: cartLoading }] = useAddProductToCartMutation();
-  const { toast } = useToast();
-
   const productId = id as string;
-  const { data, error, isLoading } = useGetProductQuery({ id: productId });
   const [mainImage, setMainImage] = useState<string>("");
   const [indexColor, setIndexColor] = useState<number>(0);
   const [user, setUser] = useState<IUser | null>(null);
+  const { toast } = useToast();
+  const [addToCart, { isLoading: cartLoading }] = useAddProductToCartMutation();
+  const { data, error, isLoading } = useGetProductQuery({ id: productId });
+  const categoryId = data?.data.category || "";
 
-  // Fetch category and brand data
+  const { data: productsCategoryData } = useGetProductListByCategoryQuery({
+    id: categoryId,
+    limit: 4,
+    page: 1,
+  });
+
+  const productsCategory: IProduct[] = productsCategoryData?.data ?? [];
+
   const { data: categoryData } = useGetCategoryListQuery({
     limit: 10,
     page: 1,
@@ -95,7 +105,9 @@ const ProductPageInfo = () => {
     };
 
     const getCategoryNameById = (id: string) => {
-      const category = categoryData?.data.find((c) => c._id === id);
+      const category = categoryData?.data.find((c) => {
+        c._id === id;
+      });
       return category ? category.name : "Unknown Category";
     };
 
@@ -240,7 +252,11 @@ const ProductPageInfo = () => {
           </div>
         </div>
         <CustomerReviews id={{ id: productId }} />
-        <ProductsCollectionList title="Products you may like" />
+        <ProductsCollectionItem
+          products={productsCategory}
+          title="Products you may like"
+          link={`/category/${product.category}`}
+        />
       </>
     );
   }

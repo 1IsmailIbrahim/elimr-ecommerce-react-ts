@@ -9,7 +9,7 @@ import {
 
 const DashboardCustomers = () => {
   const { data, isError, isLoading } = useGetUsersListQuery();
-  console.log(data);
+
   if (isLoading) {
     return <div className="w-full px-4 py-8">Loading...</div>;
   }
@@ -17,6 +17,9 @@ const DashboardCustomers = () => {
   if (isError) {
     return <div className="w-full px-4 py-8">Error loading users.</div>;
   }
+
+  const nonAdminUsers =
+    data?.data.filter((user) => user.role !== "admin") || [];
 
   return (
     <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-6">
@@ -29,32 +32,36 @@ const DashboardCustomers = () => {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            {data?.data.map((user) => (
-              <div key={user.email} className="p-4 border-b">
-                <p>
-                  <strong>Name:</strong> {user.name}
-                </p>
-                <p>
-                  <strong>Email:</strong> {user.email}
-                </p>
-                <p>
-                  <strong>Phone:</strong> {user.phone}
-                </p>
-                <p>
-                  <strong>Role:</strong> {user.role}
-                </p>
-                {user.wishlist && user.wishlist.length > 0 && (
+            {nonAdminUsers.length > 0 ? (
+              nonAdminUsers.map((user) => (
+                <div key={user.email} className="p-4 border-b">
                   <p>
-                    <strong>Wishlist Items:</strong> {user.wishlist.length}
+                    <strong>Name:</strong> {user.name}
                   </p>
-                )}
-                {user.addresses && user.addresses.length > 0 && (
                   <p>
-                    <strong>Addresses:</strong> {user.addresses.length}
+                    <strong>Email:</strong> {user.email}
                   </p>
-                )}
-              </div>
-            ))}
+                  <p>
+                    <strong>Phone:</strong> {user.phone}
+                  </p>
+                  <p>
+                    <strong>Role:</strong> {user.role}
+                  </p>
+                  {user.wishlist && user.wishlist.length > 0 && (
+                    <p>
+                      <strong>Wishlist Items:</strong> {user.wishlist.length}
+                    </p>
+                  )}
+                  {user.addresses && user.addresses.length > 0 && (
+                    <p>
+                      <strong>Addresses:</strong> {user.addresses.length}
+                    </p>
+                  )}
+                </div>
+              ))
+            ) : (
+              <div className="p-4">No customers found.</div>
+            )}
           </CardContent>
         </Card>
       </div>

@@ -1,6 +1,5 @@
 import { IProduct, ICategory, IBrand } from "../interfaces";
 
-// function to filter products by selected filters
 export const filterProductsByFilters = (
   products: IProduct[],
   selectedFilters: {
@@ -21,8 +20,6 @@ export const filterProductsByFilters = (
     ) {
       return false;
     }
-
-    // Filter by brand ID
     if (
       selectedFilters.brand.length > 0 &&
       !selectedFilters.brand.includes(
@@ -31,8 +28,6 @@ export const filterProductsByFilters = (
     ) {
       return false;
     }
-
-    // Filter by price range
     if (
       product.price < selectedFilters.priceRange[0] ||
       product.price > selectedFilters.priceRange[1]

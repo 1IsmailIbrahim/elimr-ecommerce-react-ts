@@ -17,7 +17,7 @@ const ProductCard = ({
   return (
     <div className="bg-card dark:border rounded-lg overflow-hidden shadow-lg group h-80">
       <Link to={`/product/${_id}`} className="block h-full">
-        <div className="relative h-2/3">
+        <div className="relative pt-2 h-2/3">
           <img
             src={imageCover}
             alt={title}
@@ -39,7 +39,9 @@ const ProductCard = ({
           <div className="flex items-center justify-between mt-2">
             <div className="flex items-center gap-1">
               <StarIcon className="w-5 h-5 fill-primary" />
-              <span className="text-sm text-muted-foreground">{ratingsAverage}</span>
+              <span className="text-sm text-muted-foreground">
+                {ratingsAverage}
+              </span>
             </div>
             <div className="flex flex-col items-end">
               {!priceAfterDiscount ? (

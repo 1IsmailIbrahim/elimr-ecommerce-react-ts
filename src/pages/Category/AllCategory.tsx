@@ -29,6 +29,7 @@ const AllCategoryPage = () => {
         <div className="grid grid-cols-2 gap-4 px-4 md:grid-cols-3 md:gap-6 lg:grid-cols-5 lg:gap-8">
           {data?.data.map((category) => (
             <CategoryCard
+              _id={category._id}
               key={category._id}
               name={category.name}
               image={category.image}

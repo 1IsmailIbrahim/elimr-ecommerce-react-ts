@@ -17,6 +17,8 @@ import AllCategoryPage from "@/pages/Category/AllCategory";
 import AllBrands from "@/pages/brands/AllBrands";
 import AdminDashboard from "@/pages/Admin";
 import AdminLayout from "@/pages/Admin/AdminLayout";
+import ProductsByCategory from "@/pages/Products/ProductsByCategory";
+import ProductsByBrand from "@/pages/Products/ProductsByBrand";
 
 const storedUser = localStorage.getItem("user");
 const user = storedUser ? JSON.parse(storedUser) : null;
@@ -32,6 +34,8 @@ const router = createBrowserRouter(
         <Route index element={<HomePage />} />
         <Route path="products" element={<ProductPage />} />
         <Route path="product/:id" element={<ProductPageInfo />} />
+        <Route path="category/:id" element={<ProductsByCategory />} />
+        <Route path="brand/:id" element={<ProductsByBrand />} />
         <Route path="categories" element={<AllCategoryPage />} />
         <Route path="brands" element={<AllBrands />} />
         <Route path="profile" element={<UserProfile />} />

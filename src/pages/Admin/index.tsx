@@ -4,6 +4,7 @@ import DashboardCustomers from "./Customers";
 import DashboardCategories from "./Categories";
 import { useState } from "react";
 import SidebarDashboard from "./SidebarDashboard";
+import DashboardAnalytics from "./Analytics";
 
 const AdminDashboard = () => {
   const [activePage, setActivePage] = useState("products");
@@ -14,6 +15,7 @@ const AdminDashboard = () => {
       {activePage === "products" && <DashboardProducts />}
       {activePage === "customers" && <DashboardCustomers />}
       {activePage === "categories" && <DashboardCategories />}
+      {activePage === "analytics" && <DashboardAnalytics />}
     </SidebarDashboard>
   );
 };

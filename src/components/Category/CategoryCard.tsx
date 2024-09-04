@@ -1,6 +1,14 @@
 import { Link } from "react-router-dom";
 
-const CategoryCard = ({ name, image }: { name: string; image: string }) => {
+const CategoryCard = ({
+  name,
+  image,
+  _id,
+}: {
+  name: string;
+  image: string;
+  _id: string;
+}) => {
   // Split the name into words
   const words = name.split(" ");
 
@@ -9,7 +17,7 @@ const CategoryCard = ({ name, image }: { name: string; image: string }) => {
 
   return (
     <div className="relative group grid [grid-template-areas:stack] overflow-hidden rounded-full">
-      <Link to="#" className="absolute inset-0 z-10">
+      <Link to={`/category/${_id}`} className="absolute inset-0 z-10">
         <span className="sr-only">View {name}</span>
       </Link>
       <img

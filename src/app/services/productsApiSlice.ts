@@ -109,26 +109,34 @@ export const productsApiSlice = createApi({
       },
       invalidatesTags: [{ type: "Products", id: "LIST" }],
     }),
-    //     getProductListByCategory: builder.query<
-    //       { data: IProduct[] },
-    //       { id: string; limit: number; page: number }
-    //     >({
-    //       query: (arg) => {
-    //         return {
-    //           url: `/products?category=${arg.id}&limit=${arg.limit}&page=${arg.page}`,
-    //         };
-    //       },
-    //     }),
-    //     getProductListByBrand: builder.query<
-    //       { data: IProduct[] },
-    //       { id: string; limit: number; page: number }
-    //     >({
-    //       query: (arg) => {
-    //         return {
-    //           url: `/products?brand=${arg.id}&limit=${arg.limit}&page=${arg.page}`,
-    //         };
-    //       },
-    //     }),
+    getProductListByCategory: builder.query<
+      {
+        data: IProduct[];
+        paginationResult: IPaginationResult;
+        results: number;
+      },
+      { id: string; limit: number; page: number }
+    >({
+      query: (arg) => {
+        return {
+          url: `/products?category=${arg.id}&limit=${arg.limit}&page=${arg.page}`,
+        };
+      },
+    }),
+    getProductListByBrand: builder.query<
+      {
+        data: IProduct[];
+        paginationResult: IPaginationResult;
+        results: number;
+      },
+      { id: string; limit: number; page: number }
+    >({
+      query: (arg) => {
+        return {
+          url: `/products?brand=${arg.id}&limit=${arg.limit}&page=${arg.page}`,
+        };
+      },
+    }),
     //     getProductBySearchBar: builder.query<
     //       { data: IProduct[] },
     //       { word: string }
@@ -181,8 +189,8 @@ export const {
   useGetProductListLikeQuery,
   useDeleteProductMutation,
   useUpdateProductMutation,
-  // useGetProductListByCategoryQuery,
-  // useGetProductListByBrandQuery,
+  useGetProductListByCategoryQuery,
+  useGetProductListByBrandQuery,
   // useSearchProductsQuery,
   // useGetProductBySearchBarQuery,
 } = productsApiSlice;

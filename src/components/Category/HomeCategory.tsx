@@ -5,7 +5,7 @@ import CategoryCard from "./CategoryCard";
 const HomeCategories = () => {
   // Fetch categories data from the API
   const { data, isLoading, isError } = useGetCategoryListQuery({
-    limit: 5,
+    limit: 9,
     page: 1,
   });
 
@@ -33,6 +33,7 @@ const HomeCategories = () => {
               key={category._id}
               name={category.name}
               image={category.image}
+              _id={category._id}
             />
           ))}
         </div>
