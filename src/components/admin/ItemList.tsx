@@ -21,10 +21,8 @@ interface ItemListProps<T> {
 const ItemList = <T extends { _id: string; name: string; image: string }>({
   items,
   editingItem,
-  setEditingItem,
   itemName,
   setItemName,
-  itemImage,
   setItemImage,
   handleSave,
   handleCancelEdit,
