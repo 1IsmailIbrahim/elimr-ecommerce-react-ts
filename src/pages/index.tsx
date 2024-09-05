@@ -11,6 +11,7 @@ import ProductsCollectionItem from "@/components/Products/ProductsCollectionItem
 
 const HomePage = () => {
   const productId = "66d72627879b2db3f140104e";
+
   const { data: productsCategoryData } = useGetProductListByCategoryQuery({
     id: productId,
     limit: 4,
@@ -18,19 +19,29 @@ const HomePage = () => {
   });
 
   const { data: productsData } = useGetProductListQuery({
-    limit: 4,
+    limit: 20,
     page: 1,
   });
 
   const productsCategory: IProduct[] = productsCategoryData?.data ?? [];
   const products: IProduct[] = productsData?.data ?? [];
 
+  const getRandomProducts = (items: IProduct[], count: number) => {
+    const shuffled = [...items].sort(() => 0.5 - Math.random());
+    return shuffled.slice(0, count);
+  };
+
+  const randomProducts = getRandomProducts(products, 4);
+
   return (
     <>
       <CustomCarousel />
-      <div className="container mt-8">
+      <div className="mt-8">
         <HomeCategories />
-        <ProductsCollectionItem products={products} title="Best Products" />
+        <ProductsCollectionItem
+          products={randomProducts}
+          title="Our Products"
+        />
         <Banner />
         <ProductsCollectionItem
           products={productsCategory}

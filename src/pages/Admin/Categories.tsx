@@ -7,7 +7,7 @@ import {
   CardFooter,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { PencilIcon, TrashIcon } from "lucide-react";
+import { FilePenIcon, TrashIcon } from "lucide-react";
 import {
   useGetCategoryListQuery,
   useUpdateCategoryMutation,
@@ -48,7 +48,8 @@ const DashboardCategories = () => {
     limit: itemsPerPage,
     page: currentPage,
   });
-  const [updateCategory] = useUpdateCategoryMutation();
+  const [updateCategory, { isLoading: updateLoading }] =
+    useUpdateCategoryMutation();
   const [deleteCategory] = useDeleteCategoryMutation();
   const [createCategory] = useCreateCategoryMutation();
 
@@ -204,9 +205,12 @@ const DashboardCategories = () => {
       </div>
 
       {/* Category List */}
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+      <div className="flex flex-wrap gap-2">
         {data?.data.map((category) => (
-          <Card key={category._id} className="p-4 shadow-md rounded-lg">
+          <Card
+            key={category._id}
+            className="p-4 flex justify-between flex-col md:flex-row sm:items-center shadow-md rounded-lg w-[300px] sm:w-[570px]"
+          >
             <CardHeader>
               <CardTitle className="space-y-3">
                 {editingCategory?._id === category._id ? (
@@ -235,38 +239,42 @@ const DashboardCategories = () => {
                     </Button>
                   </>
                 ) : (
-                  <>
-                    <span>{category.name}</span>
+                  <div className="flex flex-col md:flex-row gap-2 items-center">
                     <img
                       src={category.image}
                       alt={category.name}
                       width={100}
                       height={100}
                       className="rounded-md"
-                      style={{ aspectRatio: "100/100", objectFit: "cover" }}
+                      style={{ aspectRatio: "100/100", objectFit: "contain" }}
                     />
-                  </>
+                    <span>{category.name}</span>
+                  </div>
                 )}
               </CardTitle>
               <CardDescription></CardDescription>
             </CardHeader>
-            <CardFooter>
-              <div className="flex gap-2">
+            <CardFooter className="pt-6">
+              <div className="flex  gap-2 mx-auto">
                 {editingCategory?._id === category._id ? (
-                  <Button size="sm" onClick={handleSave}>
-                    Save
+                  <Button
+                    size="sm"
+                    onClick={handleSave}
+                    disabled={updateLoading}
+                  >
+                    {updateLoading ? "Updating.." : "Save"}
                   </Button>
                 ) : (
                   <Button
-                    variant="success"
+                    variant="outline"
                     size="sm"
                     onClick={() => handleEdit(category)}
                   >
-                    <PencilIcon className="w-4 h-4" />
+                    <FilePenIcon className="w-4 h-4" />
                   </Button>
                 )}
                 <Button
-                  variant="destructive"
+                  variant="outline"
                   size="sm"
                   onClick={() => handleDelete(category._id)}
                 >

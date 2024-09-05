@@ -13,7 +13,7 @@ const Footer = () => {
           <Link to="#" className="text-sm hover:underline">
             Home
           </Link>
-          <Link to="#" className="text-sm hover:underline">
+          <Link to="/products" className="text-sm hover:underline">
             Products
           </Link>
           <Link to="#" className="text-sm hover:underline">

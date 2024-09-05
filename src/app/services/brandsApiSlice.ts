@@ -33,7 +33,7 @@ export const brandsApiSlice = createApi({
       }),
     }),
 
-    createBrand: builder.mutation<void, Omit<IBrand, "_id">>({
+    createBrand: builder.mutation<void, FormData>({
       query: (body) => ({
         url: `/brands`,
         method: "POST",
@@ -44,6 +44,29 @@ export const brandsApiSlice = createApi({
       }),
       invalidatesTags: [{ type: "Brands", id: "LIST" }],
     }),
+
+    updateBrand: builder.mutation<void, { id: string; body: FormData }>({
+      query: ({ id, body }) => ({
+        url: `/brands/${id}`,
+        method: "PUT",
+        body,
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+        },
+      }),
+      invalidatesTags: (result, error, { id }) => [{ type: "Brands", id }],
+    }),
+
+    deleteBrand: builder.mutation<void, { id: string }>({
+      query: ({ id }) => ({
+        url: `/brands/${id}`,
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+        },
+      }),
+      invalidatesTags: (result, error, { id }) => [{ type: "Brands", id }],
+    }),
   }),
 });
 
@@ -52,4 +75,6 @@ export const {
   useGetBrandListQuery,
   useCreateBrandMutation,
   useGetBrandQuery,
+  useUpdateBrandMutation,
+  useDeleteBrandMutation,
 } = brandsApiSlice;

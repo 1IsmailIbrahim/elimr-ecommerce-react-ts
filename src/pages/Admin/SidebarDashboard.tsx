@@ -17,6 +17,7 @@ import {
   ShoppingCart,
   Users,
   Menu,
+  Trello,
 } from "lucide-react";
 import { AvatarFallback, Avatar, AvatarImage } from "@/components/ui/avatar";
 import ModeToggle from "@/components/utils/mode-toggle";
@@ -52,9 +53,10 @@ const SidebarDashboard: React.FC<SidebarLayoutProps> = ({
               {[
                 "products",
                 "orders",
+                "categories",
+                "brands",
                 "customers",
                 "analytics",
-                "categories",
               ].map((page) => (
                 <Link
                   key={page}
@@ -72,9 +74,10 @@ const SidebarDashboard: React.FC<SidebarLayoutProps> = ({
                       <ShoppingCart className="h-4 w-4" />
                     </>
                   )}
+                  {page === "categories" && <Shapes className="h-4 w-4" />}
+                  {page === "brands" && <Trello className="h-4 w-4" />}
                   {page === "customers" && <Users className="h-4 w-4" />}
                   {page === "analytics" && <LineChart className="h-4 w-4" />}
-                  {page === "categories" && <Shapes className="h-4 w-4" />}
                   {page.charAt(0).toUpperCase() + page.slice(1)}
                 </Link>
               ))}

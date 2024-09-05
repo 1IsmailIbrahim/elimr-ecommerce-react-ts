@@ -9,14 +9,11 @@ const CategoryCard = ({
   image: string;
   _id: string;
 }) => {
-  // Split the name into words
   const words = name.split(" ");
-
-  // Determine which name to display
   const displayName = words.length > 1 ? words[0] : name;
 
   return (
-    <div className="relative group grid [grid-template-areas:stack] overflow-hidden rounded-full">
+    <div className="relative min-w-[180px] max-w-[400px] group grid [grid-template-areas:stack] overflow-hidden rounded-full">
       <Link to={`/category/${_id}`} className="absolute inset-0 z-10">
         <span className="sr-only">View {name}</span>
       </Link>

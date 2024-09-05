@@ -15,7 +15,7 @@ const ProductCard = ({
     title.length > 18 ? title.substring(0, 18) + ".." : title;
 
   return (
-    <div className="bg-card dark:border rounded-lg overflow-hidden shadow-lg group h-80">
+    <div className="bg-card dark:border rounded-lg overflow-hidden shadow-lg group h-96 md:h-80">
       <Link to={`/product/${_id}`} className="block h-full">
         <div className="relative pt-2 h-2/3">
           <img

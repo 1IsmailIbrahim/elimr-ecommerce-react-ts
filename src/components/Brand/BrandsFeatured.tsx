@@ -13,7 +13,7 @@ const BrandsFeatured = () => {
   if (error) return <p>Error loading brands</p>;
 
   return (
-    <div className="w-full py-8 lg:py-10">
+    <div className="w-full container py-8 lg:py-10">
       <section className="w-full">
         <SubTitle title="Brands" btn="View More" link="/brands" />
       </section>

@@ -105,9 +105,7 @@ const ProductPageInfo = () => {
     };
 
     const getCategoryNameById = (id: string) => {
-      const category = categoryData?.data.find((c) => {
-        c._id === id;
-      });
+      const category = categoryData?.data.find((c) => c._id === id);
       return category ? category.name : "Unknown Category";
     };
 
