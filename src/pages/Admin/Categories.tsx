@@ -6,7 +6,7 @@ import {
   useCreateCategoryMutation,
 } from "@/app/services/categoriesApiSlice";
 import { ICategory } from "@/interfaces";
-import { CustomPagination } from "@/components/ui/CustomPagination";
+import { CustomPagination } from "@/components/utils/CustomPagination";
 import { useToast } from "@/components/ui/use-toast";
 import {
   AlertDialog,
@@ -136,7 +136,6 @@ const DashboardCategories = () => {
 
   return (
     <div>
-      <h1 className="text-xl font-bold mb-4">Manage Categories</h1>
       <AddItemForm
         title="Add New Category"
         itemName={newCategoryName}
@@ -148,7 +147,6 @@ const DashboardCategories = () => {
       <ItemList
         items={data?.data || []}
         editingItem={editingCategory}
-        setEditingItem={setEditingCategory}
         itemName={categoryName}
         setItemName={setCategoryName}
         itemImage={categoryImage}

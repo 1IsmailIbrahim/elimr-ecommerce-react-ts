@@ -96,7 +96,7 @@ const Navbar = () => {
   }, []);
 
   return (
-    <header className="w-full bg-slate-200 dark:bg-black">
+    <header className="w-full bg-slate-200  dark:bg-background">
       <div className="container flex h-16 w-full items-center justify-between px-4 md:px-6">
         <Link to="/" className="flex items-center gap-2">
           <ShoppingBag className="h-6 w-6" />

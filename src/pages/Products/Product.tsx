@@ -2,14 +2,18 @@ import { useState } from "react";
 import ProductCard from "@/components/Products/ProductCard";
 import { IProduct } from "@/interfaces";
 import { useGetProductListQuery } from "@/app/services/productsApiSlice";
-import { CustomPagination } from "@/components/ui/CustomPagination";
+import { CustomPagination } from "@/components/utils/CustomPagination";
 import ProductsFilter from "@/components/Products/ProductsFilter";
+import ProductsFilterSkeleton from "@/components/skeleton/ProductsFilterSkeleton";
+import ProductCardSkeleton from "@/components/skeleton/ProductCardSkeleton";
+import PaginationSkeleton from "@/components/skeleton/PaginationSkeleton";
+import useDynamicLimit from "@/hook/useDynamicLimit";
 
 const ProductPage = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [filteredProducts, setFilteredProducts] = useState<IProduct[]>([]);
-
-  const itemsPerPage = 10;
+  const limit = useDynamicLimit();
+  const itemsPerPage = limit;
 
   const {
     data: productsData,
@@ -21,7 +25,19 @@ const ProductPage = () => {
 
   if (loadingProducts) {
     return (
-      <div className="container min-h-[calc(100vh-189px)]">Loading...</div>
+      <div className="w-full min-h-[calc(100vh-(189px))]">
+        <div className="container grid md:grid-cols-[280px_1fr] gap-4 lg:gap-8 p-4 md:p-8">
+          <ProductsFilterSkeleton />
+          <div className="space-y-28">
+            <div className="grid gap-4 lg:gap-8 sm:grid-cols-2 md:grid-cols-2 xl:grid-cols-3">
+              {[1, 2, 3, 4, 5, 6].map((i) => (
+                <ProductCardSkeleton key={i} />
+              ))}
+            </div>
+            <PaginationSkeleton />
+          </div>
+        </div>
+      </div>
     );
   }
 

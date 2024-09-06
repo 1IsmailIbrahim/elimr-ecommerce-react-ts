@@ -12,6 +12,7 @@ import { IBrand, ICategory, IProduct } from "@/interfaces";
 import { useGetBrandListQuery } from "@/app/services/brandsApiSlice";
 import { useGetCategoryListQuery } from "@/app/services/categoriesApiSlice";
 import { filterProductsByFilters } from "@/utils/functions";
+import ProductsFilterSkeleton from "../skeleton/ProductsFilterSkeleton";
 
 interface Filters {
   category: string[];
@@ -83,7 +84,7 @@ const ProductsFilter = ({
   };
 
   if (loadingCategories || loadingBrands) {
-    return <div>Loading filters...</div>;
+    return <ProductsFilterSkeleton custom={Category || brand} />;
   }
 
   if (errorCategories || errorBrands) {
@@ -145,7 +146,7 @@ const ProductsFilter = ({
         {/* Price Range Filter */}
         <AccordionItem value="priceRange">
           <AccordionTrigger className="text-base">Price Range</AccordionTrigger>
-          <AccordionContent>
+          <AccordionContent className="pt-2">
             <div className="grid gap-4">
               <Slider
                 id="priceRange"

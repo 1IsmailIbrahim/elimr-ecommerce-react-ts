@@ -27,7 +27,7 @@ const AddItemForm = ({
   handleAddItem,
 }: AddItemFormProps) => {
   return (
-    <div className="mb-4">
+    <div className="m-4">
       <Card className="p-4 shadow-md rounded-lg">
         <CardHeader>
           <CardTitle>{title}</CardTitle>

@@ -5,7 +5,6 @@ import {
   useDeleteProductMutation,
 } from "@/app/services/productsApiSlice";
 import { IProduct } from "@/interfaces";
-import { CustomPagination } from "@/components/ui/CustomPagination";
 import {
   AlertDialog,
   AlertDialogContent,
@@ -26,7 +25,7 @@ import { useToast } from "@/components/ui/use-toast";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"; // Adjust based on your actual Card component location
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import {
   BoxIcon,
   ShoppingCartIcon,
@@ -35,6 +34,7 @@ import {
   TrashIcon,
 } from "lucide-react";
 import AddProductForm from "@/components/Products/AddProductForm";
+import { CustomPagination } from "@/components/utils/CustomPagination";
 
 export default function DashboardProducts() {
   const { toast } = useToast();
@@ -50,7 +50,7 @@ export default function DashboardProducts() {
   const [productDetails, setProductDetails] = useState<Partial<IProduct>>({});
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
 
-  const itemsPerPage = 6;
+  const itemsPerPage = 10;
 
   const {
     data: productsData,

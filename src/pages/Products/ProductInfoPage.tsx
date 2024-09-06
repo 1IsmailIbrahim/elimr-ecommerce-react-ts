@@ -15,6 +15,7 @@ import { useAddProductToCartMutation } from "@/app/services/cartApiSlice";
 import { useToast } from "@/components/ui/use-toast";
 import Spinner from "@/components/utils/Spinner";
 import ProductsCollectionItem from "@/components/Products/ProductsCollectionItem";
+import ProductPageInfoSkeleton from "@/components/skeleton/ProductPageInfoSkeleton";
 
 interface IUser {
   role: string;
@@ -86,7 +87,9 @@ const ProductPageInfo = () => {
 
   if (isLoading)
     return (
-      <div className="container min-h-[calc(100vh-189px)]">Loading...</div>
+      <div className="container min-h-[calc(100vh-189px)]">
+        <ProductPageInfoSkeleton />
+      </div>
     );
   if (error)
     return (

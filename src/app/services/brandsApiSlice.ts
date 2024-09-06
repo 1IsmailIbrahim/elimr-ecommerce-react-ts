@@ -54,7 +54,7 @@ export const brandsApiSlice = createApi({
           Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
       }),
-      invalidatesTags: (result, error, { id }) => [{ type: "Brands", id }],
+      invalidatesTags: [{ type: "Brands", id: "LIST" }],
     }),
 
     deleteBrand: builder.mutation<void, { id: string }>({
@@ -65,12 +65,11 @@ export const brandsApiSlice = createApi({
           Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
       }),
-      invalidatesTags: (result, error, { id }) => [{ type: "Brands", id }],
+      invalidatesTags: [{ type: "Brands", id: "LIST" }],
     }),
   }),
 });
 
-// Export hooks for usage in functional components
 export const {
   useGetBrandListQuery,
   useCreateBrandMutation,

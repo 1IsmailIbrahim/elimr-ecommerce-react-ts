@@ -92,13 +92,13 @@ export const addressesApiSlice = createApi({
         const patchResult = dispatch(
           addressesApiSlice.util.updateQueryData(
             "getAddressList",
-            undefined, 
+            undefined,
             (draft) => {
               const addressToUpdate = draft.data.find(
                 (address) => address._id === id
               );
               if (addressToUpdate) {
-                Object.assign(addressToUpdate, patch.body); // Apply the patch to the correct address
+                Object.assign(addressToUpdate, patch.body);
               }
             }
           )
@@ -115,7 +115,6 @@ export const addressesApiSlice = createApi({
   }),
 });
 
-// Export hooks
 export const {
   useGetAddressListQuery,
   useGetAddressQuery,

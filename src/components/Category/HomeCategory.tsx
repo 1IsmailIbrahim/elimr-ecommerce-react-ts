@@ -1,52 +1,18 @@
-import { useState, useEffect } from "react";
 import { useGetCategoryListQuery } from "@/app/services/categoriesApiSlice";
 import SubTitle from "../utils/SubTitle";
 import CategoryCard from "./CategoryCard";
-interface Breakpoint {
-  width: number;
-  limit: number;
-}
+import useDynamicLimit from "../../hook/useDynamicLimit";
+import HomeCategoriesSkeleton from "../skeleton/HomeCategoriesSkeleton";
+
 const HomeCategories = () => {
-  const [limit, setLimit] = useState<number>(9);
-
-  const breakpoints: Breakpoint[] = [
-    { width: 1920, limit: 15 },
-    { width: 1440, limit: 10 },
-    { width: 1024, limit: 5 },
-    { width: 768, limit: 3 },
-    { width: 0, limit: 2 },
-  ];
-
-  const updateLimit = () => {
-    const screenWidth = window.innerWidth;
-    const breakpoint = breakpoints.find(
-      (breakpoint) => screenWidth >= breakpoint.width
-    );
-    if (breakpoint) {
-      setLimit(breakpoint.limit);
-    }
-  };
-
-  // Set up event listener to watch for screen resizing
-  useEffect(() => {
-    updateLimit();
-    window.addEventListener("resize", updateLimit);
-
-    return () => {
-      window.removeEventListener("resize", updateLimit);
-    };
-  }, []);
+  const limit = useDynamicLimit();
 
   const { data, isLoading, isError } = useGetCategoryListQuery({
     limit: limit,
     page: 1,
   });
 
-  // Handle loading and error states
-  if (isLoading)
-    return (
-      <div className="container min-h-[calc(100vh-189px)]">Loading...</div>
-    );
+  if (isLoading) return <HomeCategoriesSkeleton />;
   if (isError)
     return (
       <div className="container min-h-[calc(100vh-189px)]">

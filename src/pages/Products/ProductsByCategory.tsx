@@ -1,7 +1,7 @@
 import { useGetProductListByCategoryQuery } from "@/app/services/productsApiSlice";
 import ProductCard from "@/components/Products/ProductCard";
 import ProductsFilter from "@/components/Products/ProductsFilter";
-import { CustomPagination } from "@/components/ui/CustomPagination";
+import { CustomPagination } from "@/components/utils/CustomPagination";
 import { IProduct } from "@/interfaces";
 import { useState } from "react";
 import { useParams } from "react-router-dom";

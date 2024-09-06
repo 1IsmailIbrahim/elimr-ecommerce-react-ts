@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
-    <footer className="bg-slate-200 dark:border-t dark:bg-black dark:text-white text-muted-foreground py-8 md:py-12">
+    <footer className=" bg-slate-200 dark:border-t dark:bg-background dark:text-white text-muted-foreground py-8 md:py-12">
       <div className="container mx-auto flex flex-col items-center justify-between gap-4 md:flex-row">
         <div className="flex items-center gap-2">
           <ShoppingBag className="h-6 w-6" />

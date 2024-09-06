@@ -39,34 +39,34 @@
   }
 
   .dark {
-    --background: 0 0% 0%;
-    --foreground: 213 31% 91%;
+    --background: 0 0% 7%;
+    --foreground: 0 0% 85%;
 
-    --muted: 223 47% 11%;
-    --muted-foreground: 215.4 16.3% 56.9%;
+    --muted: 270 10% 30%;
+    --muted-foreground: 0 0% 77%;
 
-    --accent: 216 34% 17%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 0 0% 16%;
+    --accent-foreground: 0 0% 85%;
 
-    --popover: 0 0% 0%;
-    --popover-foreground: 215 20.2% 65.1%;
+    --popover: 0 0% 12%;
+    --popover-foreground: 0 0% 77%;
 
-    --border: 216 34% 17%;
-    --input: 216 34% 17%;
+    --border: 280 10% 20%;
+    --input: 280 10% 20%;
 
-    --card: 0 0% 0%;
-    --card-foreground: 213 31% 91%;
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 85%;
 
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 1.2%;
+    --primary: 266 85% 71%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 222.2 47.4% 11.2%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 270 10% 30%;
+    --secondary-foreground: 0 0% 100%;
 
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 100% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-    --ring: 216 34% 17%;
+    --ring: 250 100% 60%;
 
     --radius: 0.5rem;
   }
@@ -85,11 +85,11 @@
 body {
   font-family: "Raleway", sans-serif;
 }
+
 .active {
-  color: #da2023 !important;
+  color: hsl(356, 83%, 43%) !important;
 }
 
-/* Custom shadow for dark mode */
 .dark\:shadow-xl {
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.6),
     0 4px 6px -2px rgba(0, 0, 0, 0.5);

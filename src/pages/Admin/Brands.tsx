@@ -7,7 +7,7 @@ import {
 } from "@/app/services/brandsApiSlice";
 import { IBrand } from "@/interfaces";
 
-import { CustomPagination } from "@/components/ui/CustomPagination";
+import { CustomPagination } from "@/components/utils/CustomPagination";
 import { useToast } from "@/components/ui/use-toast";
 import {
   AlertDialog,
@@ -134,8 +134,6 @@ const DashboardBrands = () => {
 
   return (
     <div>
-      <h1 className="text-xl font-bold mb-4">Manage Brands</h1>
-
       <AddItemForm
         title="Add New Brand"
         itemName={newBrandName}
@@ -144,11 +142,9 @@ const DashboardBrands = () => {
         setItemImage={setNewBrandImage}
         handleAddItem={handleAddBrand}
       />
-
       <ItemList
         items={data?.data || []}
         editingItem={editingBrand}
-        setEditingItem={setEditingBrand}
         itemName={brandName}
         setItemName={setBrandName}
         itemImage={brandImage}

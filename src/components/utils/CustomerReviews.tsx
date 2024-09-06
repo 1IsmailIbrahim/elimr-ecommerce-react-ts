@@ -168,11 +168,7 @@ const CustomerReviews = ({ id }: IProps) => {
                   className="resize-none"
                 />
               </div>
-              <Button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full md:w-auto"
-              >
+              <Button type="submit" disabled={isSubmitting} className="w-40">
                 {isSubmitting ? "Submitting..." : "Submit Review"}
               </Button>
             </form>

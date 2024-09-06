@@ -6,8 +6,7 @@ import { Input } from "@/components/ui/input";
 interface ItemListProps<T> {
   items: T[];
   editingItem: T | null;
-  setEditingItem: (item: T | null) => void;
-  itemName: string;
+  itemName?: string;
   setItemName: (name: string) => void;
   itemImage: File | null;
   setItemImage: (file: File | null) => void;
@@ -31,7 +30,7 @@ const ItemList = <T extends { _id: string; name: string; image: string }>({
   updateLoading,
 }: ItemListProps<T>) => {
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap m-4 gap-2">
       {items.map((item) => (
         <Card
           key={item._id}
