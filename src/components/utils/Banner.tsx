@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import image from "@/images/bannar-2.jpg";
-import BannerSkeleton from "../skeleton/BannerSkeleton";
+import CarouselSkeleton from "../skeleton/CarouselSkeleton";
 
 const Banner = () => {
   const [showBanner, setShowBanner] = useState(false);
@@ -16,7 +16,7 @@ const Banner = () => {
   return (
     <>
       {!showBanner ? (
-        <BannerSkeleton />
+        <carouselSkeleton />
       ) : (
         <section className="container text-center md:text-start relative w-full h-[400px] overflow-hidden my-6 md:my-8 rounded">
           <img

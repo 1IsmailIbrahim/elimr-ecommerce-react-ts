@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { User, MapPin, CreditCard, Package, Star } from "lucide-react";
+import { User, MapPin, CreditCard, Package, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import PersonalInformation from "./PersonalInformation";
 import ShippingAddress from "./ShippingAddress";
 import PaymentMethods from "./PaymentMethods";
 import OrderHistory from "./OrderHistory";
-import ProductReviews from "./ProductReviews";
+import Wishlist from "./Wishlist";
 
 export default function UserProfile() {
   const [activeTab, setActiveTab] = useState<string>("information");
@@ -43,10 +43,10 @@ export default function UserProfile() {
             <Package className="mr-2 h-4 w-4" /> Order History
           </Button>
           <Button
-            variant={activeTab === "reviews" ? "default" : "outline"}
-            onClick={() => handleTabClick("reviews")}
+            variant={activeTab === "wishlist" ? "default" : "outline"}
+            onClick={() => handleTabClick("wishlist")}
           >
-            <Star className="mr-2 h-4 w-4" /> Product Reviews
+            <Heart className="mr-2 h-4 w-4" /> Wishlist
           </Button>
         </div>
         <div className="mt-4">
@@ -54,7 +54,7 @@ export default function UserProfile() {
           {activeTab === "shipping" && <ShippingAddress />}
           {activeTab === "payment" && <PaymentMethods />}
           {activeTab === "order" && <OrderHistory />}
-          {activeTab === "reviews" && <ProductReviews />}
+          {activeTab === "wishlist" && <Wishlist />}
         </div>
       </div>
     </div>

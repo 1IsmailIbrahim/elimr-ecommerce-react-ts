@@ -1,5 +1,3 @@
-import Banner from "@/components/utils/Banner";
-import CustomCarousel from "@/components/utils/Carousel";
 import HomeCategories from "@/components/Category/HomeCategory";
 import BrandsFeatured from "@/components/Brand/BrandsFeatured";
 import {
@@ -9,6 +7,8 @@ import {
 import { IProduct } from "@/interfaces";
 import ProductsCollectionItem from "@/components/Products/ProductsCollectionItem";
 import { getRandomItems } from "@/utils/functions";
+import HeroSection from "@/components/utils/HeroSection";
+import CustomCarousel from "@/components/utils/Carousel";
 
 const HomePage = () => {
   const productId = "66d72627879b2db3f140104e";
@@ -33,7 +33,7 @@ const HomePage = () => {
 
   return (
     <>
-      <CustomCarousel />
+      <HeroSection />
       <div className="mt-8">
         <HomeCategories />
         <ProductsCollectionItem
@@ -41,7 +41,7 @@ const HomePage = () => {
           title="Our Products"
           isLoading={productLoding}
         />
-        <Banner />
+        <CustomCarousel />
         <ProductsCollectionItem
           products={productsCategory}
           title="Latest Furniture"

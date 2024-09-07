@@ -8,7 +8,6 @@ const AllCategoryPage = () => {
     page: 1,
   });
 
-  // Handle loading and error states
   if (isLoading)
     return (
       <div className="container min-h-[calc(100vh-189px)]">Loading...</div>

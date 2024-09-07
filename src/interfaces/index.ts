@@ -156,6 +156,7 @@ export interface User {
 
 export interface IUser {
   data: {
+    length: number;
     _id: string;
     name: string;
     slug?: string;
@@ -202,4 +203,22 @@ export interface IAddressResponse {
   status: string;
   message: string;
   data: IAddress[];
+}
+
+interface WishlistItem {
+  id: string;
+}
+
+export interface WishlistResponse {
+  data: IProduct[];
+}
+
+export interface AddToWishlistPayload {
+  productId: string;
+}
+
+export interface AddToWishlistResponse {
+  status: string;
+  message: string;
+  data: WishlistItem[];
 }

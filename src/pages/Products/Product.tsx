@@ -4,10 +4,10 @@ import { IProduct } from "@/interfaces";
 import { useGetProductListQuery } from "@/app/services/productsApiSlice";
 import { CustomPagination } from "@/components/utils/CustomPagination";
 import ProductsFilter from "@/components/Products/ProductsFilter";
-import ProductsFilterSkeleton from "@/components/skeleton/ProductsFilterSkeleton";
-import ProductCardSkeleton from "@/components/skeleton/ProductCardSkeleton";
 import PaginationSkeleton from "@/components/skeleton/PaginationSkeleton";
 import useDynamicLimit from "@/hook/useDynamicLimit";
+import ProductCardSkeleton from "@/components/skeleton/ProductCardSkeleton";
+import ProductsFilterSkeleton from "@/components/skeleton/ProductsFilterSkeleton";
 
 const ProductPage = () => {
   const [currentPage, setCurrentPage] = useState(1);

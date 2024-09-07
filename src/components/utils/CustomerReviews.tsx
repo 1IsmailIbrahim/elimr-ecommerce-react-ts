@@ -10,6 +10,7 @@ import {
   useCreateReviewMutation,
 } from "@/app/services/reviewsApiSlice";
 import { toast } from "@/components/ui/use-toast";
+import CustomerReviewsSkeleton from "../skeleton/CustomerReviewsSkeleton";
 
 interface IProps {
   id: { id: string };
@@ -81,10 +82,7 @@ const CustomerReviews = ({ id }: IProps) => {
     }
   };
 
-  if (isLoading)
-    return (
-      <div className="container min-h-[calc(100vh-189px)]">Loading...</div>
-    );
+  if (isLoading) return <CustomerReviewsSkeleton />;
   if (isError)
     return (
       <div className="container min-h-[calc(100vh-189px)]">

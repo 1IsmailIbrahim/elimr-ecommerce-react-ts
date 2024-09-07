@@ -27,7 +27,6 @@ const PersonalInformation = () => {
   const [updateUser] = useUpdateUserMutation();
   const [isEditing, setIsEditing] = useState(false);
 
-  // حالة لكل حقل على حدة
   const [name, setName] = useState<string>(user?.data.name || "");
   const [email, setEmail] = useState<string>(user?.data.email || "");
   const [phone, setPhone] = useState<string>(user?.data.phone || "");
@@ -46,7 +45,6 @@ const PersonalInformation = () => {
   const handleSave = async () => {
     const updatedUser: Partial<UserProfileData> = {};
 
-    // إضافة الحقول المعدلة فقط إلى الكائن
     if (name !== user.data.name) updatedUser.name = name;
     if (email !== user.data.email) updatedUser.email = email;
     if (phone !== user.data.phone) updatedUser.phone = phone;

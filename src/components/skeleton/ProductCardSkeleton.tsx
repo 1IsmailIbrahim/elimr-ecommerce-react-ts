@@ -1,12 +1,14 @@
 import { Skeleton } from "@/components/ui/skeleton";
 
-const ProductCardSkeleton = () => (
+const ProductCardSkeleton = ({ isWishlist }: { isWishlist?: boolean }) => (
   <div className="bg-card dark:border rounded-lg overflow-hidden shadow-lg group h-96 md:h-80">
     <div className="relative pt-2 h-2/3">
       <Skeleton className="w-4/5 h-full mx-auto" />
-      <div className="absolute top-4 right-4">
-        <Skeleton className="h-10 w-10 rounded-lg" />
-      </div>
+      {!isWishlist && (
+        <div className="absolute top-4 right-4">
+          <Skeleton className="h-10 w-10 rounded-lg" />
+        </div>
+      )}
     </div>
     <div className="p-4 h-1/3 flex flex-col justify-between">
       <Skeleton className="h-6 w-3/4" />
