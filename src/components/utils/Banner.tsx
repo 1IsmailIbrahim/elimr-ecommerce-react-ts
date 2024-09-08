@@ -16,7 +16,7 @@ const Banner = () => {
   return (
     <>
       {!showBanner ? (
-        <carouselSkeleton />
+        <CarouselSkeleton />
       ) : (
         <section className="container text-center md:text-start relative w-full h-[400px] overflow-hidden my-6 md:my-8 rounded">
           <img
