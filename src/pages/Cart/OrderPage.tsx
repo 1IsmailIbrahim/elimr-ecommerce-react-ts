@@ -116,7 +116,10 @@ const OrderPage = () => {
           variant: "success",
         });
       } else {
-        await createCardOrder(cartData.data._id).unwrap();
+        const result = await createCardOrder({
+          id: cartData.data._id,
+        }).unwrap();
+        window.open(result.session.url, "_blank");
         toast({
           title: "Card order initiated successfully",
           variant: "success",

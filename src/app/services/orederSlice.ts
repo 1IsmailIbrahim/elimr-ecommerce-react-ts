@@ -1,4 +1,10 @@
-import { CreateOrderPayload, Order, OrdersResponse } from "@/interfaces";
+import {
+  CardResponse,
+  CreateCardOrderParams,
+  CreateOrderPayload,
+  Order,
+  OrdersResponse,
+} from "@/interfaces";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 export const orderApiSlice = createApi({
@@ -99,8 +105,8 @@ export const orderApiSlice = createApi({
       invalidatesTags: [{ type: "OrderApi", id: "LIST" }],
     }),
 
-    createCardOrder: builder.mutation<void, string>({
-      query: (id) => ({
+    createCardOrder: builder.mutation<CardResponse, CreateCardOrderParams>({
+      query: ({ id }) => ({
         url: `/orders/checkout-session/${id}`,
         method: "GET",
         headers: {

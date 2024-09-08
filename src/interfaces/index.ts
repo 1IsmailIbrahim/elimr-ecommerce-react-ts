@@ -252,3 +252,12 @@ export interface CreateOrderPayload {
   productId: string;
   body: { alias: string; details: string; phone: string; city: string };
 }
+
+export interface CreateCardOrderParams {
+  id: string;
+}
+
+export interface CardResponse {
+  success: string;
+  session: { url: string };
+}
