@@ -198,7 +198,6 @@ export interface IAddress {
   _id: string;
 }
 
-// Define the API response structure
 export interface IAddressResponse {
   status: string;
   message: string;
@@ -221,4 +220,35 @@ export interface AddToWishlistResponse {
   status: string;
   message: string;
   data: WishlistItem[];
+}
+
+export interface Order {
+  _id: string;
+  createdAt: string;
+  updatedAt: string;
+  cartItems: ICartProduct[];
+  isDelivered: boolean;
+  isPaid: boolean;
+  paymentMethodType: "cash" | "card";
+  shippingPrice: number;
+  taxPrice: number;
+  totalOrderPrice: number;
+  user: {
+    _id: string;
+    name: string;
+    email: string;
+    phone: string;
+  };
+}
+
+export interface OrdersResponse {
+  status: string;
+  results: number;
+  paginationResult: IPaginationResult;
+  data: Order[];
+}
+
+export interface CreateOrderPayload {
+  productId: string;
+  body: { alias: string; details: string; phone: string; city: string };
 }

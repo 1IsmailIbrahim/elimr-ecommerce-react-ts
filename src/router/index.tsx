@@ -19,6 +19,7 @@ import AdminDashboard from "@/pages/Admin";
 import AdminLayout from "@/pages/Admin/AdminLayout";
 import ProductsByCategory from "@/pages/Products/ProductsByCategory";
 import ProductsByBrand from "@/pages/Products/ProductsByBrand";
+import OrderPage from "@/pages/Cart/OrderPage";
 
 const storedUser = localStorage.getItem("user");
 const user = storedUser ? JSON.parse(storedUser) : null;
@@ -56,6 +57,17 @@ const router = createBrowserRouter(
               redirectPath="/"
             >
               <CartPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/order"
+          element={
+            <ProtectedRoute
+              isAllowed={isAuthenticated && !isAdmin}
+              redirectPath="/"
+            >
+              <OrderPage />
             </ProtectedRoute>
           }
         />

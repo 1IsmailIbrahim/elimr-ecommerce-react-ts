@@ -9,6 +9,7 @@ import { authApiSlice } from "./features/authSlice";
 import { userApiSlice } from "./features/userSlice";
 import { addressesApiSlice } from "./services/addressesSlice";
 import { wishlistApiSlice } from "./services/wishlistSlice";
+import { orderApiSlice } from "./services/orederSlice";
 
 export const store = configureStore({
   reducer: {
@@ -21,6 +22,7 @@ export const store = configureStore({
     [userApiSlice.reducerPath]: userApiSlice.reducer,
     [addressesApiSlice.reducerPath]: addressesApiSlice.reducer,
     [wishlistApiSlice.reducerPath]: wishlistApiSlice.reducer,
+    [orderApiSlice.reducerPath]: orderApiSlice.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware()
@@ -32,7 +34,8 @@ export const store = configureStore({
       .concat(authApiSlice.middleware)
       .concat(userApiSlice.middleware)
       .concat(addressesApiSlice.middleware)
-      .concat(wishlistApiSlice.middleware),
+      .concat(wishlistApiSlice.middleware)
+      .concat(orderApiSlice.middleware),
 });
 
 export type RootState = ReturnType<typeof store.getState>;

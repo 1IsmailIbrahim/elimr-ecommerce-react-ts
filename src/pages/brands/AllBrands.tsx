@@ -2,6 +2,7 @@ import { useGetBrandListQuery } from "@/app/services/brandsApiSlice";
 import { IBrand } from "@/interfaces";
 import SubTitle from "@/components/utils/SubTitle";
 import BrandsItem from "@/components/Brand/BrandsItem";
+import BrandsFeaturedSkeleton from "@/components/skeleton/BrandsFeaturedSkeleton";
 
 const AllBrands = () => {
   const { data, isLoading, error } = useGetBrandListQuery({
@@ -11,7 +12,9 @@ const AllBrands = () => {
 
   if (isLoading)
     return (
-      <div className="container min-h-[calc(100vh-189px)]">Loading...</div>
+      <div className="container min-h-[calc(100vh-189px)]">
+        <BrandsFeaturedSkeleton />
+      </div>
     );
   if (error)
     return (

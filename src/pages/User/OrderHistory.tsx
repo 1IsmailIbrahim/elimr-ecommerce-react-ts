@@ -1,20 +1,23 @@
+import { useGetAllOrdersQuery } from "@/app/services/orederSlice";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const OrderHistory = () => {
-  const orders = [
-    {
-      orderId: "12345",
-      date: "2023-08-01",
-      total: "$120.00",
-      status: "Delivered",
-    },
-    {
-      orderId: "67890",
-      date: "2023-08-15",
-      total: "$60.00",
-      status: "In Transit",
-    },
-  ];
+  const { data, isLoading, isError } = useGetAllOrdersQuery({
+    limit: 10,
+    page: 1,
+  });
+
+  console.log(data);
+
+  if (isLoading) {
+    return <div>Loading order history...</div>;
+  }
+
+  if (isError) {
+    return <div>Error fetching order history.</div>;
+  }
+
+  const orders = data?.data || [];
 
   return (
     <Card>
@@ -24,15 +27,17 @@ const OrderHistory = () => {
       <CardContent>
         <div>
           {orders.length > 0 ? (
-            orders.map((order, index) => (
-              <div key={index} className="border-b py-4">
-                <div className="font-medium">Order ID: {order.orderId}</div>
-                <div className="text-muted-foreground">Date: {order.date}</div>
+            orders.map((order) => (
+              <div key={order._id} className="border-b py-4">
+                <div className="font-medium">Order ID: {order._id}</div>
                 <div className="text-muted-foreground">
-                  Total: {order.total}
+                  Date: {new Date(order.createdAt).toLocaleDateString()}
                 </div>
                 <div className="text-muted-foreground">
-                  Status: {order.status}
+                  Total: ${order.totalOrderPrice}
+                </div>
+                <div className="text-muted-foreground">
+                  Status: {order.isDelivered ? "Delivered" : "Not Delivered"}
                 </div>
               </div>
             ))

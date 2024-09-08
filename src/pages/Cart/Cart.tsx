@@ -122,7 +122,9 @@ const CartPage = () => {
             <Link to="/products">
               <Button variant="outline">Continue Shopping</Button>
             </Link>
-            <Button>Proceed to Checkout</Button>
+            <Link to={"/order"}>
+              <Button>Proceed to Checkout</Button>
+            </Link>
           </div>
         </div>
       </div>
