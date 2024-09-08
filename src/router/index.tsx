@@ -5,6 +5,11 @@ import PageNotFound from "@/pages/PageNotFound";
 import ProductPage from "@/pages/Products/Product";
 import ProductPageInfo from "@/pages/Products/ProductInfoPage";
 import UserProfile from "@/pages/User/UserProfile";
+import PersonalInformation from "@/pages/User/PersonalInformation";
+import ShippingAddress from "@/pages/User/ShippingAddress";
+import PaymentMethods from "@/pages/User/PaymentMethods";
+import OrderHistory from "@/pages/User/OrderHistory";
+import Wishlist from "@/pages/User/Wishlist";
 import {
   Route,
   createBrowserRouter,
@@ -39,7 +44,23 @@ const router = createBrowserRouter(
         <Route path="brand/:id" element={<ProductsByBrand />} />
         <Route path="categories" element={<AllCategoryPage />} />
         <Route path="brands" element={<AllBrands />} />
-        <Route path="profile" element={<UserProfile />} />
+        <Route
+          path="profile"
+          element={
+            <ProtectedRoute
+              isAllowed={isAuthenticated && !isAdmin}
+              redirectPath="/"
+            >
+              <UserProfile />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<PersonalInformation />} />
+          <Route path="shipping" element={<ShippingAddress />} />
+          <Route path="payment" element={<PaymentMethods />} />
+          <Route path="order-history" element={<OrderHistory />} />
+          <Route path="wishlist" element={<Wishlist />} />
+        </Route>
         <Route path="register" element={<RegisterPage />} />
         <Route
           path="login"
@@ -72,7 +93,7 @@ const router = createBrowserRouter(
           }
         />
       </Route>
-      {/* Page Not Found */}
+      {/* Admin Routes */}
       <Route path="/dashboard" element={<AdminLayout />}>
         <Route
           index
@@ -86,6 +107,7 @@ const router = createBrowserRouter(
           }
         />
       </Route>
+      {/* Page Not Found */}
       <Route path="*" element={<PageNotFound />} />
     </>
   )

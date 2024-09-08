@@ -93,8 +93,8 @@ const ShippingAddress = () => {
   }
 
   return (
-    <div className="p-6">
-      <Card className="shadow-md border border-gray-200 rounded-lg">
+    <div className="">
+      <Card className="shadow-md border  rounded-lg">
         <CardHeader>
           <CardTitle>Shipping Address</CardTitle>
         </CardHeader>

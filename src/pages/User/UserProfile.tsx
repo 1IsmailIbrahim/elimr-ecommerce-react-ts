@@ -1,60 +1,50 @@
-import { useState } from "react";
 import { User, MapPin, CreditCard, Package, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import PersonalInformation from "./PersonalInformation";
-import ShippingAddress from "./ShippingAddress";
-import PaymentMethods from "./PaymentMethods";
-import OrderHistory from "./OrderHistory";
-import Wishlist from "./Wishlist";
+import { Outlet, NavLink } from "react-router-dom";
 
 export default function UserProfile() {
-  const [activeTab, setActiveTab] = useState<string>("information");
-
-  const handleTabClick = (tab: string) => {
-    setActiveTab(tab);
-  };
-
   return (
     <div className="min-h-[calc(100vh-189px)] container">
       <div className="py-4">
         <div className="flex space-x-2">
-          <Button
-            variant={activeTab === "information" ? "default" : "outline"}
-            onClick={() => handleTabClick("information")}
-          >
-            <User className="mr-2 h-4 w-4" /> Personal Information
-          </Button>
-          <Button
-            variant={activeTab === "shipping" ? "default" : "outline"}
-            onClick={() => handleTabClick("shipping")}
-          >
-            <MapPin className="mr-2 h-4 w-4" /> Shipping Address
-          </Button>
-          <Button
-            variant={activeTab === "payment" ? "default" : "outline"}
-            onClick={() => handleTabClick("payment")}
-          >
-            <CreditCard className="mr-2 h-4 w-4" /> Payment Methods
-          </Button>
-          <Button
-            variant={activeTab === "order" ? "default" : "outline"}
-            onClick={() => handleTabClick("order")}
-          >
-            <Package className="mr-2 h-4 w-4" /> Order History
-          </Button>
-          <Button
-            variant={activeTab === "wishlist" ? "default" : "outline"}
-            onClick={() => handleTabClick("wishlist")}
-          >
-            <Heart className="mr-2 h-4 w-4" /> Wishlist
-          </Button>
+          <NavLink to="/profile" end>
+            {({ isActive }) => (
+              <Button variant={isActive ? "default" : "outline"}>
+                <User className="mr-2 h-4 w-4" /> Personal Information
+              </Button>
+            )}
+          </NavLink>
+          <NavLink to="shipping">
+            {({ isActive }) => (
+              <Button variant={isActive ? "default" : "outline"}>
+                <MapPin className="mr-2 h-4 w-4" /> Shipping Address
+              </Button>
+            )}
+          </NavLink>
+          <NavLink to="payment">
+            {({ isActive }) => (
+              <Button variant={isActive ? "default" : "outline"}>
+                <CreditCard className="mr-2 h-4 w-4" /> Payment Methods
+              </Button>
+            )}
+          </NavLink>
+          <NavLink to="order-history">
+            {({ isActive }) => (
+              <Button variant={isActive ? "default" : "outline"}>
+                <Package className="mr-2 h-4 w-4" /> Order History
+              </Button>
+            )}
+          </NavLink>
+          <NavLink to="wishlist">
+            {({ isActive }) => (
+              <Button variant={isActive ? "default" : "outline"}>
+                <Heart className="mr-2 h-4 w-4" /> Wishlist
+              </Button>
+            )}
+          </NavLink>
         </div>
         <div className="mt-4">
-          {activeTab === "information" && <PersonalInformation />}
-          {activeTab === "shipping" && <ShippingAddress />}
-          {activeTab === "payment" && <PaymentMethods />}
-          {activeTab === "order" && <OrderHistory />}
-          {activeTab === "wishlist" && <Wishlist />}
+          <Outlet />
         </div>
       </div>
     </div>
