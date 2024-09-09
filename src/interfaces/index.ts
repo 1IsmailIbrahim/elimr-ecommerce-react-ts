@@ -103,6 +103,7 @@ export interface ICartData {
   cartOwner: string;
   _id: string;
   totalCartPrice: number;
+  totalAfterDiscount?: number;
 }
 
 export interface ICartResponse {
@@ -185,7 +186,8 @@ export interface UpdateUserRequest {
 
 export interface ChangePasswordRequest {
   currentPassword: string;
-  newPassword: string;
+  password: string;
+  passwordConfirm: string;
 }
 
 // Define the address interface

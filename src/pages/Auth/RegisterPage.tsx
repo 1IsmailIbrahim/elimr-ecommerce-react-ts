@@ -57,6 +57,7 @@ const RegisterPage = () => {
 
         localStorage.setItem("token", result.token);
         localStorage.setItem("user", JSON.stringify(result.data));
+        localStorage.setItem("userId", JSON.stringify(result.data._id));
         formik.resetForm();
 
         setTimeout(() => {

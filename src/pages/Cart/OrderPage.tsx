@@ -18,7 +18,10 @@ import {
 } from "@/components/ui/select";
 import { CreditCard, Truck } from "lucide-react";
 import { useGetAddressListQuery } from "@/app/services/addressesSlice";
-import { useGetCartQuery } from "@/app/services/cartApiSlice";
+import {
+  useClearCartMutation,
+  useGetCartQuery,
+} from "@/app/services/cartApiSlice";
 import {
   useCreateCardOrderMutation,
   useCreateCashOrderMutation,
@@ -26,9 +29,12 @@ import {
 import { CreateOrderPayload } from "@/interfaces";
 import { useToast } from "@/components/ui/use-toast";
 import OrderPageSkeleton from "@/components/skeleton/OrderPageSkeleton";
+import { useNavigate } from "react-router-dom";
 
 const OrderPage = () => {
   const { toast } = useToast();
+  const [clearCart] = useClearCartMutation();
+  const navigate = useNavigate();
 
   const [paymentMethod, setPaymentMethod] = useState("visa");
   const [selectedAddress, setSelectedAddress] = useState("");
@@ -60,8 +66,12 @@ const OrderPage = () => {
   }, [paymentMethod]);
 
   useEffect(() => {
-    if (cartData) {
-      const total = cartData.data.totalCartPrice + shippingCost;
+    if (cartData && cartData.data) {
+      const discountedTotal = cartData.data.totalAfterDiscount ?? 0;
+      const total =
+        discountedTotal > 0
+          ? discountedTotal + shippingCost
+          : (cartData.data.totalCartPrice ?? 0) + shippingCost;
       setTotalPrice(total);
     }
   }, [cartData, shippingCost]);
@@ -115,6 +125,10 @@ const OrderPage = () => {
           title: "Cash order created successfully",
           variant: "success",
         });
+        setTimeout(() => {
+          clearCart().unwrap();
+          navigate("/profile/order-history");
+        }, 2000);
       } else {
         const result = await createCardOrder({
           id: cartData.data._id,
@@ -124,6 +138,9 @@ const OrderPage = () => {
           title: "Card order initiated successfully",
           variant: "success",
         });
+        setTimeout(() => {
+          clearCart().unwrap();
+        }, 2000);
       }
     } catch (error) {
       toast({
@@ -135,7 +152,7 @@ const OrderPage = () => {
   };
 
   const handleCancel = () => {
-    console.log("Purchase cancelled");
+    navigate(-1);
   };
 
   return (
@@ -184,12 +201,57 @@ const OrderPage = () => {
           </div>
 
           <div>
+            <h3 className="text-lg font-semibold mb-2">Products</h3>
+            <div className="bg-muted/10 p-4 rounded-md">
+              {cartData?.data?.products.length ? (
+                cartData.data.products.map((product) => (
+                  <p key={product._id} className="text-md font-medium">
+                    {product.product.title}
+                  </p>
+                ))
+              ) : (
+                <p>No products found.</p>
+              )}
+            </div>
+          </div>
+
+          <div>
             <h3 className="text-lg font-semibold mb-2">Order Summary</h3>
-            <div className="bg-muted p-4 rounded-md">
-              <p>Total Items: {cartData?.data?.products.length}</p>
-              <p>Subtotal: ${cartData?.data?.totalCartPrice}</p>
-              <p>Shipping: ${shippingCost}</p>
-              <p className="font-semibold">Total: ${totalPrice.toFixed(2)}</p>
+            <div className=" p-4 rounded-md">
+              {cartData?.data ? (
+                <>
+                  <p>
+                    Subtotal:{" "}
+                    {cartData.data.totalCartPrice !== undefined ? (
+                      <span
+                        className={`${
+                          cartData.data.totalAfterDiscount !== undefined &&
+                          cartData.data.totalAfterDiscount > 0
+                            ? "line-through text-slate-600/70 dark:text-white/15"
+                            : ""
+                        }`}
+                      >
+                        ${cartData.data.totalCartPrice.toFixed(2)}
+                      </span>
+                    ) : (
+                      "Not available"
+                    )}
+                  </p>
+                  {cartData.data.totalAfterDiscount !== undefined &&
+                  cartData.data.totalAfterDiscount > 0 ? (
+                    <p>
+                      Discounted Subtotal: $
+                      {cartData.data.totalAfterDiscount.toFixed(2)}
+                    </p>
+                  ) : null}
+                  <p>Shipping: ${shippingCost}</p>
+                  <p className="font-semibold">
+                    Total: ${totalPrice.toFixed(2)}
+                  </p>
+                </>
+              ) : (
+                <p>Loading...</p>
+              )}
             </div>
           </div>
 

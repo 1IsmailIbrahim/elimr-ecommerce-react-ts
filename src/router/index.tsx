@@ -7,7 +7,6 @@ import ProductPageInfo from "@/pages/Products/ProductInfoPage";
 import UserProfile from "@/pages/User/UserProfile";
 import PersonalInformation from "@/pages/User/PersonalInformation";
 import ShippingAddress from "@/pages/User/ShippingAddress";
-import PaymentMethods from "@/pages/User/PaymentMethods";
 import OrderHistory from "@/pages/User/OrderHistory";
 import Wishlist from "@/pages/User/Wishlist";
 import {
@@ -57,7 +56,6 @@ const router = createBrowserRouter(
         >
           <Route index element={<PersonalInformation />} />
           <Route path="shipping" element={<ShippingAddress />} />
-          <Route path="payment" element={<PaymentMethods />} />
           <Route path="order-history" element={<OrderHistory />} />
           <Route path="wishlist" element={<Wishlist />} />
         </Route>

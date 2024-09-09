@@ -73,14 +73,13 @@ export const cartApiSlice = createApi({
         body,
       }),
       async onQueryStarted({ id, body }, { dispatch, queryFulfilled }) {
-        // Create a patch to optimistically update the cache
         const patchResult = dispatch(
           cartApiSlice.util.updateQueryData("getCart", undefined, (draft) => {
             const item = draft.data.products.find(
               (product) => product._id === id
             );
             if (item) {
-              item.count = body.count; // Update the quantity in the draft
+              item.count = body.count;
             }
           })
         );

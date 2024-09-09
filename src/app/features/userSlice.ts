@@ -77,7 +77,6 @@ export const userApiSlice = createApi({
       async onQueryStarted(patch, { dispatch, queryFulfilled }) {
         const id = localStorage.getItem("userId");
         if (!id) return;
-
         const patchResult = dispatch(
           userApiSlice.util.updateQueryData("getUser", undefined, (draft) => {
             Object.assign(draft, patch);

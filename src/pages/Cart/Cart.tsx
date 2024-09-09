@@ -28,7 +28,13 @@ const CartPage = () => {
   const handleApplyCoupon = async () => {
     try {
       const res = await applyCoupon({ couponName: coupon });
-      setTotalAfterDiscount(res.data?.data.totalAfterDiscount);
+      if (res.data?.data.totalAfterDiscount) {
+        const discountedPrice = parseFloat(
+          res.data?.data.totalAfterDiscount.toFixed(2)
+        );
+        const roundedPrice = Math.round(discountedPrice);
+        setTotalAfterDiscount(roundedPrice);
+      }
       toast({
         title: "Promo code applied successfully!",
         variant: "success",
@@ -42,7 +48,6 @@ const CartPage = () => {
     }
   };
 
-  console.log(cartData);
   const goBack = () => navigate(-1);
   if (isLoading)
     return (
