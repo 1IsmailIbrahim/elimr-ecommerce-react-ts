@@ -167,8 +167,10 @@ export default function DashboardProducts() {
 
   return (
     <div className="w-full mx-auto px-4 py-8">
-      <AddProductForm />
-      <div className="flex flex-wrap gap-8 justify-center lg:justify-start mt-4">
+      <div className="flex justify-center">
+        <AddProductForm />
+      </div>
+      <div className="flex flex-wrap gap-8 justify-center mt-8">
         {products.map((product) => (
           <Card key={product._id} className="w-full max-w-xs">
             <CardHeader>

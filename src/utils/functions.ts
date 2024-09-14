@@ -11,7 +11,6 @@ export const filterProductsByFilters = (
   brandsData: IBrand[]
 ) => {
   return products.filter((product) => {
-    // Filter by category ID
     if (
       selectedFilters.category.length > 0 &&
       !selectedFilters.category.includes(

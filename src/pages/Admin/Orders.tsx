@@ -1,29 +1,95 @@
+import { useGetAllOrdersQuery } from "@/app/services/orederSlice";
+import { useState } from "react";
 import {
-  Table,
-  TableHeader,
-  TableRow,
-  TableHead,
-  TableBody,
-} from "@/components/ui/table";
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardFooter,
+} from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Calendar, CreditCard, Package, Truck, User } from "lucide-react";
+import { CustomPagination } from "@/components/utils/CustomPagination";
+
 const DashboardOrders = () => {
+  const [currentPage, setCurrentPage] = useState(1);
+  const { data, isLoading, error } = useGetAllOrdersQuery({
+    limit: 10,
+    page: currentPage,
+  });
+
+  const handlePageChange = (pageNumber: number) => {
+    setCurrentPage(pageNumber);
+  };
+
+  if (isLoading) return <div>Loading...</div>;
+  if (error) return <div>Failed to load orders</div>;
+
   return (
     <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-6">
-      <div className="border shadow-sm rounded-lg p-2">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead className="w-[100px]">Order</TableHead>
-              <TableHead className="min-w-[150px]">Customer</TableHead>
-              <TableHead className="hidden md:table-cell">Channel</TableHead>
-              <TableHead className="hidden md:table-cell">Date</TableHead>
-              <TableHead className="text-right">Total</TableHead>
-              <TableHead className="hidden sm:table-cell">Status</TableHead>
-              <TableHead className="text-right">Actions</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody />
-        </Table>
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6">
+        {data?.data.map((order) => (
+          <Card key={order._id} className="shadow-md w-full">
+            <CardHeader>
+              <CardTitle className="text-lg font-semibold">
+                Order #{order._id}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              <div className="flex items-center gap-2">
+                <Package className="h-4 w-4 text-muted-foreground" />
+                <span className="text-sm font-medium">Order ID:</span>
+                <span className="text-sm text-muted-foreground">
+                  {order._id}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <User className="h-4 w-4 text-muted-foreground" />
+                <span className="text-sm font-medium">User:</span>
+                <span className="text-sm text-muted-foreground">
+                  {order.user.name}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Calendar className="h-4 w-4 text-muted-foreground" />
+                <span className="text-sm font-medium">Date:</span>
+                <span className="text-sm text-muted-foreground">
+                  {new Date(order.createdAt).toLocaleDateString()}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CreditCard className="h-4 w-4 text-muted-foreground" />
+                <span className="text-sm font-medium">Total:</span>
+                <span className="text-sm text-muted-foreground">
+                  ${order.totalOrderPrice.toFixed(2)}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CreditCard className="h-4 w-4 text-muted-foreground" />
+                <span className="text-sm font-medium">Payment Method:</span>
+                <span className="text-sm text-muted-foreground">
+                  {order.paymentMethodType}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Truck className="h-4 w-4 text-muted-foreground" />
+                <span className="text-sm font-medium">Status:</span>
+                <Badge variant={order.isDelivered ? "success" : "destructive"}>
+                  {order.isDelivered ? "Delivered" : "Not Delivered"}
+                </Badge>
+              </div>
+            </CardContent>
+            <CardFooter className="flex justify-end">
+              <button className="btn btn-primary">View Details</button>
+            </CardFooter>
+          </Card>
+        ))}
       </div>
+      <CustomPagination
+        currentPage={currentPage}
+        totalPages={data?.paginationResult.numberOfPages || 0}
+        onPageChange={handlePageChange}
+      />
     </main>
   );
 };

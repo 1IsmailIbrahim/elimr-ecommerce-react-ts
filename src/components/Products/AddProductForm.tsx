@@ -118,7 +118,6 @@ const AddProductForm = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Construct the FormData object to send to the backend
     const productFormData = new FormData();
     productFormData.append("title", formData.title);
     productFormData.append("description", formData.description);

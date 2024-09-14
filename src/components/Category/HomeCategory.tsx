@@ -26,7 +26,7 @@ const HomeCategories = () => {
         <SubTitle title="Category" btn="View More" link="/categories" />
       </section>
       <section className="w-full pt-12 flex justify-center md:justify-start">
-        <div className="grid grid-cols-1 gap-4 px-4 md:grid-cols-3 md:gap-6 lg:grid-cols-5 lg:gap-8">
+        <div className="flex flex-wrap gap-8 justify-center md:justify-start">
           {data?.data.map((category) => (
             <CategoryCard
               key={category._id}

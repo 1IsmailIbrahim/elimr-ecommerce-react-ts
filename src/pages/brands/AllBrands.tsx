@@ -13,7 +13,7 @@ const AllBrands = () => {
   if (isLoading)
     return (
       <div className="container min-h-[calc(100vh-189px)]">
-        <BrandsFeaturedSkeleton />
+        <BrandsFeaturedSkeleton noLink />
       </div>
     );
   if (error)

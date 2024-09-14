@@ -1,5 +1,6 @@
 import { useGetCategoryListQuery } from "@/app/services/categoriesApiSlice";
 import CategoryCard from "@/components/Category/CategoryCard";
+import HomeCategoriesSkeleton from "@/components/skeleton/HomeCategoriesSkeleton";
 import SubTitle from "@/components/utils/SubTitle";
 
 const AllCategoryPage = () => {
@@ -10,7 +11,9 @@ const AllCategoryPage = () => {
 
   if (isLoading)
     return (
-      <div className="container min-h-[calc(100vh-189px)]">Loading...</div>
+      <div className="container min-h-[calc(100vh-189px)]">
+        <HomeCategoriesSkeleton noLink />
+      </div>
     );
   if (isError)
     return (
@@ -25,7 +28,7 @@ const AllCategoryPage = () => {
         <SubTitle title="All Categories" />
       </section>
       <section className="w-full py-12">
-        <div className="grid grid-cols-2 gap-4 px-4 md:grid-cols-3 md:gap-6 lg:grid-cols-5 lg:gap-8">
+        <div className="flex flex-wrap gap-8 justify-center sm:justify-start">
           {data?.data.map((category) => (
             <CategoryCard
               _id={category._id}

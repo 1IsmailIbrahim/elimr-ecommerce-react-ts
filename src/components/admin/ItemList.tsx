@@ -30,76 +30,84 @@ const ItemList = <T extends { _id: string; name: string; image: string }>({
   updateLoading,
 }: ItemListProps<T>) => {
   return (
-    <div className="flex flex-wrap m-4 gap-2">
-      {items.map((item) => (
-        <Card
-          key={item._id}
-          className="p-4 flex justify-between flex-col md:flex-row sm:items-center shadow-md rounded-lg w-[300px] sm:w-[570px]"
-        >
-          <CardHeader>
-            <CardTitle className="space-y-3">
-              {editingItem?._id === item._id ? (
-                <>
-                  <Input
-                    type="text"
-                    value={itemName}
-                    onChange={(e) => setItemName(e.target.value)}
-                    className="w-full px-2 py-1 border border-gray-300 rounded-md"
-                  />
-                  <Input
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => setItemImage(e.target.files?.[0] || null)}
-                  />
+    <div className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6">
+        {items.map((item) => (
+          <Card
+            key={item._id}
+            className="p-4 flex justify-between flex-col sm:items-center shadow-md rounded-lg "
+          >
+            <CardHeader>
+              <CardTitle className="space-y-3">
+                {editingItem?._id === item._id ? (
+                  <>
+                    <Input
+                      type="text"
+                      value={itemName}
+                      onChange={(e) => setItemName(e.target.value)}
+                      className="w-full px-2 py-1 border border-gray-300 rounded-md"
+                    />
+                    <Input
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) =>
+                        setItemImage(e.target.files?.[0] || null)
+                      }
+                    />
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      onClick={handleCancelEdit}
+                    >
+                      Cancel
+                    </Button>
+                  </>
+                ) : (
+                  <div className="flex flex-col gap-2 items-center">
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      width={100}
+                      height={100}
+                      className="rounded-md"
+                      style={{ aspectRatio: "100/100", objectFit: "contain" }}
+                    />
+                    <span>{item.name}</span>
+                  </div>
+                )}
+              </CardTitle>
+            </CardHeader>
+            <CardFooter className="pt-6">
+              <div className="flex gap-2 mx-auto">
+                {editingItem?._id === item._id ? (
                   <Button
-                    variant="secondary"
                     size="sm"
-                    onClick={handleCancelEdit}
+                    onClick={handleSave}
+                    disabled={updateLoading}
                   >
-                    Cancel
+                    {updateLoading ? "Updating.." : "Save"}
                   </Button>
-                </>
-              ) : (
-                <div className="flex flex-col md:flex-row gap-2 items-center">
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    width={100}
-                    height={100}
-                    className="rounded-md"
-                    style={{ aspectRatio: "100/100", objectFit: "contain" }}
-                  />
-                  <span>{item.name}</span>
-                </div>
-              )}
-            </CardTitle>
-          </CardHeader>
-          <CardFooter className="pt-6">
-            <div className="flex gap-2 mx-auto">
-              {editingItem?._id === item._id ? (
-                <Button size="sm" onClick={handleSave} disabled={updateLoading}>
-                  {updateLoading ? "Updating.." : "Save"}
-                </Button>
-              ) : (
+                ) : (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => handleEdit(item)}
+                  >
+                    <FilePenIcon className="w-4 h-4" />
+                  </Button>
+                )}
                 <Button
                   variant="outline"
                   size="sm"
-                  onClick={() => handleEdit(item)}
+                  onClick={() => handleDelete(item._id)}
                 >
-                  <FilePenIcon className="w-4 h-4" />
+                  <TrashIcon className="w-4 h-4" />
                 </Button>
-              )}
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => handleDelete(item._id)}
-              >
-                <TrashIcon className="w-4 h-4" />
-              </Button>
-            </div>
-          </CardFooter>
-        </Card>
-      ))}
+              </div>
+            </CardFooter>
+          </Card>
+        ))}
+      </div>
     </div>
   );
 };
