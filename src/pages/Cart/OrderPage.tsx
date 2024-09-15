@@ -133,7 +133,7 @@ const OrderPage = () => {
         const result = await createCardOrder({
           id: cartData.data._id,
         }).unwrap();
-        window.open(result.session.url, "_blank");
+        window.open(result.session.url);
         toast({
           title: "Card order initiated successfully",
           variant: "success",

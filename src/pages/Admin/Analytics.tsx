@@ -4,7 +4,17 @@ import { useGetProductListQuery } from "@/app/services/productsApiSlice";
 import { useGetBrandListQuery } from "@/app/services/brandsApiSlice";
 import { useState, useEffect } from "react";
 import AnalyticsCard from "@/components/admin/AnalyticsCard";
-
+import { useGetAllOrdersQuery } from "@/app/services/orederSlice";
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableFooter,
+  TableHead,
+  TableRow,
+  TableCell,
+  TableCaption,
+} from "@/components/ui/table";
 const DashboardAnalytics = () => {
   const [totalQuantity, setTotalQuantity] = useState(0);
   const [totalSold, setTotalSold] = useState(0);
@@ -22,11 +32,16 @@ const DashboardAnalytics = () => {
     limit: 100,
     page: 1,
   });
+  const { data: orderData, isLoading: isLoadingOrders } = useGetAllOrdersQuery({
+    limit: 100,
+    page: 1,
+  });
 
   const products = productData?.data || [];
   const categories = categoryData?.data || [];
   const users = userData?.data || [];
   const brands = brandData?.data || [];
+  const orders = orderData?.data || [];
 
   const brandNameMap = brands.reduce((acc, brand) => {
     acc[brand._id] = brand.name;
@@ -42,6 +57,7 @@ const DashboardAnalytics = () => {
   const totalCategories = categories.length;
   const totalUsers = users.length;
   const totalBrands = brands.length;
+  const totalOrders = orders.length;
 
   useEffect(() => {
     const calculateAnalytics = () => {
@@ -92,7 +108,8 @@ const DashboardAnalytics = () => {
     isLoadingProducts ||
     isLoadingCategories ||
     isLoadingUsers ||
-    isLoadingBrands
+    isLoadingBrands ||
+    isLoadingOrders
   ) {
     return <div>Loading...</div>;
   }
@@ -133,6 +150,41 @@ const DashboardAnalytics = () => {
                   <div>{totalSold}</div>
                 </div>
               </>
+            }
+          />
+
+          <AnalyticsCard
+            title={totalOrders.toString()}
+            description="Total Orders"
+            content={
+              <Table>
+                <TableCaption>
+                  Order details for the last {totalOrders} orders
+                </TableCaption>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Order ID</TableHead>
+                    <TableHead>Payment Method</TableHead>
+                    <TableHead>Total Amount ($)</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {orders.map((order, index) => (
+                    <TableRow key={index}>
+                      <TableCell>{order._id}</TableCell>
+                      <TableCell>{order.paymentMethodType}</TableCell>
+                      <TableCell>{order.totalOrderPrice}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+                <TableFooter>
+                  <TableRow>
+                    <TableCell colSpan={3}>
+                      Showing {orders.length} orders out of {totalOrders}.
+                    </TableCell>
+                  </TableRow>
+                </TableFooter>
+              </Table>
             }
           />
 
