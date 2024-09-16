@@ -1,4 +1,3 @@
-import { useGetAllOrdersQuery } from "@/app/services/orederSlice";
 import { useState } from "react";
 import {
   Card,
@@ -8,8 +7,22 @@ import {
   CardFooter,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, CreditCard, Package, Truck, User } from "lucide-react";
+import {
+  Calendar,
+  CreditCard,
+  Package,
+  PackageCheck,
+  PackageX,
+  Truck,
+  User,
+} from "lucide-react";
 import { CustomPagination } from "@/components/utils/CustomPagination";
+import {
+  useGetAllOrdersQuery,
+  useOrderDeliverMutation,
+  useOrderNotDeliveredMutation,
+} from "@/app/services/orederSlice";
+import { Button } from "@/components/ui/button";
 
 const DashboardOrders = () => {
   const [currentPage, setCurrentPage] = useState(1);
@@ -18,13 +31,32 @@ const DashboardOrders = () => {
     page: currentPage,
   });
 
+  const [orderDeliver] = useOrderDeliverMutation();
+  const [orderNotDeliver] = useOrderNotDeliveredMutation();
+
   const handlePageChange = (pageNumber: number) => {
     setCurrentPage(pageNumber);
   };
 
+  const handleDeliver = async (orderId: string) => {
+    try {
+      await orderDeliver(orderId);
+    } catch (error) {
+      console.error("Failed to update order status:", error);
+    }
+  };
+
+  const handleNotDeliver = async (orderId: string) => {
+    try {
+      await orderNotDeliver(orderId);
+    } catch (error) {
+      console.error("Failed to update order status:", error);
+    }
+  };
+
   if (isLoading) return <div>Loading...</div>;
   if (error) return <div>Failed to load orders</div>;
-  console.log(data);
+
   return (
     <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-6">
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6">
@@ -79,8 +111,21 @@ const DashboardOrders = () => {
                 </Badge>
               </div>
             </CardContent>
-            <CardFooter className="flex justify-end">
-              <button className="btn btn-primary">View Details</button>
+            <CardFooter className="flex justify-end gap-2">
+              <Button
+                size={"icon"}
+                variant={"success"}
+                onClick={() => handleDeliver(order._id)}
+              >
+                <PackageCheck />
+              </Button>
+              <Button
+                size={"icon"}
+                variant={"destructive"}
+                onClick={() => handleNotDeliver(order._id)}
+              >
+                <PackageX />
+              </Button>
             </CardFooter>
           </Card>
         ))}

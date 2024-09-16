@@ -32,8 +32,7 @@ const CartPage = () => {
         const discountedPrice = parseFloat(
           res.data?.data.totalAfterDiscount.toFixed(2)
         );
-        const roundedPrice = Math.round(discountedPrice);
-        setTotalAfterDiscount(roundedPrice);
+        setTotalAfterDiscount(discountedPrice);
       }
       toast({
         title: "Promo code applied successfully!",

@@ -8,7 +8,7 @@ import {
   DropdownMenuItem,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   LineChart,
   Package,
@@ -18,6 +18,8 @@ import {
   Users,
   Menu,
   Trello,
+  LogOut,
+  Home,
 } from "lucide-react";
 import { AvatarFallback, Avatar, AvatarImage } from "@/components/ui/avatar";
 import ModeToggle from "@/components/utils/mode-toggle";
@@ -28,13 +30,21 @@ interface SidebarLayoutProps {
   setActivePage: (page: SetStateAction<string>) => void;
 }
 
-const SidebarDashboard: React.FC<SidebarLayoutProps> = ({
+const SidebarDashboard = ({
   children,
   activePage,
   setActivePage,
-}) => {
+}: SidebarLayoutProps) => {
+  const navigate = useNavigate();
+
   const handlePageChange = (page: SetStateAction<string>) => {
     setActivePage(page);
+  };
+
+  const handleSignOut = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    navigate("/login");
   };
 
   return (
@@ -146,7 +156,29 @@ const SidebarDashboard: React.FC<SidebarLayoutProps> = ({
               <DropdownMenuContent align="end">
                 <DropdownMenuLabel>My Account</DropdownMenuLabel>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem>Logout</DropdownMenuItem>
+                <DropdownMenuItem>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="w-full justify-start font-medium"
+                  >
+                    <Link to={"/"} className="flex items-center gap-2">
+                      <Home className="h-5 w-5" />
+                      Home
+                    </Link>
+                  </Button>
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="w-full justify-start font-medium"
+                    onClick={handleSignOut}
+                  >
+                    <LogOut className="h-5 w-5" />
+                    <span className="ml-2">Sign out</span>
+                  </Button>
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>

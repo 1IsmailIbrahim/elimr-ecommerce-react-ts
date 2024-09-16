@@ -1,30 +1,13 @@
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Calendar, CreditCard, Package, Truck } from "lucide-react";
+import { Order } from "@/interfaces";
 
 interface OrderCardProps {
-  order: {
-    _id: string;
-    createdAt: string;
-    totalOrderPrice: number;
-    paymentMethodType: string;
-    isDelivered: boolean;
-    cartItems: {
-      _id: string;
-      product: {
-        title: string;
-      };
-    }[];
-  };
+  order: Order;
 }
 
-const OrderCard: React.FC<OrderCardProps> = ({ order }) => {
+const OrderCard = ({ order }: OrderCardProps) => {
   return (
     <Card key={order._id} className="w-full h-auto">
       <CardHeader>
@@ -65,14 +48,6 @@ const OrderCard: React.FC<OrderCardProps> = ({ order }) => {
           </Badge>
         </div>
       </CardContent>
-      <CardFooter className="flex flex-col items-start">
-        <h3 className="text-sm font-semibold mb-2">Products:</h3>
-        <ul className="list-disc list-inside text-sm text-muted-foreground">
-          {order.cartItems.map((product) => (
-            <li key={product._id}>{product.product.title}</li>
-          ))}
-        </ul>
-      </CardFooter>
     </Card>
   );
 };

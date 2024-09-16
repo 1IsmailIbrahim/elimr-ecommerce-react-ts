@@ -3,7 +3,7 @@ import DashboardProducts from "./Products";
 import DashboardCustomers from "./Customers";
 import DashboardCategories from "./Categories";
 import { useState } from "react";
-import SidebarDashboard from "./SidebarDashboard";
+import SidebarDashboard from "../../components/admin/SidebarDashboard";
 import DashboardAnalytics from "./Analytics";
 import DashboardBrands from "./Brands";
 

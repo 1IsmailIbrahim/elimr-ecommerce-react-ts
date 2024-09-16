@@ -28,7 +28,7 @@ const OrderHistory = () => {
   }
 
   const orders = data?.data || [];
-
+  console.log(orders);
   return (
     <div>
       <div className="mx-auto">

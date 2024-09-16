@@ -36,7 +36,7 @@ const OrderPage = () => {
   const [clearCart] = useClearCartMutation();
   const navigate = useNavigate();
 
-  const [paymentMethod, setPaymentMethod] = useState("visa");
+  const [paymentMethod, setPaymentMethod] = useState("CARD");
   const [selectedAddress, setSelectedAddress] = useState("");
   const [shippingCost, setShippingCost] = useState(7);
   const [totalPrice, setTotalPrice] = useState(0);
@@ -58,7 +58,7 @@ const OrderPage = () => {
   const [createCardOrder] = useCreateCardOrderMutation();
 
   useEffect(() => {
-    if (paymentMethod === "cash") {
+    if (paymentMethod === "CASH") {
       setShippingCost(10);
     } else {
       setShippingCost(7);
@@ -116,7 +116,7 @@ const OrderPage = () => {
     };
 
     try {
-      if (paymentMethod === "cash") {
+      if (paymentMethod === "CASH") {
         await createCashOrder({
           id: cartData.data._id,
           body: payload,
@@ -168,14 +168,14 @@ const OrderPage = () => {
             <h3 className="text-lg font-semibold mb-2">Payment Method</h3>
             <RadioGroup value={paymentMethod} onValueChange={setPaymentMethod}>
               <div className="flex items-center space-x-2">
-                <RadioGroupItem value="visa" id="visa" />
-                <Label htmlFor="visa" className="flex items-center">
+                <RadioGroupItem value="CARD" id="card" />
+                <Label htmlFor="card" className="flex items-center">
                   <CreditCard className="mr-2 h-4 w-4" />
-                  Visa
+                  Card
                 </Label>
               </div>
               <div className="flex items-center space-x-2">
-                <RadioGroupItem value="cash" id="cash" />
+                <RadioGroupItem value="CASH" id="cash" />
                 <Label htmlFor="cash" className="flex items-center">
                   <Truck className="mr-2 h-4 w-4" />
                   Cash on Delivery

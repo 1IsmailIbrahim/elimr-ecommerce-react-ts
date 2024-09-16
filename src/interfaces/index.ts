@@ -231,7 +231,7 @@ export interface Order {
   cartItems: ICartProduct[];
   isDelivered: boolean;
   isPaid: boolean;
-  paymentMethodType: "cash" | "card";
+  paymentMethodType: "CASH" | "CARD";
   shippingPrice: number;
   taxPrice: number;
   totalOrderPrice: number;
