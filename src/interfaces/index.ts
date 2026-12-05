@@ -71,6 +71,7 @@ export interface IReview {
     name: string;
   };
   product: string;
+  createdAt?: string;
 }
 
 export interface IGetReviewListResponse {
@@ -104,6 +105,7 @@ export interface ICartData {
   _id: string;
   totalCartPrice: number;
   totalAfterDiscount?: number;
+  coupon?: string;
 }
 
 export interface ICartResponse {
@@ -231,7 +233,10 @@ export interface Order {
   cartItems: ICartProduct[];
   isDelivered: boolean;
   isPaid: boolean;
-  paymentMethodType: "CASH" | "CARD";
+  paymentMethodType: "cash" | "card" | "CASH" | "CARD";
+  shippingAddress?: { details?: string; phone?: string; city?: string; postalCode?: string };
+  paidAt?: string;
+  deliveredAt?: string;
   shippingPrice: number;
   taxPrice: number;
   totalOrderPrice: number;
@@ -251,8 +256,7 @@ export interface OrdersResponse {
 }
 
 export interface CreateOrderPayload {
-  productId: string;
-  body: { alias: string; details: string; phone: string; city: string };
+  shippingAddress: { details: string; phone: string; city: string; postalCode?: string };
 }
 
 export interface CreateCardOrderParams {

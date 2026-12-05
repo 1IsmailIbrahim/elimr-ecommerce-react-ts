@@ -1,14 +1,13 @@
 import { IBrand, IGetBrandsResponse } from "@/interfaces";
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { baseQuery } from "@/app/baseQuery";
 
 export const brandsApiSlice = createApi({
   reducerPath: "brands",
   tagTypes: ["Brands"],
   refetchOnReconnect: true,
   refetchOnMountOrArgChange: true,
-  baseQuery: fetchBaseQuery({
-    baseUrl: import.meta.env.VITE_SERVER_URL,
-  }),
+  baseQuery: baseQuery(),
   endpoints: (builder) => ({
     getBrandList: builder.query<
       IGetBrandsResponse,
@@ -38,9 +37,6 @@ export const brandsApiSlice = createApi({
         url: `/brands`,
         method: "POST",
         body,
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-        },
       }),
       invalidatesTags: [{ type: "Brands", id: "LIST" }],
     }),
@@ -50,9 +46,6 @@ export const brandsApiSlice = createApi({
         url: `/brands/${id}`,
         method: "PUT",
         body,
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-        },
       }),
       invalidatesTags: [{ type: "Brands", id: "LIST" }],
     }),
@@ -61,9 +54,6 @@ export const brandsApiSlice = createApi({
       query: ({ id }) => ({
         url: `/brands/${id}`,
         method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-        },
       }),
       invalidatesTags: [{ type: "Brands", id: "LIST" }],
     }),

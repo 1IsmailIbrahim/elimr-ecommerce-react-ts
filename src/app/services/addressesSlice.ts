@@ -1,23 +1,19 @@
 import { IAddress, IAddressResponse } from "@/interfaces";
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { baseQuery } from "@/app/baseQuery";
 
 export const addressesApiSlice = createApi({
   reducerPath: "addresses",
   tagTypes: ["Addresses"],
   refetchOnReconnect: true,
   refetchOnMountOrArgChange: true,
-  baseQuery: fetchBaseQuery({
-    baseUrl: import.meta.env.VITE_SERVER_URL,
-  }),
+  baseQuery: baseQuery(),
   endpoints: (builder) => ({
     // GET Addresses
     getAddressList: builder.query<IAddressResponse, void>({
       query: () => {
         return {
           url: `/addresses`,
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-          },
         };
       },
       providesTags: (result) =>
@@ -37,9 +33,6 @@ export const addressesApiSlice = createApi({
       query: (id) => {
         return {
           url: `/addresses/${id}`,
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-          },
         };
       },
     }),
@@ -51,9 +44,6 @@ export const addressesApiSlice = createApi({
           url: `/addresses`,
           method: "POST",
           body,
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-          },
         };
       },
       invalidatesTags: [{ type: "Addresses", id: "LIST" }],
@@ -65,9 +55,6 @@ export const addressesApiSlice = createApi({
         return {
           url: `/addresses/${id}`,
           method: "DELETE",
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-          },
         };
       },
       invalidatesTags: [{ type: "Addresses", id: "LIST" }],
@@ -83,9 +70,6 @@ export const addressesApiSlice = createApi({
           url: `/addresses/${id}`,
           method: "PUT",
           body,
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-          },
         };
       },
       async onQueryStarted({ id, ...patch }, { dispatch, queryFulfilled }) {

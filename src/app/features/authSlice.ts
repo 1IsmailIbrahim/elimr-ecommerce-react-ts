@@ -1,11 +1,10 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { baseQuery } from "@/app/baseQuery";
 
 export const authApiSlice = createApi({
   reducerPath: "auth",
 
-  baseQuery: fetchBaseQuery({
-    baseUrl: `${import.meta.env.VITE_SERVER_URL}/auth`,
-  }),
+  baseQuery: baseQuery("/auth"),
   endpoints: (builder) => ({
     signUp: builder.mutation({
       query: (body) => {

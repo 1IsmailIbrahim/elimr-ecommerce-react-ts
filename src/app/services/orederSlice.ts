@@ -5,23 +5,15 @@ import {
   Order,
   OrdersResponse,
 } from "@/interfaces";
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { baseQuery } from "@/app/baseQuery";
 
 export const orderApiSlice = createApi({
   reducerPath: "orderApi",
   tagTypes: ["OrderApi"],
   refetchOnReconnect: true,
   refetchOnMountOrArgChange: true,
-  baseQuery: fetchBaseQuery({
-    baseUrl: import.meta.env.VITE_SERVER_URL,
-    prepareHeaders: (headers) => {
-      const token = localStorage.getItem("token");
-      if (token) {
-        headers.set("Authorization", `Bearer ${token}`);
-      }
-      return headers;
-    },
-  }),
+  baseQuery: baseQuery(),
   endpoints: (builder) => ({
     getAllOrders: builder.query<
       OrdersResponse,
@@ -94,7 +86,7 @@ export const orderApiSlice = createApi({
     }),
 
     createCashOrder: builder.mutation<
-      void,
+      { status: string; data: Order },
       { id: string; body: CreateOrderPayload }
     >({
       query: ({ id, body }) => ({
@@ -109,9 +101,6 @@ export const orderApiSlice = createApi({
       query: ({ id }) => ({
         url: `/orders/checkout-session/${id}`,
         method: "GET",
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-        },
       }),
       invalidatesTags: [{ type: "OrderApi", id: "LIST" }],
     }),

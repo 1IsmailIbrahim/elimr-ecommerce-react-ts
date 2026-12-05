@@ -1,14 +1,13 @@
 import { IGetCategoryListResponse, IGetCategoryResponse } from "@/interfaces";
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { baseQuery } from "@/app/baseQuery";
 
 export const categoriesApiSlice = createApi({
   reducerPath: "categories",
   tagTypes: ["Categories"],
   refetchOnReconnect: true,
   refetchOnMountOrArgChange: true,
-  baseQuery: fetchBaseQuery({
-    baseUrl: import.meta.env.VITE_SERVER_URL,
-  }),
+  baseQuery: baseQuery(),
   endpoints: (builder) => ({
     getCategoryList: builder.query<
       IGetCategoryListResponse,
@@ -41,9 +40,6 @@ export const categoriesApiSlice = createApi({
         url: `/categories`,
         method: "POST",
         body: formData,
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-        },
       }),
       invalidatesTags: [{ type: "Categories", id: "LIST" }],
     }),
@@ -53,9 +49,6 @@ export const categoriesApiSlice = createApi({
         url: `/categories/${id}`,
         method: "PUT",
         body,
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-        },
       }),
       invalidatesTags: [{ type: "Categories", id: "LIST" }],
     }),
@@ -64,9 +57,6 @@ export const categoriesApiSlice = createApi({
       query: (id) => ({
         url: `/categories/${id}`,
         method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-        },
       }),
       invalidatesTags: [{ type: "Categories", id: "LIST" }],
     }),

@@ -3,25 +3,21 @@ import {
   AddToWishlistResponse,
   WishlistResponse,
 } from "@/interfaces";
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { baseQuery } from "@/app/baseQuery";
 
 export const wishlistApiSlice = createApi({
   reducerPath: "wishlist",
   tagTypes: ["Wishlist"],
   refetchOnReconnect: true,
   refetchOnMountOrArgChange: true,
-  baseQuery: fetchBaseQuery({
-    baseUrl: import.meta.env.VITE_SERVER_URL,
-  }),
+  baseQuery: baseQuery(),
   endpoints: (builder) => ({
     // ** GET Wishlist
     getWishlist: builder.query<WishlistResponse, void>({
       query: () => ({
         url: `/wishlist`,
         method: "GET",
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-        },
       }),
       providesTags: (result) =>
         result
@@ -44,9 +40,6 @@ export const wishlistApiSlice = createApi({
         url: `/wishlist`,
         method: "POST",
         body,
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-        },
       }),
       invalidatesTags: [{ type: "Wishlist", id: "LIST" }],
     }),
@@ -59,9 +52,6 @@ export const wishlistApiSlice = createApi({
       query: ({ productId }) => ({
         url: `/wishlist/${productId}`,
         method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-        },
       }),
       invalidatesTags: [{ type: "Wishlist", id: "LIST" }],
     }),

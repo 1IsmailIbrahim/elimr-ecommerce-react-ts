@@ -1,11 +1,12 @@
 import { IGetReviewListArgs, IGetReviewListResponse } from "@/interfaces";
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { baseQuery } from "@/app/baseQuery";
 
 export const reviewsApiSlice = createApi({
   reducerPath: "reviews",
   tagTypes: ["Reviews"],
 
-  baseQuery: fetchBaseQuery({ baseUrl: import.meta.env.VITE_SERVER_URL }),
+  baseQuery: baseQuery(),
   endpoints: (builder) => ({
     getReviewList: builder.query<IGetReviewListResponse, IGetReviewListArgs>({
       query: (arg) => ({
@@ -29,9 +30,6 @@ export const reviewsApiSlice = createApi({
           url: `/reviews`,
           method: "POST",
           body,
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-          },
         };
       },
       invalidatesTags: [{ type: "Reviews", id: "LIST" }],

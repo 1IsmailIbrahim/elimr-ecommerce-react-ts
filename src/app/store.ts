@@ -38,6 +38,22 @@ export const store = configureStore({
       .concat(orderApiSlice.middleware),
 });
 
+const apis = [
+  cartApiSlice,
+  productsApiSlice,
+  categoriesApiSlice,
+  brandsApiSlice,
+  reviewsApiSlice,
+  authApiSlice,
+  userApiSlice,
+  addressesApiSlice,
+  wishlistApiSlice,
+  orderApiSlice,
+];
+
+// drop cached per-user data after login / logout
+export const resetApis = () => apis.forEach((api) => store.dispatch(api.util.resetApiState()));
+
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;
 export const useAppDispatch = useDispatch.withTypes<AppDispatch>();

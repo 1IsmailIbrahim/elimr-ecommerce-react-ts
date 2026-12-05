@@ -1,14 +1,35 @@
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { baseQuery } from "@/app/baseQuery";
 import { IPaginationResult, IProduct } from "@/interfaces";
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+
+export interface IProductQuery {
+  limit: number;
+  page: number;
+  category?: string[];
+  brand?: string[];
+  priceFrom?: number;
+  priceTo?: number;
+  sort?: string;
+  keyword?: string;
+}
+
+const toQuery = ({ limit, page, category = [], brand = [], priceFrom, priceTo, sort, keyword }: IProductQuery) => {
+  const q = new URLSearchParams({ limit: String(limit), page: String(page) });
+  category.forEach((c) => q.append("category[in][]", c));
+  brand.forEach((b) => q.append("brand[in][]", b));
+  if (priceFrom) q.set("price[gte]", String(priceFrom));
+  if (priceTo) q.set("price[lte]", String(priceTo));
+  if (sort) q.set("sort", sort);
+  if (keyword) q.set("keyword", keyword);
+  return q.toString();
+};
 
 export const productsApiSlice = createApi({
   reducerPath: "products",
   tagTypes: ["Products"],
   refetchOnReconnect: true,
   refetchOnMountOrArgChange: true,
-  baseQuery: fetchBaseQuery({
-    baseUrl: import.meta.env.VITE_SERVER_URL,
-  }),
+  baseQuery: baseQuery(),
   endpoints: (builder) => ({
     getProductList: builder.query<
       {
@@ -16,13 +37,9 @@ export const productsApiSlice = createApi({
         paginationResult: IPaginationResult;
         results: number;
       },
-      { limit: number; page: number }
+      IProductQuery
     >({
-      query: (arg) => {
-        return {
-          url: `/products?limit=${arg.limit}&page=${arg.page}`,
-        };
-      },
+      query: (arg) => `/products?${toQuery(arg)}`,
       providesTags: (result) =>
         result
           ? [
@@ -34,24 +51,13 @@ export const productsApiSlice = createApi({
             ]
           : [{ type: "Products", id: "LIST" }],
     }),
-    getProductListLike: builder.query<
-      { data: IProduct },
-      { category?: string }
-    >({
-      query: (arg) => {
-        return {
-          url: arg.category
-            ? `/products?category=${arg.category}`
-            : `/products`,
-        };
-      },
-    }),
     getProduct: builder.query<{ data: IProduct }, { id: string }>({
       query: (arg) => {
         return {
           url: `/products/${arg.id}`,
         };
       },
+      providesTags: (_r, _e, arg) => [{ type: "Products", id: arg.id }],
     }),
 
     createProduct: builder.mutation<IProduct, FormData>({
@@ -60,9 +66,6 @@ export const productsApiSlice = createApi({
           url: `/products`,
           method: "POST",
           body,
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-          },
         };
       },
       invalidatesTags: [{ type: "Products", id: "LIST" }],
@@ -73,28 +76,9 @@ export const productsApiSlice = createApi({
           url: `/products/${id}`,
           method: "PUT",
           body,
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-          },
         };
       },
-      async onQueryStarted({ body }, { dispatch, queryFulfilled }) {
-        const patchResult = dispatch(
-          productsApiSlice.util.updateQueryData(
-            "getProductList",
-            { limit: 5, page: 1 },
-            (draft) => {
-              Object.assign(draft, body);
-            }
-          )
-        );
-        try {
-          await queryFulfilled;
-        } catch {
-          patchResult.undo();
-        }
-      },
-      invalidatesTags: [{ type: "Products", id: "LIST" }],
+      invalidatesTags: (_r, _e, arg) => [{ type: "Products", id: "LIST" }, { type: "Products", id: arg.id }],
     }),
 
     deleteProduct: builder.mutation<{ success: boolean }, string>({
@@ -102,83 +86,10 @@ export const productsApiSlice = createApi({
         return {
           url: `/products/${id}`,
           method: "DELETE",
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-          },
         };
       },
       invalidatesTags: [{ type: "Products", id: "LIST" }],
     }),
-    getProductListByCategory: builder.query<
-      {
-        data: IProduct[];
-        paginationResult: IPaginationResult;
-        results: number;
-      },
-      { id: string; limit: number; page: number }
-    >({
-      query: (arg) => {
-        return {
-          url: `/products?category=${arg.id}&limit=${arg.limit}&page=${arg.page}`,
-        };
-      },
-    }),
-    getProductListByBrand: builder.query<
-      {
-        data: IProduct[];
-        paginationResult: IPaginationResult;
-        results: number;
-      },
-      { id: string; limit: number; page: number }
-    >({
-      query: (arg) => {
-        return {
-          url: `/products?brand=${arg.id}&limit=${arg.limit}&page=${arg.page}`,
-        };
-      },
-    }),
-    //     getProductBySearchBar: builder.query<
-    //       { data: IProduct[] },
-    //       { word: string }
-    //     >({
-    //       query: (arg) => {
-    //         return {
-    //           url: `/products?keyword=${arg.word}`,
-    //         };
-    //       },
-    //     }),
-    //     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    //     SearchProducts: builder.query<{ data: IProduct[] }, any>({
-    //       query: (arg) => {
-    //         const categories =
-    //           arg.category
-    //             ?.map((val: string) => `category[in][]=${val}`)
-    //             .join("&") || "";
-    //         const brands =
-    //           arg.brand?.map((val: string) => `brand[in][]=${val}`).join("&") || "";
-    //         const priceFrom = arg.priceFrom ? `price[gte]=${arg.priceFrom}` : "";
-    //         const priceTo = arg.priceTo ? `price[lte]=${arg.priceTo}` : "";
-    //         const sort = arg.sort ? `&sort=${arg.sort}` : "";
-    //         const limit = arg.limit ? `&limit=${arg.limit}` : "";
-    //         const page = arg.page ? `&page=${arg.page}` : "";
-
-    //         const queryParams = [
-    //           categories,
-    //           brands,
-    //           priceFrom,
-    //           priceTo,
-    //           sort,
-    //           limit,
-    //           page,
-    //         ]
-    //           .filter(Boolean)
-    //           .join("&");
-
-    //         return {
-    //           url: `/products?${queryParams}`,
-    //         };
-    //       },
-    //     }),
   }),
 });
 
@@ -186,11 +97,6 @@ export const {
   useGetProductListQuery,
   useCreateProductMutation,
   useGetProductQuery,
-  useGetProductListLikeQuery,
   useDeleteProductMutation,
   useUpdateProductMutation,
-  useGetProductListByCategoryQuery,
-  useGetProductListByBrandQuery,
-  // useSearchProductsQuery,
-  // useGetProductBySearchBarQuery,
 } = productsApiSlice;

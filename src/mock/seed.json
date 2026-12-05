@@ -1,0 +1,3499 @@
+{
+ "categories": [
+  {
+   "_id": "cd794b8e418e939fdacf9f44",
+   "name": "Laptops",
+   "slug": "laptops",
+   "image": "/catalog/apple-macbook-pro-14-inch-space-grey/1.webp"
+  },
+  {
+   "_id": "e231b6d08a0d135be19dd806",
+   "name": "Phones & Tablets",
+   "slug": "phones-and-tablets",
+   "image": "/catalog/iphone-13-pro/1.webp"
+  },
+  {
+   "_id": "f2990340e247fa70ab29eade",
+   "name": "Audio",
+   "slug": "audio",
+   "image": "/catalog/apple-airpods/1.webp"
+  },
+  {
+   "_id": "b10fdced10c90f006c3d7ba6",
+   "name": "Watches",
+   "slug": "watches",
+   "image": "/catalog/longines-master-collection/1.webp"
+  },
+  {
+   "_id": "6084bfddfad5a1752f6b6635",
+   "name": "Furniture",
+   "slug": "furniture",
+   "image": "/catalog/annibale-colombo-sofa/1.webp"
+  },
+  {
+   "_id": "f5c4970d4c53c8de5399249c",
+   "name": "Home & Kitchen",
+   "slug": "home-and-kitchen",
+   "image": "/catalog/plant-pot/1.webp"
+  },
+  {
+   "_id": "f6774d6b19d2d2aa24f30642",
+   "name": "Bags & Eyewear",
+   "slug": "bags-and-eyewear",
+   "image": "/catalog/prada-women-bag/1.webp"
+  },
+  {
+   "_id": "34445bf512bee9ca1b555510",
+   "name": "Fragrances",
+   "slug": "fragrances",
+   "image": "/catalog/chanel-coco-noir-eau-de/1.webp"
+  },
+  {
+   "_id": "516d7e1896a7f663e033b2e3",
+   "name": "Shoes",
+   "slug": "shoes",
+   "image": "/catalog/nike-air-jordan-1-red-and-black/1.webp"
+  }
+ ],
+ "brands": [
+  {
+   "_id": "3ab039ce8c9ab4ed29cb05d2",
+   "name": "Apple",
+   "slug": "apple",
+   "image": ""
+  },
+  {
+   "_id": "5bff27d1a00af83c4d1dc16d",
+   "name": "Asus",
+   "slug": "asus",
+   "image": ""
+  },
+  {
+   "_id": "9a5d1b630b43e50fd0c0935a",
+   "name": "Huawei",
+   "slug": "huawei",
+   "image": ""
+  },
+  {
+   "_id": "b36317661075d68118a58261",
+   "name": "Lenovo",
+   "slug": "lenovo",
+   "image": ""
+  },
+  {
+   "_id": "979423fd4f2af2497868209e",
+   "name": "Dell",
+   "slug": "dell",
+   "image": ""
+  },
+  {
+   "_id": "c351158d83988d722ebb1ed6",
+   "name": "Samsung",
+   "slug": "samsung",
+   "image": ""
+  },
+  {
+   "_id": "0e3ae358f89b8098c4444a25",
+   "name": "Oppo",
+   "slug": "oppo",
+   "image": ""
+  },
+  {
+   "_id": "f8dc1dfadc0f0ffb6f669704",
+   "name": "Vivo",
+   "slug": "vivo",
+   "image": ""
+  },
+  {
+   "_id": "06ea7b4c0b61f90d904d57fd",
+   "name": "Realme",
+   "slug": "realme",
+   "image": ""
+  },
+  {
+   "_id": "0f51ae18f5ed0fa210df39e5",
+   "name": "Beats",
+   "slug": "beats",
+   "image": ""
+  },
+  {
+   "_id": "dd2abb669fc3ef6b36f7c356",
+   "name": "Amazon",
+   "slug": "amazon",
+   "image": ""
+  },
+  {
+   "_id": "f852e5782f018658f0c431ad",
+   "name": "Longines",
+   "slug": "longines",
+   "image": ""
+  },
+  {
+   "_id": "1231b60fe494847945327b67",
+   "name": "Rolex",
+   "slug": "rolex",
+   "image": ""
+  },
+  {
+   "_id": "163934bf0f63216b2b38aa77",
+   "name": "IWC",
+   "slug": "iwc",
+   "image": ""
+  },
+  {
+   "_id": "dd77cdc6c4fa220bdb7ba22b",
+   "name": "Fashion Timepieces",
+   "slug": "fashion-timepieces",
+   "image": ""
+  },
+  {
+   "_id": "acb806f4a60c31227dfe5356",
+   "name": "Fashion Gold",
+   "slug": "fashion-gold",
+   "image": ""
+  },
+  {
+   "_id": "2567e78ed8701819deef7be5",
+   "name": "Annibale Colombo",
+   "slug": "annibale-colombo",
+   "image": ""
+  },
+  {
+   "_id": "7232622c52cca76712924b45",
+   "name": "Furniture Co.",
+   "slug": "furniture-co",
+   "image": ""
+  },
+  {
+   "_id": "5f6d7fe1003aaa2a91d6a370",
+   "name": "Knoll",
+   "slug": "knoll",
+   "image": ""
+  },
+  {
+   "_id": "56a63ba714494602877a3f08",
+   "name": "Maison Elimr",
+   "slug": "maison-elimr",
+   "image": ""
+  },
+  {
+   "_id": "5d5d6b955faaf389c00571cf",
+   "name": "Prada",
+   "slug": "prada",
+   "image": ""
+  },
+  {
+   "_id": "69485b6d7dc6f76bfdd01607",
+   "name": "Heshe",
+   "slug": "heshe",
+   "image": ""
+  },
+  {
+   "_id": "e7fe862bf19ddee820ad9f1e",
+   "name": "Elegance Collection",
+   "slug": "elegance-collection",
+   "image": ""
+  },
+  {
+   "_id": "9e30fb85dfc4d689c9ed977e",
+   "name": "Fashionista",
+   "slug": "fashionista",
+   "image": ""
+  },
+  {
+   "_id": "daee156aba8124760ab6672f",
+   "name": "Urban Chic",
+   "slug": "urban-chic",
+   "image": ""
+  },
+  {
+   "_id": "b0a34b8022c324990e82f389",
+   "name": "Fashion Shades",
+   "slug": "fashion-shades",
+   "image": ""
+  },
+  {
+   "_id": "21e0bd32ced508cc990b809a",
+   "name": "Chanel",
+   "slug": "chanel",
+   "image": ""
+  },
+  {
+   "_id": "2d9893057ae2b5917c4a1711",
+   "name": "Dior",
+   "slug": "dior",
+   "image": ""
+  },
+  {
+   "_id": "a3f1ff796e7cc3cf63e0593f",
+   "name": "Gucci",
+   "slug": "gucci",
+   "image": ""
+  },
+  {
+   "_id": "a4dbb7e9ee55bc8bb5b4526b",
+   "name": "Calvin Klein",
+   "slug": "calvin-klein",
+   "image": ""
+  },
+  {
+   "_id": "5eed21d4fedf5684baba5a9a",
+   "name": "Dolce & Gabbana",
+   "slug": "dolce-and-gabbana",
+   "image": ""
+  },
+  {
+   "_id": "55d8afe266bb60f7c8ff9ad0",
+   "name": "Nike",
+   "slug": "nike",
+   "image": ""
+  },
+  {
+   "_id": "4fa4757ae7b376d7faaa939c",
+   "name": "Puma",
+   "slug": "puma",
+   "image": ""
+  },
+  {
+   "_id": "af9b5a202f8f9dbc73f98982",
+   "name": "Off White",
+   "slug": "off-white",
+   "image": ""
+  },
+  {
+   "_id": "4283adcd1ba781066b3c45c9",
+   "name": "Fashion Diva",
+   "slug": "fashion-diva",
+   "image": ""
+  }
+ ],
+ "products": [
+  {
+   "_id": "1ee74ed48f5a5b031702b4df",
+   "title": "Apple MacBook Pro 14 Inch Space Grey",
+   "slug": "apple-macbook-pro-14-inch-space-grey",
+   "description": "The MacBook Pro 14 Inch in Space Grey is a powerful and sleek laptop, featuring Apple's M1 Pro chip for exceptional performance and a stunning Retina display.",
+   "quantity": 24,
+   "sold": 18,
+   "price": 2000,
+   "availableColors": [
+    "#2f3133",
+    "#c9cbcd"
+   ],
+   "imageCover": "/catalog/apple-macbook-pro-14-inch-space-grey/thumb.webp",
+   "images": [
+    "/catalog/apple-macbook-pro-14-inch-space-grey/1.webp",
+    "/catalog/apple-macbook-pro-14-inch-space-grey/2.webp",
+    "/catalog/apple-macbook-pro-14-inch-space-grey/3.webp"
+   ],
+   "category": "cd794b8e418e939fdacf9f44",
+   "subcategory": [],
+   "brand": "3ab039ce8c9ab4ed29cb05d2",
+   "ratingsAverage": 4.7,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-07-02T00:00:00.000Z"
+  },
+  {
+   "_id": "d9362de5d08af5b6575a3c4b",
+   "title": "Asus Zenbook Pro Dual Screen Laptop",
+   "slug": "asus-zenbook-pro-dual-screen-laptop",
+   "description": "The Asus Zenbook Pro Dual Screen Laptop is a high-performance device with dual screens, providing productivity and versatility for creative professionals.",
+   "quantity": 45,
+   "sold": 55,
+   "price": 1800,
+   "priceAfterDiscount": 1599,
+   "availableColors": [
+    "#2f3133",
+    "#c9cbcd"
+   ],
+   "imageCover": "/catalog/asus-zenbook-pro-dual-screen-laptop/thumb.webp",
+   "images": [
+    "/catalog/asus-zenbook-pro-dual-screen-laptop/1.webp",
+    "/catalog/asus-zenbook-pro-dual-screen-laptop/2.webp",
+    "/catalog/asus-zenbook-pro-dual-screen-laptop/3.webp"
+   ],
+   "category": "cd794b8e418e939fdacf9f44",
+   "subcategory": [],
+   "brand": "5bff27d1a00af83c4d1dc16d",
+   "ratingsAverage": 4.3,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-07-03T00:00:00.000Z"
+  },
+  {
+   "_id": "a09fe88cc5d22f24f09ed742",
+   "title": "Huawei Matebook X Pro",
+   "slug": "huawei-matebook-x-pro",
+   "description": "The Huawei Matebook X Pro is a slim and stylish laptop with a high-resolution touchscreen display, offering a premium experience for users on the go.",
+   "quantity": 75,
+   "sold": 92,
+   "price": 1400,
+   "priceAfterDiscount": 1269,
+   "availableColors": [
+    "#2f3133",
+    "#c9cbcd"
+   ],
+   "imageCover": "/catalog/huawei-matebook-x-pro/thumb.webp",
+   "images": [
+    "/catalog/huawei-matebook-x-pro/1.webp",
+    "/catalog/huawei-matebook-x-pro/2.webp",
+    "/catalog/huawei-matebook-x-pro/3.webp"
+   ],
+   "category": "cd794b8e418e939fdacf9f44",
+   "subcategory": [],
+   "brand": "9a5d1b630b43e50fd0c0935a",
+   "ratingsAverage": 3,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-07-04T00:00:00.000Z"
+  },
+  {
+   "_id": "5a74fdee130e707c9619bca2",
+   "title": "Lenovo Yoga 920",
+   "slug": "lenovo-yoga-920",
+   "description": "The Lenovo Yoga 920 is a 2-in-1 convertible laptop with a flexible hinge, allowing you to use it as a laptop or tablet, offering versatility and portability.",
+   "quantity": 40,
+   "sold": 129,
+   "price": 1100,
+   "availableColors": [
+    "#2f3133",
+    "#c9cbcd"
+   ],
+   "imageCover": "/catalog/lenovo-yoga-920/thumb.webp",
+   "images": [
+    "/catalog/lenovo-yoga-920/1.webp",
+    "/catalog/lenovo-yoga-920/2.webp",
+    "/catalog/lenovo-yoga-920/3.webp"
+   ],
+   "category": "cd794b8e418e939fdacf9f44",
+   "subcategory": [],
+   "brand": "b36317661075d68118a58261",
+   "ratingsAverage": 4.3,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-07-05T00:00:00.000Z"
+  },
+  {
+   "_id": "744766927491466fd8b57595",
+   "title": "New DELL XPS 13 9300 Laptop",
+   "slug": "new-dell-xps-13-9300-laptop",
+   "description": "The New DELL XPS 13 9300 Laptop is a compact and powerful device, featuring a virtually borderless InfinityEdge display and high-end performance for various tasks.",
+   "quantity": 74,
+   "sold": 166,
+   "price": 1500,
+   "priceAfterDiscount": 1322,
+   "availableColors": [
+    "#2f3133",
+    "#c9cbcd"
+   ],
+   "imageCover": "/catalog/new-dell-xps-13-9300-laptop/thumb.webp",
+   "images": [
+    "/catalog/new-dell-xps-13-9300-laptop/1.webp",
+    "/catalog/new-dell-xps-13-9300-laptop/2.webp",
+    "/catalog/new-dell-xps-13-9300-laptop/3.webp"
+   ],
+   "category": "cd794b8e418e939fdacf9f44",
+   "subcategory": [],
+   "brand": "979423fd4f2af2497868209e",
+   "ratingsAverage": 3,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-07-06T00:00:00.000Z"
+  },
+  {
+   "_id": "8ac874dd4f648a5f9d4ea51c",
+   "title": "iPhone 13 Pro",
+   "slug": "iphone-13-pro",
+   "description": "The iPhone 13 Pro is a cutting-edge smartphone with a powerful camera system, high-performance chip, and stunning display. It offers advanced features for users who demand top-notch technology.",
+   "quantity": 56,
+   "sold": 63,
+   "price": 1100,
+   "priceAfterDiscount": 997,
+   "availableColors": [
+    "#1c1c1e",
+    "#e4e0d8",
+    "#5b6b7a"
+   ],
+   "imageCover": "/catalog/iphone-13-pro/thumb.webp",
+   "images": [
+    "/catalog/iphone-13-pro/1.webp",
+    "/catalog/iphone-13-pro/2.webp",
+    "/catalog/iphone-13-pro/3.webp"
+   ],
+   "category": "e231b6d08a0d135be19dd806",
+   "subcategory": [],
+   "brand": "3ab039ce8c9ab4ed29cb05d2",
+   "ratingsAverage": 4.3,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-07-07T00:00:00.000Z"
+  },
+  {
+   "_id": "edcf44fc03616800d980b646",
+   "title": "iPhone X",
+   "slug": "iphone-x",
+   "description": "The iPhone X is a flagship smartphone featuring a bezel-less OLED display, facial recognition technology (Face ID), and impressive performance. It represents a milestone in iPhone design and innovation.",
+   "quantity": 37,
+   "sold": 100,
+   "price": 900,
+   "priceAfterDiscount": 724,
+   "availableColors": [
+    "#1c1c1e",
+    "#e4e0d8",
+    "#5b6b7a"
+   ],
+   "imageCover": "/catalog/iphone-x/thumb.webp",
+   "images": [
+    "/catalog/iphone-x/1.webp",
+    "/catalog/iphone-x/2.webp",
+    "/catalog/iphone-x/3.webp"
+   ],
+   "category": "e231b6d08a0d135be19dd806",
+   "subcategory": [],
+   "brand": "3ab039ce8c9ab4ed29cb05d2",
+   "ratingsAverage": 3.7,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-07-08T00:00:00.000Z"
+  },
+  {
+   "_id": "d007253d43604687855dd435",
+   "title": "Samsung Galaxy S10",
+   "slug": "samsung-galaxy-s10",
+   "description": "The Samsung Galaxy S10 is a flagship device featuring a dynamic AMOLED display, versatile camera system, and powerful performance. It represents innovation and excellence in smartphone technology.",
+   "quantity": 19,
+   "sold": 73,
+   "price": 700,
+   "availableColors": [
+    "#1c1c1e",
+    "#e4e0d8",
+    "#5b6b7a"
+   ],
+   "imageCover": "/catalog/samsung-galaxy-s10/thumb.webp",
+   "images": [
+    "/catalog/samsung-galaxy-s10/1.webp",
+    "/catalog/samsung-galaxy-s10/2.webp",
+    "/catalog/samsung-galaxy-s10/3.webp"
+   ],
+   "category": "e231b6d08a0d135be19dd806",
+   "subcategory": [],
+   "brand": "c351158d83988d722ebb1ed6",
+   "ratingsAverage": 3.7,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-07-09T00:00:00.000Z"
+  },
+  {
+   "_id": "e7e19b7f4aee28384a62e35c",
+   "title": "Oppo F19 Pro Plus",
+   "slug": "oppo-f19-pro-plus",
+   "description": "The Oppo F19 Pro Plus is a feature-rich smartphone with a focus on camera capabilities. It boasts advanced photography features and a powerful performance for a premium user experience.",
+   "quantity": 78,
+   "sold": 174,
+   "price": 400,
+   "priceAfterDiscount": 325,
+   "availableColors": [
+    "#1c1c1e",
+    "#e4e0d8",
+    "#5b6b7a"
+   ],
+   "imageCover": "/catalog/oppo-f19-pro-plus/thumb.webp",
+   "images": [
+    "/catalog/oppo-f19-pro-plus/1.webp",
+    "/catalog/oppo-f19-pro-plus/2.webp",
+    "/catalog/oppo-f19-pro-plus/3.webp"
+   ],
+   "category": "e231b6d08a0d135be19dd806",
+   "subcategory": [],
+   "brand": "0e3ae358f89b8098c4444a25",
+   "ratingsAverage": 4.7,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-07-10T00:00:00.000Z"
+  },
+  {
+   "_id": "c1f85bc61b09fd68c4972731",
+   "title": "Vivo X21",
+   "slug": "vivo-x21",
+   "description": "The Vivo X21 is a premium smartphone with a focus on cutting-edge technology. It features an in-display fingerprint sensor, a high-resolution display, and advanced camera capabilities.",
+   "quantity": 7,
+   "sold": 184,
+   "price": 500,
+   "priceAfterDiscount": 413,
+   "availableColors": [
+    "#1c1c1e",
+    "#e4e0d8",
+    "#5b6b7a"
+   ],
+   "imageCover": "/catalog/vivo-x21/thumb.webp",
+   "images": [
+    "/catalog/vivo-x21/1.webp",
+    "/catalog/vivo-x21/2.webp",
+    "/catalog/vivo-x21/3.webp"
+   ],
+   "category": "e231b6d08a0d135be19dd806",
+   "subcategory": [],
+   "brand": "f8dc1dfadc0f0ffb6f669704",
+   "ratingsAverage": 3.3,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-07-11T00:00:00.000Z"
+  },
+  {
+   "_id": "35b7f46c14be4a286025c58b",
+   "title": "Realme XT",
+   "slug": "realme-xt",
+   "description": "The Realme XT is a feature-rich smartphone with a focus on camera technology. It comes equipped with advanced camera sensors, delivering high-quality photos and videos for photography enthusiasts.",
+   "quantity": 80,
+   "sold": 142,
+   "price": 350,
+   "priceAfterDiscount": 310,
+   "availableColors": [
+    "#1c1c1e",
+    "#e4e0d8",
+    "#5b6b7a"
+   ],
+   "imageCover": "/catalog/realme-xt/thumb.webp",
+   "images": [
+    "/catalog/realme-xt/1.webp",
+    "/catalog/realme-xt/2.webp",
+    "/catalog/realme-xt/3.webp"
+   ],
+   "category": "e231b6d08a0d135be19dd806",
+   "subcategory": [],
+   "brand": "06ea7b4c0b61f90d904d57fd",
+   "ratingsAverage": 4,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-07-12T00:00:00.000Z"
+  },
+  {
+   "_id": "101a33337c2f91476e65479c",
+   "title": "iPad Mini 2021 Starlight",
+   "slug": "ipad-mini-2021-starlight",
+   "description": "The iPad Mini 2021 in Starlight is a compact and powerful tablet from Apple. Featuring a stunning Retina display, powerful A-series chip, and a sleek design, it offers a premium tablet experience.",
+   "quantity": 47,
+   "sold": 135,
+   "price": 500,
+   "availableColors": [
+    "#1c1c1e",
+    "#e4e0d8",
+    "#5b6b7a"
+   ],
+   "imageCover": "/catalog/ipad-mini-2021-starlight/thumb.webp",
+   "images": [
+    "/catalog/ipad-mini-2021-starlight/1.webp",
+    "/catalog/ipad-mini-2021-starlight/2.webp",
+    "/catalog/ipad-mini-2021-starlight/3.webp"
+   ],
+   "category": "e231b6d08a0d135be19dd806",
+   "subcategory": [],
+   "brand": "3ab039ce8c9ab4ed29cb05d2",
+   "ratingsAverage": 4.3,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-07-13T00:00:00.000Z"
+  },
+  {
+   "_id": "68966df86266fd3049137a96",
+   "title": "Samsung Galaxy Tab S8 Plus Grey",
+   "slug": "samsung-galaxy-tab-s8-plus-grey",
+   "description": "The Samsung Galaxy Tab S8 Plus in Grey is a high-performance Android tablet by Samsung. With a large AMOLED display, powerful processor, and S Pen support, it's ideal for productivity and entertainment.",
+   "quantity": 62,
+   "sold": 172,
+   "price": 600,
+   "priceAfterDiscount": 520,
+   "availableColors": [
+    "#1c1c1e",
+    "#e4e0d8",
+    "#5b6b7a"
+   ],
+   "imageCover": "/catalog/samsung-galaxy-tab-s8-plus-grey/thumb.webp",
+   "images": [
+    "/catalog/samsung-galaxy-tab-s8-plus-grey/1.webp",
+    "/catalog/samsung-galaxy-tab-s8-plus-grey/2.webp",
+    "/catalog/samsung-galaxy-tab-s8-plus-grey/3.webp"
+   ],
+   "category": "e231b6d08a0d135be19dd806",
+   "subcategory": [],
+   "brand": "c351158d83988d722ebb1ed6",
+   "ratingsAverage": 3,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-07-14T00:00:00.000Z"
+  },
+  {
+   "_id": "376dcc4a9d0c9f0f312e9b17",
+   "title": "Apple Airpods",
+   "slug": "apple-airpods",
+   "description": "The Apple Airpods offer a seamless wireless audio experience. With easy pairing, high-quality sound, and Siri integration, they are perfect for on-the-go listening.",
+   "quantity": 67,
+   "sold": 112,
+   "price": 130,
+   "priceAfterDiscount": 110,
+   "availableColors": [
+    "#f2f2f0",
+    "#1c1c1e"
+   ],
+   "imageCover": "/catalog/apple-airpods/thumb.webp",
+   "images": [
+    "/catalog/apple-airpods/1.webp",
+    "/catalog/apple-airpods/2.webp",
+    "/catalog/apple-airpods/3.webp"
+   ],
+   "category": "f2990340e247fa70ab29eade",
+   "subcategory": [],
+   "brand": "3ab039ce8c9ab4ed29cb05d2",
+   "ratingsAverage": 4,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-07-15T00:00:00.000Z"
+  },
+  {
+   "_id": "cbd994123e61727f6e11ec48",
+   "title": "Apple AirPods Max Silver",
+   "slug": "apple-airpods-max-silver",
+   "description": "The Apple AirPods Max in Silver are premium over-ear headphones with high-fidelity audio, adaptive EQ, and active noise cancellation. Experience immersive sound in style.",
+   "quantity": 59,
+   "sold": 149,
+   "price": 550,
+   "priceAfterDiscount": 475,
+   "availableColors": [
+    "#f2f2f0",
+    "#1c1c1e"
+   ],
+   "imageCover": "/catalog/apple-airpods-max-silver/thumb.webp",
+   "images": [
+    "/catalog/apple-airpods-max-silver/1.webp"
+   ],
+   "category": "f2990340e247fa70ab29eade",
+   "subcategory": [],
+   "brand": "3ab039ce8c9ab4ed29cb05d2",
+   "ratingsAverage": 4.3,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-07-16T00:00:00.000Z"
+  },
+  {
+   "_id": "edc8a7887e46729b55189bbd",
+   "title": "Apple HomePod Mini Cosmic Grey",
+   "slug": "apple-homepod-mini-cosmic-grey",
+   "description": "The Apple HomePod Mini in Cosmic Grey is a compact smart speaker that delivers impressive audio and integrates seamlessly with the Apple ecosystem for a smart home experience.",
+   "quantity": 27,
+   "sold": 43,
+   "price": 100,
+   "priceAfterDiscount": 82,
+   "availableColors": [
+    "#f2f2f0",
+    "#1c1c1e"
+   ],
+   "imageCover": "/catalog/apple-homepod-mini-cosmic-grey/thumb.webp",
+   "images": [
+    "/catalog/apple-homepod-mini-cosmic-grey/1.webp"
+   ],
+   "category": "f2990340e247fa70ab29eade",
+   "subcategory": [],
+   "brand": "3ab039ce8c9ab4ed29cb05d2",
+   "ratingsAverage": 4,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-07-17T00:00:00.000Z"
+  },
+  {
+   "_id": "805b5b0fcc76412ae7ddd428",
+   "title": "Beats Flex Wireless Earphones",
+   "slug": "beats-flex-wireless-earphones",
+   "description": "The Beats Flex Wireless Earphones offer a comfortable and versatile audio experience. With magnetic earbuds and up to 12 hours of battery life, they are ideal for everyday use.",
+   "quantity": 50,
+   "sold": 191,
+   "price": 50,
+   "availableColors": [
+    "#f2f2f0",
+    "#1c1c1e"
+   ],
+   "imageCover": "/catalog/beats-flex-wireless-earphones/thumb.webp",
+   "images": [
+    "/catalog/beats-flex-wireless-earphones/1.webp"
+   ],
+   "category": "f2990340e247fa70ab29eade",
+   "subcategory": [],
+   "brand": "0f51ae18f5ed0fa210df39e5",
+   "ratingsAverage": 3,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-07-18T00:00:00.000Z"
+  },
+  {
+   "_id": "b4de7169f650accb7f4621ac",
+   "title": "Amazon Echo Plus",
+   "slug": "amazon-echo-plus",
+   "description": "The Amazon Echo Plus is a smart speaker with built-in Alexa voice control. It features premium sound quality and serves as a hub for controlling smart home devices.",
+   "quantity": 61,
+   "sold": 75,
+   "price": 100,
+   "priceAfterDiscount": 88,
+   "availableColors": [
+    "#f2f2f0",
+    "#1c1c1e"
+   ],
+   "imageCover": "/catalog/amazon-echo-plus/thumb.webp",
+   "images": [
+    "/catalog/amazon-echo-plus/1.webp",
+    "/catalog/amazon-echo-plus/2.webp"
+   ],
+   "category": "f2990340e247fa70ab29eade",
+   "subcategory": [],
+   "brand": "dd2abb669fc3ef6b36f7c356",
+   "ratingsAverage": 3,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-07-19T00:00:00.000Z"
+  },
+  {
+   "_id": "d5533f678ee6f4526a76c12b",
+   "title": "Apple MagSafe Battery Pack",
+   "slug": "apple-magsafe-battery-pack",
+   "description": "The Apple MagSafe Battery Pack is a portable and convenient way to add extra battery life to your MagSafe-compatible iPhone. Attach it magnetically for a secure connection.",
+   "quantity": 1,
+   "sold": 117,
+   "price": 100,
+   "priceAfterDiscount": 83,
+   "availableColors": [
+    "#f2f2f0",
+    "#1c1c1e"
+   ],
+   "imageCover": "/catalog/apple-magsafe-battery-pack/thumb.webp",
+   "images": [
+    "/catalog/apple-magsafe-battery-pack/1.webp",
+    "/catalog/apple-magsafe-battery-pack/2.webp"
+   ],
+   "category": "f2990340e247fa70ab29eade",
+   "subcategory": [],
+   "brand": "3ab039ce8c9ab4ed29cb05d2",
+   "ratingsAverage": 3,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-07-20T00:00:00.000Z"
+  },
+  {
+   "_id": "3fdcc55c106e2b12d803b61f",
+   "title": "Longines Master Collection",
+   "slug": "longines-master-collection",
+   "description": "The Longines Master Collection is an elegant and refined watch known for its precision and craftsmanship. With a timeless design, it's a symbol of luxury and sophistication.",
+   "quantity": 100,
+   "sold": 70,
+   "price": 1500,
+   "priceAfterDiscount": 1241,
+   "availableColors": [
+    "#c8a464",
+    "#b7b9bb",
+    "#2b2b2b"
+   ],
+   "imageCover": "/catalog/longines-master-collection/thumb.webp",
+   "images": [
+    "/catalog/longines-master-collection/1.webp",
+    "/catalog/longines-master-collection/2.webp",
+    "/catalog/longines-master-collection/3.webp"
+   ],
+   "category": "b10fdced10c90f006c3d7ba6",
+   "subcategory": [],
+   "brand": "f852e5782f018658f0c431ad",
+   "ratingsAverage": 4,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-07-21T00:00:00.000Z"
+  },
+  {
+   "_id": "31228a719b6f094f9617ad0b",
+   "title": "Rolex Submariner Watch",
+   "slug": "rolex-submariner-watch",
+   "description": "The Rolex Submariner is a legendary dive watch with a rich history. Known for its durability and water resistance, it's a symbol of adventure and exploration.",
+   "quantity": 55,
+   "sold": 38,
+   "price": 14000,
+   "availableColors": [
+    "#c8a464",
+    "#b7b9bb",
+    "#2b2b2b"
+   ],
+   "imageCover": "/catalog/rolex-submariner-watch/thumb.webp",
+   "images": [
+    "/catalog/rolex-submariner-watch/1.webp",
+    "/catalog/rolex-submariner-watch/2.webp",
+    "/catalog/rolex-submariner-watch/3.webp"
+   ],
+   "category": "b10fdced10c90f006c3d7ba6",
+   "subcategory": [],
+   "brand": "1231b60fe494847945327b67",
+   "ratingsAverage": 4.7,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-07-22T00:00:00.000Z"
+  },
+  {
+   "_id": "e085015c00e1ad7d6a6171f5",
+   "title": "Rolex Datejust",
+   "slug": "rolex-datejust",
+   "description": "The Rolex Datejust is an iconic and versatile timepiece with a date window. Known for its timeless design and reliability, it's a symbol of Rolex's watchmaking excellence.",
+   "quantity": 86,
+   "sold": 181,
+   "price": 11000,
+   "availableColors": [
+    "#c8a464",
+    "#b7b9bb",
+    "#2b2b2b"
+   ],
+   "imageCover": "/catalog/rolex-datejust/thumb.webp",
+   "images": [
+    "/catalog/rolex-datejust/1.webp",
+    "/catalog/rolex-datejust/2.webp",
+    "/catalog/rolex-datejust/3.webp"
+   ],
+   "category": "b10fdced10c90f006c3d7ba6",
+   "subcategory": [],
+   "brand": "1231b60fe494847945327b67",
+   "ratingsAverage": 3.7,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-07-23T00:00:00.000Z"
+  },
+  {
+   "_id": "e978014e764e1d10a6109e2c",
+   "title": "IWC Ingenieur Automatic Steel",
+   "slug": "iwc-ingenieur-automatic-steel",
+   "description": "The IWC Ingenieur Automatic Steel watch is a durable and sophisticated timepiece. With a stainless steel case and automatic movement, it combines precision and style for watch enthusiasts.",
+   "quantity": 90,
+   "sold": 22,
+   "price": 5000,
+   "priceAfterDiscount": 4527,
+   "availableColors": [
+    "#c8a464",
+    "#b7b9bb",
+    "#2b2b2b"
+   ],
+   "imageCover": "/catalog/iwc-ingenieur-automatic-steel/thumb.webp",
+   "images": [
+    "/catalog/iwc-ingenieur-automatic-steel/1.webp",
+    "/catalog/iwc-ingenieur-automatic-steel/2.webp",
+    "/catalog/iwc-ingenieur-automatic-steel/3.webp"
+   ],
+   "category": "b10fdced10c90f006c3d7ba6",
+   "subcategory": [],
+   "brand": "163934bf0f63216b2b38aa77",
+   "ratingsAverage": 3.7,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-07-24T00:00:00.000Z"
+  },
+  {
+   "_id": "10e54085cbaba26bc33eacd8",
+   "title": "Brown Leather Belt Watch",
+   "slug": "brown-leather-belt-watch",
+   "description": "The Brown Leather Belt Watch is a stylish timepiece with a classic design. Featuring a genuine leather strap and a sleek dial, it adds a touch of sophistication to your look.",
+   "quantity": 32,
+   "sold": 33,
+   "price": 90,
+   "availableColors": [
+    "#c8a464",
+    "#b7b9bb",
+    "#2b2b2b"
+   ],
+   "imageCover": "/catalog/brown-leather-belt-watch/thumb.webp",
+   "images": [
+    "/catalog/brown-leather-belt-watch/1.webp",
+    "/catalog/brown-leather-belt-watch/2.webp",
+    "/catalog/brown-leather-belt-watch/3.webp"
+   ],
+   "category": "b10fdced10c90f006c3d7ba6",
+   "subcategory": [],
+   "brand": "dd77cdc6c4fa220bdb7ba22b",
+   "ratingsAverage": 3,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-07-25T00:00:00.000Z"
+  },
+  {
+   "_id": "cbe64a167bce6de1c903ebfb",
+   "title": "Watch Gold for Women",
+   "slug": "watch-gold-for-women",
+   "description": "The Gold Women's Watch is a stunning accessory that combines luxury and style. Featuring a gold-plated case and a chic design, it adds a touch of glamour to any outfit.",
+   "quantity": 0,
+   "sold": 133,
+   "price": 800,
+   "priceAfterDiscount": 653,
+   "availableColors": [
+    "#c8a464",
+    "#b7b9bb",
+    "#2b2b2b"
+   ],
+   "imageCover": "/catalog/watch-gold-for-women/thumb.webp",
+   "images": [
+    "/catalog/watch-gold-for-women/1.webp",
+    "/catalog/watch-gold-for-women/2.webp",
+    "/catalog/watch-gold-for-women/3.webp"
+   ],
+   "category": "b10fdced10c90f006c3d7ba6",
+   "subcategory": [],
+   "brand": "acb806f4a60c31227dfe5356",
+   "ratingsAverage": 4.3,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-07-26T00:00:00.000Z"
+  },
+  {
+   "_id": "371d0cad0d3c6cee592a6e2b",
+   "title": "Apple Watch Series 4 Gold",
+   "slug": "apple-watch-series-4-gold",
+   "description": "The Apple Watch Series 4 in Gold is a stylish and advanced smartwatch with features like heart rate monitoring, fitness tracking, and a beautiful Retina display.",
+   "quantity": 33,
+   "sold": 154,
+   "price": 350,
+   "priceAfterDiscount": 308,
+   "availableColors": [
+    "#c8a464",
+    "#b7b9bb",
+    "#2b2b2b"
+   ],
+   "imageCover": "/catalog/apple-watch-series-4-gold/thumb.webp",
+   "images": [
+    "/catalog/apple-watch-series-4-gold/1.webp",
+    "/catalog/apple-watch-series-4-gold/2.webp",
+    "/catalog/apple-watch-series-4-gold/3.webp"
+   ],
+   "category": "b10fdced10c90f006c3d7ba6",
+   "subcategory": [],
+   "brand": "3ab039ce8c9ab4ed29cb05d2",
+   "ratingsAverage": 3.7,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-07-27T00:00:00.000Z"
+  },
+  {
+   "_id": "dc6182b89ade7bce36e15966",
+   "title": "Annibale Colombo Sofa",
+   "slug": "annibale-colombo-sofa",
+   "description": "The Annibale Colombo Sofa is a sophisticated and comfortable seating option, featuring exquisite design and premium upholstery for your living room.",
+   "quantity": 60,
+   "sold": 96,
+   "price": 2500,
+   "priceAfterDiscount": 2140,
+   "availableColors": [
+    "#8a6a4f",
+    "#d8cfc2",
+    "#3b3b3b"
+   ],
+   "imageCover": "/catalog/annibale-colombo-sofa/thumb.webp",
+   "images": [
+    "/catalog/annibale-colombo-sofa/1.webp",
+    "/catalog/annibale-colombo-sofa/2.webp",
+    "/catalog/annibale-colombo-sofa/3.webp"
+   ],
+   "category": "6084bfddfad5a1752f6b6635",
+   "subcategory": [],
+   "brand": "2567e78ed8701819deef7be5",
+   "ratingsAverage": 3,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-07-28T00:00:00.000Z"
+  },
+  {
+   "_id": "cf824c2037792518ac075cc3",
+   "title": "Annibale Colombo Bed",
+   "slug": "annibale-colombo-bed",
+   "description": "The Annibale Colombo Bed is a luxurious and elegant bed frame, crafted with high-quality materials for a comfortable and stylish bedroom.",
+   "quantity": 88,
+   "sold": 59,
+   "price": 1900,
+   "availableColors": [
+    "#8a6a4f",
+    "#d8cfc2",
+    "#3b3b3b"
+   ],
+   "imageCover": "/catalog/annibale-colombo-bed/thumb.webp",
+   "images": [
+    "/catalog/annibale-colombo-bed/1.webp",
+    "/catalog/annibale-colombo-bed/2.webp",
+    "/catalog/annibale-colombo-bed/3.webp"
+   ],
+   "category": "6084bfddfad5a1752f6b6635",
+   "subcategory": [],
+   "brand": "2567e78ed8701819deef7be5",
+   "ratingsAverage": 2.3,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-07-29T00:00:00.000Z"
+  },
+  {
+   "_id": "3177903777452a58d165c951",
+   "title": "Bedside Table African Cherry",
+   "slug": "bedside-table-african-cherry",
+   "description": "The Bedside Table in African Cherry is a stylish and functional addition to your bedroom, providing convenient storage space and a touch of elegance.",
+   "quantity": 64,
+   "sold": 133,
+   "price": 300,
+   "priceAfterDiscount": 243,
+   "availableColors": [
+    "#8a6a4f",
+    "#d8cfc2",
+    "#3b3b3b"
+   ],
+   "imageCover": "/catalog/bedside-table-african-cherry/thumb.webp",
+   "images": [
+    "/catalog/bedside-table-african-cherry/1.webp",
+    "/catalog/bedside-table-african-cherry/2.webp",
+    "/catalog/bedside-table-african-cherry/3.webp"
+   ],
+   "category": "6084bfddfad5a1752f6b6635",
+   "subcategory": [],
+   "brand": "7232622c52cca76712924b45",
+   "ratingsAverage": 4,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-07-30T00:00:00.000Z"
+  },
+  {
+   "_id": "8812ef0bd9037656cf181850",
+   "title": "Knoll Saarinen Executive Conference Chair",
+   "slug": "knoll-saarinen-executive-conference-chair",
+   "description": "The Knoll Saarinen Executive Conference Chair is a modern and ergonomic chair, perfect for your office or conference room with its timeless design.",
+   "quantity": 26,
+   "sold": 170,
+   "price": 500,
+   "availableColors": [
+    "#8a6a4f",
+    "#d8cfc2",
+    "#3b3b3b"
+   ],
+   "imageCover": "/catalog/knoll-saarinen-executive-conference-chair/thumb.webp",
+   "images": [
+    "/catalog/knoll-saarinen-executive-conference-chair/1.webp",
+    "/catalog/knoll-saarinen-executive-conference-chair/2.webp",
+    "/catalog/knoll-saarinen-executive-conference-chair/3.webp"
+   ],
+   "category": "6084bfddfad5a1752f6b6635",
+   "subcategory": [],
+   "brand": "5f6d7fe1003aaa2a91d6a370",
+   "ratingsAverage": 3,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-07-31T00:00:00.000Z"
+  },
+  {
+   "_id": "313c196ddb9e8c2751f2b142",
+   "title": "Plant Pot",
+   "slug": "plant-pot",
+   "description": "The Plant Pot is a stylish container for your favorite plants. With a sleek design, it complements your indoor or outdoor garden, adding a modern touch to your plant display.",
+   "quantity": 59,
+   "sold": 94,
+   "price": 15,
+   "availableColors": [
+    "#f2f0eb",
+    "#2f3133"
+   ],
+   "imageCover": "/catalog/plant-pot/thumb.webp",
+   "images": [
+    "/catalog/plant-pot/1.webp",
+    "/catalog/plant-pot/2.webp",
+    "/catalog/plant-pot/3.webp"
+   ],
+   "category": "f5c4970d4c53c8de5399249c",
+   "subcategory": [],
+   "brand": "56a63ba714494602877a3f08",
+   "ratingsAverage": 4,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-08-01T00:00:00.000Z"
+  },
+  {
+   "_id": "fe89fa69baa4990a7d34df95",
+   "title": "Table Lamp",
+   "slug": "table-lamp",
+   "description": "The Table Lamp is a functional and decorative lighting solution for your living space. With a modern design, it provides both ambient and task lighting, enhancing the atmosphere.",
+   "quantity": 9,
+   "sold": 131,
+   "price": 50,
+   "availableColors": [
+    "#f2f0eb",
+    "#2f3133"
+   ],
+   "imageCover": "/catalog/table-lamp/thumb.webp",
+   "images": [
+    "/catalog/table-lamp/1.webp"
+   ],
+   "category": "f5c4970d4c53c8de5399249c",
+   "subcategory": [],
+   "brand": "56a63ba714494602877a3f08",
+   "ratingsAverage": 4.3,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-08-02T00:00:00.000Z"
+  },
+  {
+   "_id": "2cf006d9c9f3319794072cc1",
+   "title": "House Showpiece Plant",
+   "slug": "house-showpiece-plant",
+   "description": "The House Showpiece Plant is an artificial plant that brings a touch of nature to your home without the need for maintenance. It adds greenery and style to any space.",
+   "quantity": 28,
+   "sold": 57,
+   "price": 40,
+   "availableColors": [
+    "#f2f0eb",
+    "#2f3133"
+   ],
+   "imageCover": "/catalog/house-showpiece-plant/thumb.webp",
+   "images": [
+    "/catalog/house-showpiece-plant/1.webp",
+    "/catalog/house-showpiece-plant/2.webp",
+    "/catalog/house-showpiece-plant/3.webp"
+   ],
+   "category": "f5c4970d4c53c8de5399249c",
+   "subcategory": [],
+   "brand": "56a63ba714494602877a3f08",
+   "ratingsAverage": 3.7,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-08-03T00:00:00.000Z"
+  },
+  {
+   "_id": "f8b1dffeaaff0f7f1e4b0a3e",
+   "title": "Boxed Blender",
+   "slug": "boxed-blender",
+   "description": "The Boxed Blender is a powerful and compact blender perfect for smoothies, shakes, and more. Its convenient design and multiple functions make it a versatile kitchen appliance.",
+   "quantity": 9,
+   "sold": 99,
+   "price": 40,
+   "availableColors": [
+    "#f2f0eb",
+    "#2f3133"
+   ],
+   "imageCover": "/catalog/boxed-blender/thumb.webp",
+   "images": [
+    "/catalog/boxed-blender/1.webp",
+    "/catalog/boxed-blender/2.webp",
+    "/catalog/boxed-blender/3.webp"
+   ],
+   "category": "f5c4970d4c53c8de5399249c",
+   "subcategory": [],
+   "brand": "56a63ba714494602877a3f08",
+   "ratingsAverage": 5,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-08-04T00:00:00.000Z"
+  },
+  {
+   "_id": "1fb68e16248a62c6eb3d14e7",
+   "title": "Electric Stove",
+   "slug": "electric-stove",
+   "description": "The Electric Stove provides a portable and efficient cooking solution. Ideal for small kitchens or as an additional cooking surface for various culinary needs.",
+   "quantity": 21,
+   "sold": 104,
+   "price": 50,
+   "priceAfterDiscount": 43,
+   "availableColors": [
+    "#f2f0eb",
+    "#2f3133"
+   ],
+   "imageCover": "/catalog/electric-stove/thumb.webp",
+   "images": [
+    "/catalog/electric-stove/1.webp",
+    "/catalog/electric-stove/2.webp",
+    "/catalog/electric-stove/3.webp"
+   ],
+   "category": "f5c4970d4c53c8de5399249c",
+   "subcategory": [],
+   "brand": "56a63ba714494602877a3f08",
+   "ratingsAverage": 2.3,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-08-05T00:00:00.000Z"
+  },
+  {
+   "_id": "ff43c5bece54f17d920b6537",
+   "title": "Microwave Oven",
+   "slug": "microwave-oven",
+   "description": "The Microwave Oven is a versatile kitchen appliance for quick and efficient cooking, reheating, and defrosting. Its compact size makes it suitable for various kitchen setups.",
+   "quantity": 59,
+   "sold": 114,
+   "price": 90,
+   "priceAfterDiscount": 79,
+   "availableColors": [
+    "#f2f0eb",
+    "#2f3133"
+   ],
+   "imageCover": "/catalog/microwave-oven/thumb.webp",
+   "images": [
+    "/catalog/microwave-oven/1.webp",
+    "/catalog/microwave-oven/2.webp",
+    "/catalog/microwave-oven/3.webp"
+   ],
+   "category": "f5c4970d4c53c8de5399249c",
+   "subcategory": [],
+   "brand": "56a63ba714494602877a3f08",
+   "ratingsAverage": 3,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-08-06T00:00:00.000Z"
+  },
+  {
+   "_id": "758c80a84b49f0898d1b2147",
+   "title": "Silver Pot With Glass Cap",
+   "slug": "silver-pot-with-glass-cap",
+   "description": "The Silver Pot with Glass Cap is a stylish and functional cookware item for boiling, simmering, and preparing delicious meals. Its glass cap allows you to monitor cooking progress.",
+   "quantity": 40,
+   "sold": 119,
+   "price": 40,
+   "availableColors": [
+    "#f2f0eb",
+    "#2f3133"
+   ],
+   "imageCover": "/catalog/silver-pot-with-glass-cap/thumb.webp",
+   "images": [
+    "/catalog/silver-pot-with-glass-cap/1.webp"
+   ],
+   "category": "f5c4970d4c53c8de5399249c",
+   "subcategory": [],
+   "brand": "56a63ba714494602877a3f08",
+   "ratingsAverage": 3,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-08-07T00:00:00.000Z"
+  },
+  {
+   "_id": "c4287c3f3b5eccb046a63749",
+   "title": "Prada Women Bag",
+   "slug": "prada-women-bag",
+   "description": "The Prada Women Bag is an iconic designer bag that exudes elegance and luxury. Crafted with precision and featuring the Prada logo, it's a statement piece for fashion enthusiasts.",
+   "quantity": 75,
+   "sold": 150,
+   "price": 600,
+   "priceAfterDiscount": 515,
+   "availableColors": [
+    "#1c1c1e",
+    "#7b5a3c",
+    "#e8e2d6"
+   ],
+   "imageCover": "/catalog/prada-women-bag/thumb.webp",
+   "images": [
+    "/catalog/prada-women-bag/1.webp",
+    "/catalog/prada-women-bag/2.webp",
+    "/catalog/prada-women-bag/3.webp"
+   ],
+   "category": "f6774d6b19d2d2aa24f30642",
+   "subcategory": [],
+   "brand": "5d5d6b955faaf389c00571cf",
+   "ratingsAverage": 3.7,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-08-08T00:00:00.000Z"
+  },
+  {
+   "_id": "98c4097224611a96126bfcfc",
+   "title": "Heshe Women's Leather Bag",
+   "slug": "heshe-women-s-leather-bag",
+   "description": "The Heshe Women's Leather Bag is a luxurious and high-quality leather bag for the sophisticated woman. With a timeless design and durable craftsmanship, it's a versatile accessory.",
+   "quantity": 99,
+   "sold": 113,
+   "price": 130,
+   "availableColors": [
+    "#1c1c1e",
+    "#7b5a3c",
+    "#e8e2d6"
+   ],
+   "imageCover": "/catalog/heshe-women-s-leather-bag/thumb.webp",
+   "images": [
+    "/catalog/heshe-women-s-leather-bag/1.webp",
+    "/catalog/heshe-women-s-leather-bag/2.webp",
+    "/catalog/heshe-women-s-leather-bag/3.webp"
+   ],
+   "category": "f6774d6b19d2d2aa24f30642",
+   "subcategory": [],
+   "brand": "69485b6d7dc6f76bfdd01607",
+   "ratingsAverage": 4.3,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-08-09T00:00:00.000Z"
+  },
+  {
+   "_id": "3bae7bd75873ba888cf286f8",
+   "title": "Women Handbag Black",
+   "slug": "women-handbag-black",
+   "description": "The Women Handbag in Black is a classic and versatile accessory that complements various outfits. With a timeless black color and functional design, it's a must-have in every woman's wardrobe.",
+   "quantity": 11,
+   "sold": 44,
+   "price": 60,
+   "priceAfterDiscount": 53,
+   "availableColors": [
+    "#1c1c1e",
+    "#7b5a3c",
+    "#e8e2d6"
+   ],
+   "imageCover": "/catalog/women-handbag-black/thumb.webp",
+   "images": [
+    "/catalog/women-handbag-black/1.webp",
+    "/catalog/women-handbag-black/2.webp",
+    "/catalog/women-handbag-black/3.webp"
+   ],
+   "category": "f6774d6b19d2d2aa24f30642",
+   "subcategory": [],
+   "brand": "e7fe862bf19ddee820ad9f1e",
+   "ratingsAverage": 3.3,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-08-10T00:00:00.000Z"
+  },
+  {
+   "_id": "89a76cd438d0cf4da9170d58",
+   "title": "Blue Women's Handbag",
+   "slug": "blue-women-s-handbag",
+   "description": "The Blue Women's Handbag is a stylish and spacious accessory for everyday use. With a vibrant blue color and multiple compartments, it combines fashion and functionality.",
+   "quantity": 76,
+   "sold": 76,
+   "price": 50,
+   "priceAfterDiscount": 41,
+   "availableColors": [
+    "#1c1c1e",
+    "#7b5a3c",
+    "#e8e2d6"
+   ],
+   "imageCover": "/catalog/blue-women-s-handbag/thumb.webp",
+   "images": [
+    "/catalog/blue-women-s-handbag/1.webp",
+    "/catalog/blue-women-s-handbag/2.webp",
+    "/catalog/blue-women-s-handbag/3.webp"
+   ],
+   "category": "f6774d6b19d2d2aa24f30642",
+   "subcategory": [],
+   "brand": "9e30fb85dfc4d689c9ed977e",
+   "ratingsAverage": 3.3,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-08-11T00:00:00.000Z"
+  },
+  {
+   "_id": "c17dd629970d880cd52a5531",
+   "title": "White Faux Leather Backpack",
+   "slug": "white-faux-leather-backpack",
+   "description": "The White Faux Leather Backpack is a trendy and practical backpack for the modern woman. With a sleek white design and ample storage space, it's perfect for both casual and on-the-go styles.",
+   "quantity": 39,
+   "sold": 187,
+   "price": 40,
+   "priceAfterDiscount": 34,
+   "availableColors": [
+    "#1c1c1e",
+    "#7b5a3c",
+    "#e8e2d6"
+   ],
+   "imageCover": "/catalog/white-faux-leather-backpack/thumb.webp",
+   "images": [
+    "/catalog/white-faux-leather-backpack/1.webp",
+    "/catalog/white-faux-leather-backpack/2.webp",
+    "/catalog/white-faux-leather-backpack/3.webp"
+   ],
+   "category": "f6774d6b19d2d2aa24f30642",
+   "subcategory": [],
+   "brand": "daee156aba8124760ab6672f",
+   "ratingsAverage": 3.3,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-08-12T00:00:00.000Z"
+  },
+  {
+   "_id": "89eb87f98c3b48e0329d6704",
+   "title": "Classic Sun Glasses",
+   "slug": "classic-sun-glasses",
+   "description": "The Classic Sun Glasses offer a timeless design with a neutral frame and UV-protected lenses. These sunglasses are versatile and suitable for various occasions.",
+   "quantity": 1,
+   "sold": 167,
+   "price": 25,
+   "availableColors": [
+    "#1c1c1e",
+    "#7b5a3c",
+    "#e8e2d6"
+   ],
+   "imageCover": "/catalog/classic-sun-glasses/thumb.webp",
+   "images": [
+    "/catalog/classic-sun-glasses/1.webp",
+    "/catalog/classic-sun-glasses/2.webp",
+    "/catalog/classic-sun-glasses/3.webp"
+   ],
+   "category": "f6774d6b19d2d2aa24f30642",
+   "subcategory": [],
+   "brand": "b0a34b8022c324990e82f389",
+   "ratingsAverage": 4,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-08-13T00:00:00.000Z"
+  },
+  {
+   "_id": "c51817e3a56ea4a33b848b98",
+   "title": "Black Sun Glasses",
+   "slug": "black-sun-glasses",
+   "description": "The Black Sun Glasses are a classic and stylish choice, featuring a sleek black frame and tinted lenses. They provide both UV protection and a fashionable look.",
+   "quantity": 60,
+   "sold": 130,
+   "price": 30,
+   "availableColors": [
+    "#1c1c1e",
+    "#7b5a3c",
+    "#e8e2d6"
+   ],
+   "imageCover": "/catalog/black-sun-glasses/thumb.webp",
+   "images": [
+    "/catalog/black-sun-glasses/1.webp",
+    "/catalog/black-sun-glasses/2.webp",
+    "/catalog/black-sun-glasses/3.webp"
+   ],
+   "category": "f6774d6b19d2d2aa24f30642",
+   "subcategory": [],
+   "brand": "b0a34b8022c324990e82f389",
+   "ratingsAverage": 3,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-08-14T00:00:00.000Z"
+  },
+  {
+   "_id": "46bb9592a09ea2b36bffa909",
+   "title": "Sunglasses",
+   "slug": "sunglasses",
+   "description": "The Sunglasses offer a classic and simple design with a focus on functionality. These sunglasses provide essential UV protection while maintaining a timeless look.",
+   "quantity": 27,
+   "sold": 98,
+   "price": 23,
+   "availableColors": [
+    "#1c1c1e",
+    "#7b5a3c",
+    "#e8e2d6"
+   ],
+   "imageCover": "/catalog/sunglasses/thumb.webp",
+   "images": [
+    "/catalog/sunglasses/1.webp",
+    "/catalog/sunglasses/2.webp",
+    "/catalog/sunglasses/3.webp"
+   ],
+   "category": "f6774d6b19d2d2aa24f30642",
+   "subcategory": [],
+   "brand": "b0a34b8022c324990e82f389",
+   "ratingsAverage": 3.7,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-08-15T00:00:00.000Z"
+  },
+  {
+   "_id": "0744b153e1e8edbd6fee9f3e",
+   "title": "Chanel Coco Noir Eau de Parfum",
+   "slug": "chanel-coco-noir-eau-de",
+   "description": "Coco Noir by Chanel is an elegant and mysterious fragrance, featuring notes of grapefruit, rose, and sandalwood. Perfect for evening occasions.",
+   "quantity": 58,
+   "sold": 91,
+   "price": 130,
+   "priceAfterDiscount": 109,
+   "availableColors": [],
+   "imageCover": "/catalog/chanel-coco-noir-eau-de/thumb.webp",
+   "images": [
+    "/catalog/chanel-coco-noir-eau-de/1.webp",
+    "/catalog/chanel-coco-noir-eau-de/2.webp",
+    "/catalog/chanel-coco-noir-eau-de/3.webp"
+   ],
+   "category": "34445bf512bee9ca1b555510",
+   "subcategory": [],
+   "brand": "21e0bd32ced508cc990b809a",
+   "ratingsAverage": 4.7,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-08-16T00:00:00.000Z"
+  },
+  {
+   "_id": "0f5e33f2d6b46546f7774262",
+   "title": "Dior J'adore",
+   "slug": "dior-j-adore",
+   "description": "J'adore by Dior is a luxurious and floral fragrance, known for its blend of ylang-ylang, rose, and jasmine. It embodies femininity and sophistication.",
+   "quantity": 98,
+   "sold": 128,
+   "price": 90,
+   "priceAfterDiscount": 77,
+   "availableColors": [],
+   "imageCover": "/catalog/dior-j-adore/thumb.webp",
+   "images": [
+    "/catalog/dior-j-adore/1.webp",
+    "/catalog/dior-j-adore/2.webp",
+    "/catalog/dior-j-adore/3.webp"
+   ],
+   "category": "34445bf512bee9ca1b555510",
+   "subcategory": [],
+   "brand": "2d9893057ae2b5917c4a1711",
+   "ratingsAverage": 4.3,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-08-17T00:00:00.000Z"
+  },
+  {
+   "_id": "909f3910b35d81d7aa17fb1a",
+   "title": "Gucci Bloom Eau de Parfum",
+   "slug": "gucci-bloom-eau-de",
+   "description": "Gucci Bloom by Gucci is a floral and captivating fragrance, with notes of tuberose, jasmine, and Rangoon creeper. It's a modern and romantic scent.",
+   "quantity": 91,
+   "sold": 22,
+   "price": 80,
+   "priceAfterDiscount": 68,
+   "availableColors": [],
+   "imageCover": "/catalog/gucci-bloom-eau-de/thumb.webp",
+   "images": [
+    "/catalog/gucci-bloom-eau-de/1.webp",
+    "/catalog/gucci-bloom-eau-de/2.webp",
+    "/catalog/gucci-bloom-eau-de/3.webp"
+   ],
+   "category": "34445bf512bee9ca1b555510",
+   "subcategory": [],
+   "brand": "a3f1ff796e7cc3cf63e0593f",
+   "ratingsAverage": 3.3,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-08-18T00:00:00.000Z"
+  },
+  {
+   "_id": "e4fab0372f225db98936004e",
+   "title": "Calvin Klein CK One",
+   "slug": "calvin-klein-ck-one",
+   "description": "CK One by Calvin Klein is a classic unisex fragrance, known for its fresh and clean scent. It's a versatile fragrance suitable for everyday wear.",
+   "quantity": 29,
+   "sold": 54,
+   "price": 50,
+   "availableColors": [],
+   "imageCover": "/catalog/calvin-klein-ck-one/thumb.webp",
+   "images": [
+    "/catalog/calvin-klein-ck-one/1.webp",
+    "/catalog/calvin-klein-ck-one/2.webp",
+    "/catalog/calvin-klein-ck-one/3.webp"
+   ],
+   "category": "34445bf512bee9ca1b555510",
+   "subcategory": [],
+   "brand": "a4dbb7e9ee55bc8bb5b4526b",
+   "ratingsAverage": 3,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-08-19T00:00:00.000Z"
+  },
+  {
+   "_id": "fe1b0a920f485ff481dbbbff",
+   "title": "Dolce Shine Eau de Parfum",
+   "slug": "dolce-shine-eau-de",
+   "description": "Dolce Shine by Dolce & Gabbana is a vibrant and fruity fragrance, featuring notes of mango, jasmine, and blonde woods. It's a joyful and youthful scent.",
+   "quantity": 4,
+   "sold": 165,
+   "price": 70,
+   "availableColors": [],
+   "imageCover": "/catalog/dolce-shine-eau-de/thumb.webp",
+   "images": [
+    "/catalog/dolce-shine-eau-de/1.webp",
+    "/catalog/dolce-shine-eau-de/2.webp",
+    "/catalog/dolce-shine-eau-de/3.webp"
+   ],
+   "category": "34445bf512bee9ca1b555510",
+   "subcategory": [],
+   "brand": "5eed21d4fedf5684baba5a9a",
+   "ratingsAverage": 4.3,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-08-20T00:00:00.000Z"
+  },
+  {
+   "_id": "71493250f8d47e28c364417e",
+   "title": "Nike Air Jordan 1 Red And Black",
+   "slug": "nike-air-jordan-1-red-and-black",
+   "description": "The Nike Air Jordan 1 in Red and Black is an iconic basketball sneaker known for its stylish design and high-performance features, making it a favorite among sneaker enthusiasts and athletes.",
+   "quantity": 7,
+   "sold": 28,
+   "price": 150,
+   "availableColors": [
+    "#1c1c1e",
+    "#f2f2f0",
+    "#9a2f2f"
+   ],
+   "imageCover": "/catalog/nike-air-jordan-1-red-and-black/thumb.webp",
+   "images": [
+    "/catalog/nike-air-jordan-1-red-and-black/1.webp",
+    "/catalog/nike-air-jordan-1-red-and-black/2.webp",
+    "/catalog/nike-air-jordan-1-red-and-black/3.webp"
+   ],
+   "category": "516d7e1896a7f663e033b2e3",
+   "subcategory": [],
+   "brand": "55d8afe266bb60f7c8ff9ad0",
+   "ratingsAverage": 3.3,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-08-21T00:00:00.000Z"
+  },
+  {
+   "_id": "264120d9fc636d86e7d51585",
+   "title": "Puma Future Rider Trainers",
+   "slug": "puma-future-rider-trainers",
+   "description": "The Puma Future Rider Trainers offer a blend of retro style and modern comfort. Perfect for casual wear, these trainers provide a fashionable and comfortable option for everyday use.",
+   "quantity": 90,
+   "sold": 102,
+   "price": 90,
+   "availableColors": [
+    "#1c1c1e",
+    "#f2f2f0",
+    "#9a2f2f"
+   ],
+   "imageCover": "/catalog/puma-future-rider-trainers/thumb.webp",
+   "images": [
+    "/catalog/puma-future-rider-trainers/1.webp",
+    "/catalog/puma-future-rider-trainers/2.webp",
+    "/catalog/puma-future-rider-trainers/3.webp"
+   ],
+   "category": "516d7e1896a7f663e033b2e3",
+   "subcategory": [],
+   "brand": "4fa4757ae7b376d7faaa939c",
+   "ratingsAverage": 3.7,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-08-22T00:00:00.000Z"
+  },
+  {
+   "_id": "f188c4e436d080e158c4da6e",
+   "title": "Sports Sneakers Off White & Red",
+   "slug": "sports-sneakers-off-white-and-red",
+   "description": "The Sports Sneakers in Off White and Red combine style and functionality, making them a fashionable choice for sports enthusiasts. The red and off-white color combination adds a bold and energetic touch.",
+   "quantity": 17,
+   "sold": 139,
+   "price": 120,
+   "availableColors": [
+    "#1c1c1e",
+    "#f2f2f0",
+    "#9a2f2f"
+   ],
+   "imageCover": "/catalog/sports-sneakers-off-white-and-red/thumb.webp",
+   "images": [
+    "/catalog/sports-sneakers-off-white-and-red/1.webp",
+    "/catalog/sports-sneakers-off-white-and-red/2.webp",
+    "/catalog/sports-sneakers-off-white-and-red/3.webp"
+   ],
+   "category": "516d7e1896a7f663e033b2e3",
+   "subcategory": [],
+   "brand": "af9b5a202f8f9dbc73f98982",
+   "ratingsAverage": 4.7,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-08-23T00:00:00.000Z"
+  },
+  {
+   "_id": "c25b4d705b19dd926d1e236a",
+   "title": "Calvin Klein Heel Shoes",
+   "slug": "calvin-klein-heel-shoes",
+   "description": "Calvin Klein Heel Shoes are elegant and sophisticated, designed for formal occasions. With a classic design and high-quality materials, they complement your stylish ensemble.",
+   "quantity": 93,
+   "sold": 54,
+   "price": 80,
+   "availableColors": [
+    "#1c1c1e",
+    "#f2f2f0",
+    "#9a2f2f"
+   ],
+   "imageCover": "/catalog/calvin-klein-heel-shoes/thumb.webp",
+   "images": [
+    "/catalog/calvin-klein-heel-shoes/1.webp",
+    "/catalog/calvin-klein-heel-shoes/2.webp",
+    "/catalog/calvin-klein-heel-shoes/3.webp"
+   ],
+   "category": "516d7e1896a7f663e033b2e3",
+   "subcategory": [],
+   "brand": "a4dbb7e9ee55bc8bb5b4526b",
+   "ratingsAverage": 3.7,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-08-24T00:00:00.000Z"
+  },
+  {
+   "_id": "fc5350188eaaff350744ec12",
+   "title": "Golden Shoes Woman",
+   "slug": "golden-shoes-woman",
+   "description": "The Golden Shoes for Women are a glamorous choice for special occasions. Featuring a golden hue and stylish design, they add a touch of luxury to your outfit.",
+   "quantity": 88,
+   "sold": 91,
+   "price": 50,
+   "priceAfterDiscount": 43,
+   "availableColors": [
+    "#1c1c1e",
+    "#f2f2f0",
+    "#9a2f2f"
+   ],
+   "imageCover": "/catalog/golden-shoes-woman/thumb.webp",
+   "images": [
+    "/catalog/golden-shoes-woman/1.webp",
+    "/catalog/golden-shoes-woman/2.webp",
+    "/catalog/golden-shoes-woman/3.webp"
+   ],
+   "category": "516d7e1896a7f663e033b2e3",
+   "subcategory": [],
+   "brand": "4283adcd1ba781066b3c45c9",
+   "ratingsAverage": 4.3,
+   "ratingsQuantity": 3,
+   "createdAt": "2024-08-25T00:00:00.000Z"
+  }
+ ],
+ "reviews": [
+  {
+   "_id": "259be3eab253dedd331d34cd",
+   "review": "Very happy with my purchase!",
+   "rating": 5,
+   "user": {
+    "_id": "ee0eaea0d0b87b891fe2add7",
+    "name": "Hazel Evans"
+   },
+   "product": "1ee74ed48f5a5b031702b4df",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "bc16f93557b1d123190e9043",
+   "review": "Very happy with my purchase!",
+   "rating": 5,
+   "user": {
+    "_id": "7888fbdc1b6d60a7b1c77566",
+    "name": "Christopher West"
+   },
+   "product": "1ee74ed48f5a5b031702b4df",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "fd1131ec0d9814562361d769",
+   "review": "Very satisfied!",
+   "rating": 4,
+   "user": {
+    "_id": "c579453b46c6498d35b3f317",
+    "name": "Aubrey Garcia"
+   },
+   "product": "1ee74ed48f5a5b031702b4df",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "c0d15772ea2dd1e4dda562c9",
+   "review": "Very happy with my purchase!",
+   "rating": 4,
+   "user": {
+    "_id": "e88a1d142cdb206e157056e1",
+    "name": "Michael Johnson"
+   },
+   "product": "d9362de5d08af5b6575a3c4b",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "e1500501e27b76f23f55c7bd",
+   "review": "Highly recommended!",
+   "rating": 5,
+   "user": {
+    "_id": "a3a90832cba04042cfd9be1d",
+    "name": "Zoe Bennett"
+   },
+   "product": "d9362de5d08af5b6575a3c4b",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "813dc206790a648dedda578c",
+   "review": "Very satisfied!",
+   "rating": 4,
+   "user": {
+    "_id": "e24a467390fe1a10f8245f69",
+    "name": "Mila Hernandez"
+   },
+   "product": "d9362de5d08af5b6575a3c4b",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "bc5e495d060cf6cc8c628631",
+   "review": "Very satisfied!",
+   "rating": 4,
+   "user": {
+    "_id": "468632e5014af6be3ef38a07",
+    "name": "Evan Wright"
+   },
+   "product": "a09fe88cc5d22f24f09ed742",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "9100321765eaf4d16d692e52",
+   "review": "Very happy with my purchase!",
+   "rating": 4,
+   "user": {
+    "_id": "07a2df50d19d906892acf58f",
+    "name": "Hunter Gordon"
+   },
+   "product": "a09fe88cc5d22f24f09ed742",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "6088b3c50c4d018d3798c2d2",
+   "review": "Not worth the price!",
+   "rating": 1,
+   "user": {
+    "_id": "2443c4e0178f2a541a147a14",
+    "name": "William Gonzalez"
+   },
+   "product": "a09fe88cc5d22f24f09ed742",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "ae4adc829b7a6bda260a9ba6",
+   "review": "Would buy again!",
+   "rating": 4,
+   "user": {
+    "_id": "d59ebaff900759e5494fc968",
+    "name": "Bella Gonzalez"
+   },
+   "product": "5a74fdee130e707c9619bca2",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "a8f5116e5b3311eb555fb69b",
+   "review": "Great value for money!",
+   "rating": 5,
+   "user": {
+    "_id": "ae3145674a4e2c356d66789f",
+    "name": "Nathan Reed"
+   },
+   "product": "5a74fdee130e707c9619bca2",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "fbadca752079501dbaffa6dc",
+   "review": "Great value for money!",
+   "rating": 4,
+   "user": {
+    "_id": "a31c3e402acce83af44811cb",
+    "name": "Hazel Gardner"
+   },
+   "product": "5a74fdee130e707c9619bca2",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "5951a4e9fac682e6cb0d7ea5",
+   "review": "Poor quality!",
+   "rating": 3,
+   "user": {
+    "_id": "6d02933b153149a55d977110",
+    "name": "Charlotte Lopez"
+   },
+   "product": "744766927491466fd8b57595",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "a7f0a2649c9e92bd1ef51e31",
+   "review": "Very satisfied!",
+   "rating": 4,
+   "user": {
+    "_id": "40b820512fe1f8b5c8ba7be0",
+    "name": "Alice Smith"
+   },
+   "product": "744766927491466fd8b57595",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "eb59fbc090d1dd1a7f519df9",
+   "review": "Disappointing product!",
+   "rating": 2,
+   "user": {
+    "_id": "5a93520653536d06767ea870",
+    "name": "Ava Taylor"
+   },
+   "product": "744766927491466fd8b57595",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "d60383bf4fad166b6d1f8586",
+   "review": "Would buy again!",
+   "rating": 5,
+   "user": {
+    "_id": "4349a786502ca84f4204e05e",
+    "name": "Christian Perez"
+   },
+   "product": "8ac874dd4f648a5f9d4ea51c",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "bc319d26c228cde14da68f17",
+   "review": "Not worth the price!",
+   "rating": 3,
+   "user": {
+    "_id": "18160a13ef067bc688c49d42",
+    "name": "Liam Gonzalez"
+   },
+   "product": "8ac874dd4f648a5f9d4ea51c",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "ac857db5047bc0ecfa6cf442",
+   "review": "Very satisfied!",
+   "rating": 5,
+   "user": {
+    "_id": "8dc602090d7bdfa0b37dd3ac",
+    "name": "Tristan Scott"
+   },
+   "product": "8ac874dd4f648a5f9d4ea51c",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "7ea94a6d37e464d315037fea",
+   "review": "Highly recommended!",
+   "rating": 4,
+   "user": {
+    "_id": "aefc7b727603b3ba42d1fb01",
+    "name": "Tyler Davis"
+   },
+   "product": "edcf44fc03616800d980b646",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "84941152350cec1f2e414c28",
+   "review": "Great product!",
+   "rating": 5,
+   "user": {
+    "_id": "dbab49e8a8d3546dd5612832",
+    "name": "Aria Parker"
+   },
+   "product": "edcf44fc03616800d980b646",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "763b8e288ec6e865186b78f3",
+   "review": "Not as described!",
+   "rating": 2,
+   "user": {
+    "_id": "7625ca092bf7401e24c5ca30",
+    "name": "Lily Torres"
+   },
+   "product": "edcf44fc03616800d980b646",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "4e4279d148fa3f797d55e2e8",
+   "review": "Excellent quality!",
+   "rating": 4,
+   "user": {
+    "_id": "8dc602090d7bdfa0b37dd3ac",
+    "name": "Tristan Scott"
+   },
+   "product": "d007253d43604687855dd435",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "d8b2f1cc40138cbfaedd43e8",
+   "review": "Would buy again!",
+   "rating": 5,
+   "user": {
+    "_id": "7888fbdc1b6d60a7b1c77566",
+    "name": "Christopher West"
+   },
+   "product": "d007253d43604687855dd435",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "448a71a1bbc3b9a909d2c9ae",
+   "review": "Would not recommend!",
+   "rating": 2,
+   "user": {
+    "_id": "4743deccaaf35fcf0915087c",
+    "name": "Amelia Perez"
+   },
+   "product": "d007253d43604687855dd435",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "b802079bc04eea27cac5c2d6",
+   "review": "Very happy with my purchase!",
+   "rating": 5,
+   "user": {
+    "_id": "b9ee249fac0810b5eff79014",
+    "name": "Emily Johnson"
+   },
+   "product": "e7e19b7f4aee28384a62e35c",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "bbede15896e021087ac62126",
+   "review": "Highly recommended!",
+   "rating": 5,
+   "user": {
+    "_id": "9b7e72c0ff2ad7cc154c393a",
+    "name": "Jaxon Barnes"
+   },
+   "product": "e7e19b7f4aee28384a62e35c",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "a3aff25f0058e48e67573eed",
+   "review": "Would buy again!",
+   "rating": 4,
+   "user": {
+    "_id": "dbcf66bce9f8ae009e7a12d2",
+    "name": "Nova Cooper"
+   },
+   "product": "e7e19b7f4aee28384a62e35c",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "f0a39c78553639a2e6c7456f",
+   "review": "Very pleased!",
+   "rating": 4,
+   "user": {
+    "_id": "18160a13ef067bc688c49d42",
+    "name": "Liam Gonzalez"
+   },
+   "product": "c1f85bc61b09fd68c4972731",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "13d0307920e5628d98e96dfc",
+   "review": "Fast shipping!",
+   "rating": 4,
+   "user": {
+    "_id": "1d816116f0b1b6fd3e706bf4",
+    "name": "Aurora Barnes"
+   },
+   "product": "c1f85bc61b09fd68c4972731",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "626233fc61622cb8eb47d4f8",
+   "review": "Not as described!",
+   "rating": 2,
+   "user": {
+    "_id": "83f4166866009d1f550be2eb",
+    "name": "Evelyn Walker"
+   },
+   "product": "c1f85bc61b09fd68c4972731",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "6f025b8a12363633b68dee90",
+   "review": "Very satisfied!",
+   "rating": 4,
+   "user": {
+    "_id": "27ed30469dccc0bbf4fac39e",
+    "name": "Emily Brown"
+   },
+   "product": "35b7f46c14be4a286025c58b",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "02cb16c0260d00cbed4a0f65",
+   "review": "Not as described!",
+   "rating": 3,
+   "user": {
+    "_id": "0bdf35d2b532bf5aa9e9e430",
+    "name": "Ella Cook"
+   },
+   "product": "35b7f46c14be4a286025c58b",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "5c05293bfbb86e9a6f09a676",
+   "review": "Would buy again!",
+   "rating": 5,
+   "user": {
+    "_id": "95738f708b50482714dc7ed3",
+    "name": "Layla Sullivan"
+   },
+   "product": "35b7f46c14be4a286025c58b",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "cc641284a0d43172dc2415c1",
+   "review": "Highly impressed!",
+   "rating": 4,
+   "user": {
+    "_id": "e6f3aa2249e54b3bbac3a7ab",
+    "name": "Eleanor Collins"
+   },
+   "product": "101a33337c2f91476e65479c",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "42f0f4853394d6d92ef8fe3e",
+   "review": "Very happy with my purchase!",
+   "rating": 5,
+   "user": {
+    "_id": "14376cf86e7e5b9e0dc65409",
+    "name": "Leo Rivera"
+   },
+   "product": "101a33337c2f91476e65479c",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "cebb884f9e83c732ccc7e566",
+   "review": "Would buy again!",
+   "rating": 4,
+   "user": {
+    "_id": "2e962702f79c3064e4f27276",
+    "name": "Carter Rivera"
+   },
+   "product": "101a33337c2f91476e65479c",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "dd157e748a4f13211534c011",
+   "review": "Highly impressed!",
+   "rating": 5,
+   "user": {
+    "_id": "7888fbdc1b6d60a7b1c77566",
+    "name": "Christopher West"
+   },
+   "product": "68966df86266fd3049137a96",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "49169911576c723de1a41b73",
+   "review": "Disappointing product!",
+   "rating": 2,
+   "user": {
+    "_id": "2c51fa57c37e43fe274c2518",
+    "name": "Owen Sullivan"
+   },
+   "product": "68966df86266fd3049137a96",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "92178152b15d84662db53e73",
+   "review": "Very disappointed!",
+   "rating": 2,
+   "user": {
+    "_id": "2cc0b9d71b5367aed1080d7b",
+    "name": "Aria Roberts"
+   },
+   "product": "68966df86266fd3049137a96",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "ad6d6afc52781879801b7a58",
+   "review": "Would not buy again!",
+   "rating": 3,
+   "user": {
+    "_id": "7888fbdc1b6d60a7b1c77566",
+    "name": "Christopher West"
+   },
+   "product": "376dcc4a9d0c9f0f312e9b17",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "69310228e53a186dd0621785",
+   "review": "Great product!",
+   "rating": 5,
+   "user": {
+    "_id": "50895a29c036f8f77c5cf661",
+    "name": "Emma Wilson"
+   },
+   "product": "376dcc4a9d0c9f0f312e9b17",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "c2e4b7aaec7b210ba29fed47",
+   "review": "Excellent quality!",
+   "rating": 4,
+   "user": {
+    "_id": "36f90c666848063216f13b6a",
+    "name": "Xavier Wright"
+   },
+   "product": "376dcc4a9d0c9f0f312e9b17",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "70f4de7f65f60bf75844aa41",
+   "review": "Excellent quality!",
+   "rating": 5,
+   "user": {
+    "_id": "da14a707c7c04e5af9887886",
+    "name": "Henry Adams"
+   },
+   "product": "cbd994123e61727f6e11ec48",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "0c6d798792917e34bd66c6c2",
+   "review": "Very happy with my purchase!",
+   "rating": 4,
+   "user": {
+    "_id": "5abf42e50c74c8c69a59b629",
+    "name": "Elijah Cruz"
+   },
+   "product": "cbd994123e61727f6e11ec48",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "777ab79c51cf4ce63e13b687",
+   "review": "Would buy again!",
+   "rating": 4,
+   "user": {
+    "_id": "4d6ce888d5ff8f2d2ad0cb27",
+    "name": "William Lopez"
+   },
+   "product": "cbd994123e61727f6e11ec48",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "389652ad3c675f4b62c1b62d",
+   "review": "Great product!",
+   "rating": 5,
+   "user": {
+    "_id": "6ab69a0b5f88410c0db7e8cd",
+    "name": "Max Russell"
+   },
+   "product": "edc8a7887e46729b55189bbd",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "769593fde0a2887c58823aa4",
+   "review": "Would not buy again!",
+   "rating": 3,
+   "user": {
+    "_id": "eed5267ba5b8f5e9ddc327fb",
+    "name": "Isaac Lawrence"
+   },
+   "product": "edc8a7887e46729b55189bbd",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "9cba74b5340f083d4be0519d",
+   "review": "Very pleased!",
+   "rating": 4,
+   "user": {
+    "_id": "f781b58d2059df29447b0510",
+    "name": "Avery Carter"
+   },
+   "product": "edc8a7887e46729b55189bbd",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "c1fa35ee32e6f28e5853bd9e",
+   "review": "Disappointing product!",
+   "rating": 2,
+   "user": {
+    "_id": "2443c4e0178f2a541a147a14",
+    "name": "William Gonzalez"
+   },
+   "product": "805b5b0fcc76412ae7ddd428",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "13c8018d6eab0de0327f67cf",
+   "review": "Very pleased!",
+   "rating": 5,
+   "user": {
+    "_id": "2eb42152f1afe7867506a71b",
+    "name": "Gabriel Mitchell"
+   },
+   "product": "805b5b0fcc76412ae7ddd428",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "7b09c5cc601b900e51a97563",
+   "review": "Not worth the price!",
+   "rating": 2,
+   "user": {
+    "_id": "506a96be52f6b91df6e470d0",
+    "name": "Gabriel Adams"
+   },
+   "product": "805b5b0fcc76412ae7ddd428",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "5ddeaafb03f2432500158c12",
+   "review": "Would not recommend!",
+   "rating": 2,
+   "user": {
+    "_id": "8f897a3283c3d9f867392f7d",
+    "name": "Chloe Morales"
+   },
+   "product": "b4de7169f650accb7f4621ac",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "fbb9ee16f5d8c51bfa5d8a5f",
+   "review": "Very disappointed!",
+   "rating": 3,
+   "user": {
+    "_id": "1d656ea6b30beef113b29880",
+    "name": "Mateo Perez"
+   },
+   "product": "b4de7169f650accb7f4621ac",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "22d7599b14d98c0a78267425",
+   "review": "Fast shipping!",
+   "rating": 4,
+   "user": {
+    "_id": "83f4166866009d1f550be2eb",
+    "name": "Evelyn Walker"
+   },
+   "product": "b4de7169f650accb7f4621ac",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "32e33b7824e02b3aebf8a014",
+   "review": "Would not recommend!",
+   "rating": 2,
+   "user": {
+    "_id": "0df3d13243862e84a9803564",
+    "name": "Stella Morris"
+   },
+   "product": "d5533f678ee6f4526a76c12b",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "501624b74b857d821d31019f",
+   "review": "Not as described!",
+   "rating": 2,
+   "user": {
+    "_id": "da14a707c7c04e5af9887886",
+    "name": "Henry Adams"
+   },
+   "product": "d5533f678ee6f4526a76c12b",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "5907f589900a8439f781d17d",
+   "review": "Fast shipping!",
+   "rating": 5,
+   "user": {
+    "_id": "191429426fa88d949fe0275c",
+    "name": "Cameron Burke"
+   },
+   "product": "d5533f678ee6f4526a76c12b",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "ff2672d8a2c3b60307bf8858",
+   "review": "Highly impressed!",
+   "rating": 4,
+   "user": {
+    "_id": "abf07b7818446e3ce76cc7e2",
+    "name": "Eli Ward"
+   },
+   "product": "3fdcc55c106e2b12d803b61f",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "b5f1cd2385aa111b23e365f2",
+   "review": "Very disappointed!",
+   "rating": 3,
+   "user": {
+    "_id": "1f7c2caae7a9c13cb350fba9",
+    "name": "Owen Fisher"
+   },
+   "product": "3fdcc55c106e2b12d803b61f",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "acec32bec45af5410337cad5",
+   "review": "Great product!",
+   "rating": 5,
+   "user": {
+    "_id": "ae3145674a4e2c356d66789f",
+    "name": "Nathan Reed"
+   },
+   "product": "3fdcc55c106e2b12d803b61f",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "25db95f2b3cf8d5cfbdaac4b",
+   "review": "Great value for money!",
+   "rating": 4,
+   "user": {
+    "_id": "8554d3370cce456172ebb62d",
+    "name": "Luna Perez"
+   },
+   "product": "31228a719b6f094f9617ad0b",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "45da218fcf4a58811d817d92",
+   "review": "Highly recommended!",
+   "rating": 5,
+   "user": {
+    "_id": "7ba0d53393f75b0d9b080888",
+    "name": "Hannah Robinson"
+   },
+   "product": "31228a719b6f094f9617ad0b",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "db9892eaded90446265dd147",
+   "review": "Fast shipping!",
+   "rating": 5,
+   "user": {
+    "_id": "51aa007a29500463cb264bd8",
+    "name": "Aaliyah Hanson"
+   },
+   "product": "31228a719b6f094f9617ad0b",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "6e80ac06c01f4da7d7ab024a",
+   "review": "Fast shipping!",
+   "rating": 4,
+   "user": {
+    "_id": "40b820512fe1f8b5c8ba7be0",
+    "name": "Alice Smith"
+   },
+   "product": "e085015c00e1ad7d6a6171f5",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "1fd6ba6d2b0d8950d75e9832",
+   "review": "Very pleased!",
+   "rating": 4,
+   "user": {
+    "_id": "7b549beedcdb7703bc692d87",
+    "name": "Abigail Rivera"
+   },
+   "product": "e085015c00e1ad7d6a6171f5",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "b3b65f210a0fe525833c8cdd",
+   "review": "Waste of money!",
+   "rating": 3,
+   "user": {
+    "_id": "7bcb67847062b43d202f1257",
+    "name": "Daniel Cook"
+   },
+   "product": "e085015c00e1ad7d6a6171f5",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "6131e458df3bb99c087ecb69",
+   "review": "Disappointing product!",
+   "rating": 3,
+   "user": {
+    "_id": "506a96be52f6b91df6e470d0",
+    "name": "Gabriel Adams"
+   },
+   "product": "e978014e764e1d10a6109e2c",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "1a717adac14b371e033aba49",
+   "review": "Great value for money!",
+   "rating": 5,
+   "user": {
+    "_id": "60db7c5caf6bb052d956ceb1",
+    "name": "Evan Reed"
+   },
+   "product": "e978014e764e1d10a6109e2c",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "d9e3be0270a091683d8f256a",
+   "review": "Would not buy again!",
+   "rating": 3,
+   "user": {
+    "_id": "00cf9137e3c653e6f7026fbc",
+    "name": "Clara Berry"
+   },
+   "product": "e978014e764e1d10a6109e2c",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "beca49a5b39bf781e7903bc1",
+   "review": "Very unhappy with my purchase!",
+   "rating": 1,
+   "user": {
+    "_id": "124b6f14ab4523611df675b9",
+    "name": "James Garcia"
+   },
+   "product": "10e54085cbaba26bc33eacd8",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "ed805072502ab4d2112f8c63",
+   "review": "Fast shipping!",
+   "rating": 4,
+   "user": {
+    "_id": "1c32d756aadc99fb7f094096",
+    "name": "Avery Barnes"
+   },
+   "product": "10e54085cbaba26bc33eacd8",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "5373ff4d2de152706e1282d1",
+   "review": "Would buy again!",
+   "rating": 4,
+   "user": {
+    "_id": "2b1b00f1a505906a6058425f",
+    "name": "David Martinez"
+   },
+   "product": "10e54085cbaba26bc33eacd8",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "044d4749431c473d0b792492",
+   "review": "Highly impressed!",
+   "rating": 4,
+   "user": {
+    "_id": "0ef13ebd00103b40454accdb",
+    "name": "Elena Baker"
+   },
+   "product": "cbe64a167bce6de1c903ebfb",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "88c2cfa968bbd0964d200c8f",
+   "review": "Would buy again!",
+   "rating": 4,
+   "user": {
+    "_id": "1c32d756aadc99fb7f094096",
+    "name": "Avery Barnes"
+   },
+   "product": "cbe64a167bce6de1c903ebfb",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "42a63a68be4d0b8ce2c120eb",
+   "review": "Great product!",
+   "rating": 5,
+   "user": {
+    "_id": "4e9417f5540232c87ed3fc7a",
+    "name": "Evelyn Sanchez"
+   },
+   "product": "cbe64a167bce6de1c903ebfb",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "c84efcba6ba1fc96faab204a",
+   "review": "Very unhappy with my purchase!",
+   "rating": 3,
+   "user": {
+    "_id": "8f897a3283c3d9f867392f7d",
+    "name": "Chloe Morales"
+   },
+   "product": "371d0cad0d3c6cee592a6e2b",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "b0892612e279693cbba9d63d",
+   "review": "Fast shipping!",
+   "rating": 4,
+   "user": {
+    "_id": "574b0a5cdedf28640e56487a",
+    "name": "Ava Harrison"
+   },
+   "product": "371d0cad0d3c6cee592a6e2b",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "e430c005fb59d43d11861817",
+   "review": "Would buy again!",
+   "rating": 4,
+   "user": {
+    "_id": "293a7d9136a0687ea7a3130e",
+    "name": "Nicholas Bailey"
+   },
+   "product": "371d0cad0d3c6cee592a6e2b",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "4a5ee6138f431382b3ff867a",
+   "review": "Very unhappy with my purchase!",
+   "rating": 3,
+   "user": {
+    "_id": "4349a786502ca84f4204e05e",
+    "name": "Christian Perez"
+   },
+   "product": "dc6182b89ade7bce36e15966",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "00812cf8f678c41c1d9d5eda",
+   "review": "Fast shipping!",
+   "rating": 5,
+   "user": {
+    "_id": "3a1ecb0eee18885dd6677984",
+    "name": "Lillian Bishop"
+   },
+   "product": "dc6182b89ade7bce36e15966",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "ff06d0c3645f36e05a9d545e",
+   "review": "Poor quality!",
+   "rating": 1,
+   "user": {
+    "_id": "3d72205a8fda4d0275c32fac",
+    "name": "Lillian Simmons"
+   },
+   "product": "dc6182b89ade7bce36e15966",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "7c2cd460882f70a276722bc3",
+   "review": "Would not recommend!",
+   "rating": 2,
+   "user": {
+    "_id": "7888fbdc1b6d60a7b1c77566",
+    "name": "Christopher West"
+   },
+   "product": "cf824c2037792518ac075cc3",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "f8df29b625b9079c10bc5af1",
+   "review": "Highly impressed!",
+   "rating": 4,
+   "user": {
+    "_id": "e9a9290c39504375411cfe86",
+    "name": "Vivian Carter"
+   },
+   "product": "cf824c2037792518ac075cc3",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "5e59650a69943699c9d15de8",
+   "review": "Poor quality!",
+   "rating": 1,
+   "user": {
+    "_id": "35f7c742a45fe0d9f6f9421f",
+    "name": "Mason Wright"
+   },
+   "product": "cf824c2037792518ac075cc3",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "ecf4dba3fdd7b51db68bc99b",
+   "review": "Excellent quality!",
+   "rating": 4,
+   "user": {
+    "_id": "51aa007a29500463cb264bd8",
+    "name": "Aaliyah Hanson"
+   },
+   "product": "3177903777452a58d165c951",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "7c25ad3a2b9facc6c5dd2fac",
+   "review": "Excellent quality!",
+   "rating": 4,
+   "user": {
+    "_id": "3cad638d60a8f67e5e08f1fd",
+    "name": "Liam Smith"
+   },
+   "product": "3177903777452a58d165c951",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "14cafbe880cda58fb9292252",
+   "review": "Highly recommended!",
+   "rating": 4,
+   "user": {
+    "_id": "1c32d756aadc99fb7f094096",
+    "name": "Avery Barnes"
+   },
+   "product": "3177903777452a58d165c951",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "ef16189479e10bb15df03ab6",
+   "review": "Waste of money!",
+   "rating": 2,
+   "user": {
+    "_id": "0bdf35d2b532bf5aa9e9e430",
+    "name": "Ella Cook"
+   },
+   "product": "8812ef0bd9037656cf181850",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "bc84e00312ab002cffd5a08a",
+   "review": "Very dissatisfied!",
+   "rating": 2,
+   "user": {
+    "_id": "00cf9137e3c653e6f7026fbc",
+    "name": "Clara Berry"
+   },
+   "product": "8812ef0bd9037656cf181850",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "43cd8244c9cf8e1e2d6b7217",
+   "review": "Would buy again!",
+   "rating": 5,
+   "user": {
+    "_id": "5ce1c7a8c26c287a004f3c7f",
+    "name": "Elena Long"
+   },
+   "product": "8812ef0bd9037656cf181850",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "ed5354fb2ef466a191899412",
+   "review": "Fast shipping!",
+   "rating": 4,
+   "user": {
+    "_id": "e9a9290c39504375411cfe86",
+    "name": "Vivian Carter"
+   },
+   "product": "313c196ddb9e8c2751f2b142",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "60829e0e10851f95f5d886ad",
+   "review": "Very satisfied!",
+   "rating": 5,
+   "user": {
+    "_id": "f518810ff1b60297eb710b7a",
+    "name": "Ella Adams"
+   },
+   "product": "313c196ddb9e8c2751f2b142",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "cd48884054a23234e803650d",
+   "review": "Poor quality!",
+   "rating": 3,
+   "user": {
+    "_id": "3cad638d60a8f67e5e08f1fd",
+    "name": "Liam Smith"
+   },
+   "product": "313c196ddb9e8c2751f2b142",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "8575eb17f1201885d6f7fdf7",
+   "review": "Excellent quality!",
+   "rating": 5,
+   "user": {
+    "_id": "78b1c268e9eaca391c335c57",
+    "name": "Benjamin Foster"
+   },
+   "product": "fe89fa69baa4990a7d34df95",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "6b13884184a74e123934a12c",
+   "review": "Would not recommend!",
+   "rating": 3,
+   "user": {
+    "_id": "e64a2098f046c29ad9c6c53e",
+    "name": "Sophia Jones"
+   },
+   "product": "fe89fa69baa4990a7d34df95",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "7b9c5f5b173ea3933d280657",
+   "review": "Awesome product!",
+   "rating": 5,
+   "user": {
+    "_id": "3987a66704e4cfd12b054f5c",
+    "name": "Natalie Harris"
+   },
+   "product": "fe89fa69baa4990a7d34df95",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "5e7840f2489e2e84a94e4c56",
+   "review": "Very happy with my purchase!",
+   "rating": 5,
+   "user": {
+    "_id": "3987a66704e4cfd12b054f5c",
+    "name": "Natalie Harris"
+   },
+   "product": "2cf006d9c9f3319794072cc1",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "0fcadb34df9eedf6c104eea1",
+   "review": "Poor quality!",
+   "rating": 1,
+   "user": {
+    "_id": "6ab69a0b5f88410c0db7e8cd",
+    "name": "Max Russell"
+   },
+   "product": "2cf006d9c9f3319794072cc1",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "9f77195df954e5558fee03d6",
+   "review": "Very pleased!",
+   "rating": 5,
+   "user": {
+    "_id": "d6a24900223e0949733eeae4",
+    "name": "Nolan Gonzalez"
+   },
+   "product": "2cf006d9c9f3319794072cc1",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "6bf2a8f46edba544181d6059",
+   "review": "Very pleased!",
+   "rating": 5,
+   "user": {
+    "_id": "f518810ff1b60297eb710b7a",
+    "name": "Ella Adams"
+   },
+   "product": "f8b1dffeaaff0f7f1e4b0a3e",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "1e7b7223213fe257fb05b256",
+   "review": "Would buy again!",
+   "rating": 5,
+   "user": {
+    "_id": "63d111cdce8b27f13010e601",
+    "name": "Ruby Andrews"
+   },
+   "product": "f8b1dffeaaff0f7f1e4b0a3e",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "b0d514194f30632164054497",
+   "review": "Very happy with my purchase!",
+   "rating": 5,
+   "user": {
+    "_id": "650af9a03ee8414ea800a105",
+    "name": "Aurora Lawson"
+   },
+   "product": "f8b1dffeaaff0f7f1e4b0a3e",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "4026adf325badde11ce1e49a",
+   "review": "Would not recommend!",
+   "rating": 1,
+   "user": {
+    "_id": "70b2121acb673c7aa9067962",
+    "name": "Ava Harris"
+   },
+   "product": "1fb68e16248a62c6eb3d14e7",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "ef8ecf0d50093ba604f10fe7",
+   "review": "Very dissatisfied!",
+   "rating": 2,
+   "user": {
+    "_id": "3cad638d60a8f67e5e08f1fd",
+    "name": "Liam Smith"
+   },
+   "product": "1fb68e16248a62c6eb3d14e7",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "e955cd18739b88168689271a",
+   "review": "Very pleased!",
+   "rating": 4,
+   "user": {
+    "_id": "4349a786502ca84f4204e05e",
+    "name": "Christian Perez"
+   },
+   "product": "1fb68e16248a62c6eb3d14e7",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "6ff5477b7ed0402ff609aee0",
+   "review": "Very dissatisfied!",
+   "rating": 3,
+   "user": {
+    "_id": "544e1d091bd7af99b1219380",
+    "name": "Nora Russell"
+   },
+   "product": "ff43c5bece54f17d920b6537",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "b1b1f03520edf6b62f3d4668",
+   "review": "Fast shipping!",
+   "rating": 4,
+   "user": {
+    "_id": "40b820512fe1f8b5c8ba7be0",
+    "name": "Alice Smith"
+   },
+   "product": "ff43c5bece54f17d920b6537",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "e12c205712275c61860ed1fd",
+   "review": "Very disappointed!",
+   "rating": 2,
+   "user": {
+    "_id": "5b8b196267bcbbd0cb757f31",
+    "name": "Ethan Fletcher"
+   },
+   "product": "ff43c5bece54f17d920b6537",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "16527a54b634bcfd535749d6",
+   "review": "Great product!",
+   "rating": 4,
+   "user": {
+    "_id": "d1b2182d928eedec59d53f53",
+    "name": "Julian Newton"
+   },
+   "product": "758c80a84b49f0898d1b2147",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "0f0565356752f8b5f0d435ad",
+   "review": "Excellent quality!",
+   "rating": 4,
+   "user": {
+    "_id": "4b0f41b5a27db128280ebc00",
+    "name": "Noah Lewis"
+   },
+   "product": "758c80a84b49f0898d1b2147",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "8c1fdc09cf59c0975bc35233",
+   "review": "Disappointing product!",
+   "rating": 1,
+   "user": {
+    "_id": "e93fe0118a176fee115b04cd",
+    "name": "Brayden Hill"
+   },
+   "product": "758c80a84b49f0898d1b2147",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "adf4609eaa9588a5bd3f18d8",
+   "review": "Would not buy again!",
+   "rating": 2,
+   "user": {
+    "_id": "b5267278797cd172fc805641",
+    "name": "Caleb Perkins"
+   },
+   "product": "c4287c3f3b5eccb046a63749",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "1de077cab2cf35433cb7d85a",
+   "review": "Great value for money!",
+   "rating": 4,
+   "user": {
+    "_id": "6f8db71a7ea2885e364858c7",
+    "name": "Carter Baker"
+   },
+   "product": "c4287c3f3b5eccb046a63749",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "a83b7c83782780b2f579fad2",
+   "review": "Highly recommended!",
+   "rating": 5,
+   "user": {
+    "_id": "01fc007530776374d8c0363e",
+    "name": "Lucas Ramirez"
+   },
+   "product": "c4287c3f3b5eccb046a63749",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "b6327e06089fd71d0b8fa6b0",
+   "review": "Excellent quality!",
+   "rating": 5,
+   "user": {
+    "_id": "07a2df50d19d906892acf58f",
+    "name": "Hunter Gordon"
+   },
+   "product": "98c4097224611a96126bfcfc",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "bca6028c09d89a36d51fad50",
+   "review": "Awesome product!",
+   "rating": 4,
+   "user": {
+    "_id": "bd5bbf19cd85888b4370a4d1",
+    "name": "Mason Parker"
+   },
+   "product": "98c4097224611a96126bfcfc",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "971ffd6ee7bf7feae620187c",
+   "review": "Awesome product!",
+   "rating": 4,
+   "user": {
+    "_id": "2443c4e0178f2a541a147a14",
+    "name": "William Gonzalez"
+   },
+   "product": "98c4097224611a96126bfcfc",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "5cd632039bbd930b2eb852b2",
+   "review": "Very pleased!",
+   "rating": 4,
+   "user": {
+    "_id": "4ae80bdcb3322e2d6f2022ce",
+    "name": "Natalie Price"
+   },
+   "product": "3bae7bd75873ba888cf286f8",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "40867636a55da3bb78608009",
+   "review": "Great product!",
+   "rating": 5,
+   "user": {
+    "_id": "b9ee249fac0810b5eff79014",
+    "name": "Emily Johnson"
+   },
+   "product": "3bae7bd75873ba888cf286f8",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "2c0e68ca3843dbba7b371be1",
+   "review": "Waste of money!",
+   "rating": 1,
+   "user": {
+    "_id": "85cfb3a099d8290e1a19e3d6",
+    "name": "Henry Hill"
+   },
+   "product": "3bae7bd75873ba888cf286f8",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "10c371496834471a2c63c5f6",
+   "review": "Waste of money!",
+   "rating": 3,
+   "user": {
+    "_id": "9013daa51be10d31d78185c5",
+    "name": "Grace Perry"
+   },
+   "product": "89a76cd438d0cf4da9170d58",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "74fd2547b790d8c2939969d1",
+   "review": "Not worth the price!",
+   "rating": 3,
+   "user": {
+    "_id": "4e9417f5540232c87ed3fc7a",
+    "name": "Evelyn Sanchez"
+   },
+   "product": "89a76cd438d0cf4da9170d58",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "490cbed0d01039925d893c12",
+   "review": "Highly impressed!",
+   "rating": 4,
+   "user": {
+    "_id": "abf07b7818446e3ce76cc7e2",
+    "name": "Eli Ward"
+   },
+   "product": "89a76cd438d0cf4da9170d58",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "06fff4418f0d443a50bf9aa8",
+   "review": "Awesome product!",
+   "rating": 4,
+   "user": {
+    "_id": "574b0a5cdedf28640e56487a",
+    "name": "Ava Harrison"
+   },
+   "product": "c17dd629970d880cd52a5531",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "a4ad90e3ae6fc82fd2683ee5",
+   "review": "Not as described!",
+   "rating": 1,
+   "user": {
+    "_id": "4f09f5cf488bf25b1edd46dc",
+    "name": "Liam Garcia"
+   },
+   "product": "c17dd629970d880cd52a5531",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "36e2ce1db38285d09128aa92",
+   "review": "Great value for money!",
+   "rating": 5,
+   "user": {
+    "_id": "55302a0a59dbf81788a87418",
+    "name": "Cameron Perez"
+   },
+   "product": "c17dd629970d880cd52a5531",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "d5afef813fd0c83efc7b9848",
+   "review": "Very satisfied!",
+   "rating": 5,
+   "user": {
+    "_id": "e049a049b62aea730830509e",
+    "name": "Logan Lee"
+   },
+   "product": "89eb87f98c3b48e0329d6704",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "e97317a7b843a143545b380b",
+   "review": "Very dissatisfied!",
+   "rating": 3,
+   "user": {
+    "_id": "048e4878bf548029915346bb",
+    "name": "Jack Ward"
+   },
+   "product": "89eb87f98c3b48e0329d6704",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "b51fc78c3fffb9a3a6bd7eed",
+   "review": "Very happy with my purchase!",
+   "rating": 4,
+   "user": {
+    "_id": "08272956a67ac3e630b95b7e",
+    "name": "Julian James"
+   },
+   "product": "89eb87f98c3b48e0329d6704",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "1eace097cbe479e5f276de16",
+   "review": "Would not recommend!",
+   "rating": 3,
+   "user": {
+    "_id": "f66620b58b9ab4ce8d8a8f1f",
+    "name": "Jonathan Pierce"
+   },
+   "product": "c51817e3a56ea4a33b848b98",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "63a53f1f224b73afe8ea24e9",
+   "review": "Disappointing product!",
+   "rating": 2,
+   "user": {
+    "_id": "1f7c2caae7a9c13cb350fba9",
+    "name": "Owen Fisher"
+   },
+   "product": "c51817e3a56ea4a33b848b98",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "2519bd326d9677f3db14c262",
+   "review": "Very happy with my purchase!",
+   "rating": 4,
+   "user": {
+    "_id": "e96833553e79c3a0fab18e32",
+    "name": "Samantha Martinez"
+   },
+   "product": "c51817e3a56ea4a33b848b98",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "19b7e417ca1f86f2f5c8379c",
+   "review": "Would buy again!",
+   "rating": 5,
+   "user": {
+    "_id": "7b74f557ac96e1b02e82aa16",
+    "name": "Olivia Wilson"
+   },
+   "product": "46bb9592a09ea2b36bffa909",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "75d53a49f6dfa4d23bb8ba5b",
+   "review": "Not worth the price!",
+   "rating": 2,
+   "user": {
+    "_id": "3a1ecb0eee18885dd6677984",
+    "name": "Lillian Bishop"
+   },
+   "product": "46bb9592a09ea2b36bffa909",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "686931b8e373c6dbe155c8e7",
+   "review": "Fast shipping!",
+   "rating": 4,
+   "user": {
+    "_id": "2320add30d351e8a2866b74d",
+    "name": "Leah Henderson"
+   },
+   "product": "46bb9592a09ea2b36bffa909",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "b48b7644ec014a6afc444006",
+   "review": "Highly impressed!",
+   "rating": 4,
+   "user": {
+    "_id": "63d111cdce8b27f13010e601",
+    "name": "Ruby Andrews"
+   },
+   "product": "0744b153e1e8edbd6fee9f3e",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "399b955c366aaece5550a61c",
+   "review": "Awesome product!",
+   "rating": 5,
+   "user": {
+    "_id": "2320add30d351e8a2866b74d",
+    "name": "Leah Henderson"
+   },
+   "product": "0744b153e1e8edbd6fee9f3e",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "178ad1daff8215b42a75128c",
+   "review": "Very happy with my purchase!",
+   "rating": 5,
+   "user": {
+    "_id": "36f90c666848063216f13b6a",
+    "name": "Xavier Wright"
+   },
+   "product": "0744b153e1e8edbd6fee9f3e",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "8e1ad562ff420473b61c0efd",
+   "review": "Great value for money!",
+   "rating": 5,
+   "user": {
+    "_id": "293a7d9136a0687ea7a3130e",
+    "name": "Nicholas Bailey"
+   },
+   "product": "0f5e33f2d6b46546f7774262",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "fb5085dee9262c5326dc613e",
+   "review": "Great value for money!",
+   "rating": 4,
+   "user": {
+    "_id": "f99139d7765c7b2604785f86",
+    "name": "Penelope Harper"
+   },
+   "product": "0f5e33f2d6b46546f7774262",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "637832c2c0367fd3f28d3bde",
+   "review": "Great product!",
+   "rating": 4,
+   "user": {
+    "_id": "24d20792b20b1aefcbca3992",
+    "name": "Emma Miller"
+   },
+   "product": "0f5e33f2d6b46546f7774262",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "9cdfc804631f9f79973ab847",
+   "review": "Very dissatisfied!",
+   "rating": 1,
+   "user": {
+    "_id": "55302a0a59dbf81788a87418",
+    "name": "Cameron Perez"
+   },
+   "product": "909f3910b35d81d7aa17fb1a",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "e88f12a7071b8a938eaf272b",
+   "review": "Very happy with my purchase!",
+   "rating": 5,
+   "user": {
+    "_id": "7bcb67847062b43d202f1257",
+    "name": "Daniel Cook"
+   },
+   "product": "909f3910b35d81d7aa17fb1a",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "768681ba90dc528b477b7bd7",
+   "review": "Highly impressed!",
+   "rating": 4,
+   "user": {
+    "_id": "2b7cd6df5fc52650a1d90f8c",
+    "name": "Addison Wright"
+   },
+   "product": "909f3910b35d81d7aa17fb1a",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "df0461162b1b548ef32760a7",
+   "review": "Very disappointed!",
+   "rating": 2,
+   "user": {
+    "_id": "fd36559e7e77b7b835b4fdd1",
+    "name": "Layla Young"
+   },
+   "product": "e4fab0372f225db98936004e",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "a33413b1b73817324d2b99f2",
+   "review": "Fast shipping!",
+   "rating": 4,
+   "user": {
+    "_id": "7bcb67847062b43d202f1257",
+    "name": "Daniel Cook"
+   },
+   "product": "e4fab0372f225db98936004e",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "54a458a27c6bae0a31e7870c",
+   "review": "Not as described!",
+   "rating": 3,
+   "user": {
+    "_id": "7364dd9c8cd2af2d8dbfa059",
+    "name": "Jacob Cooper"
+   },
+   "product": "e4fab0372f225db98936004e",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "98fee8d6dc301e2e25b8c502",
+   "review": "Would buy again!",
+   "rating": 4,
+   "user": {
+    "_id": "c3a110b1e7b3fa15890fd2f2",
+    "name": "Mateo Bennett"
+   },
+   "product": "fe1b0a920f485ff481dbbbff",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "956b0dd77ca55fa59dc5fac0",
+   "review": "Highly recommended!",
+   "rating": 4,
+   "user": {
+    "_id": "d6a24900223e0949733eeae4",
+    "name": "Nolan Gonzalez"
+   },
+   "product": "fe1b0a920f485ff481dbbbff",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "c007ca23d27651d9c49a7d46",
+   "review": "Very happy with my purchase!",
+   "rating": 5,
+   "user": {
+    "_id": "650af9a03ee8414ea800a105",
+    "name": "Aurora Lawson"
+   },
+   "product": "fe1b0a920f485ff481dbbbff",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "cdf6502c18c0e1934151deed",
+   "review": "Highly impressed!",
+   "rating": 5,
+   "user": {
+    "_id": "5ce1c7a8c26c287a004f3c7f",
+    "name": "Elena Long"
+   },
+   "product": "71493250f8d47e28c364417e",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "fb699ec0c2de0e3162542306",
+   "review": "Very happy with my purchase!",
+   "rating": 4,
+   "user": {
+    "_id": "2b7cd6df5fc52650a1d90f8c",
+    "name": "Addison Wright"
+   },
+   "product": "71493250f8d47e28c364417e",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "76368d0c5b4ade1c42af74aa",
+   "review": "Waste of money!",
+   "rating": 1,
+   "user": {
+    "_id": "35f7c742a45fe0d9f6f9421f",
+    "name": "Mason Wright"
+   },
+   "product": "71493250f8d47e28c364417e",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "1a2ecb8d59a2986b8ed5e271",
+   "review": "Highly impressed!",
+   "rating": 5,
+   "user": {
+    "_id": "3217183fcd27f2ce505fc389",
+    "name": "Jackson Morales"
+   },
+   "product": "264120d9fc636d86e7d51585",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "0a1d0b6bf10c62e27d4ce812",
+   "review": "Very disappointed!",
+   "rating": 1,
+   "user": {
+    "_id": "e64a2098f046c29ad9c6c53e",
+    "name": "Sophia Jones"
+   },
+   "product": "264120d9fc636d86e7d51585",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "941d8e79abb438d13074ec7f",
+   "review": "Very pleased!",
+   "rating": 5,
+   "user": {
+    "_id": "8674eff3d21933c203c7f340",
+    "name": "Logan Torres"
+   },
+   "product": "264120d9fc636d86e7d51585",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "4df698f153a8f405ac68f6dd",
+   "review": "Would buy again!",
+   "rating": 4,
+   "user": {
+    "_id": "f58a0c83035eaca5344d8770",
+    "name": "Sadie Morales"
+   },
+   "product": "f188c4e436d080e158c4da6e",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "510f6fbb3eec7b3ea15f7d5f",
+   "review": "Fast shipping!",
+   "rating": 5,
+   "user": {
+    "_id": "d1b2182d928eedec59d53f53",
+    "name": "Julian Newton"
+   },
+   "product": "f188c4e436d080e158c4da6e",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "c0b8cd92245350eace025107",
+   "review": "Awesome product!",
+   "rating": 5,
+   "user": {
+    "_id": "e049a049b62aea730830509e",
+    "name": "Logan Lee"
+   },
+   "product": "f188c4e436d080e158c4da6e",
+   "createdAt": "2025-04-30T09:41:02.053Z"
+  },
+  {
+   "_id": "e7d65f0dc14fb6dc7bbc6693",
+   "review": "Great value for money!",
+   "rating": 5,
+   "user": {
+    "_id": "7399c337d62520790a2d0844",
+    "name": "Maya Reed"
+   },
+   "product": "c25b4d705b19dd926d1e236a",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "4d9e99095befe9792337405e",
+   "review": "Great value for money!",
+   "rating": 5,
+   "user": {
+    "_id": "9013daa51be10d31d78185c5",
+    "name": "Grace Perry"
+   },
+   "product": "c25b4d705b19dd926d1e236a",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "bc984eb66ff6d5990d659448",
+   "review": "Not as described!",
+   "rating": 1,
+   "user": {
+    "_id": "e6f3aa2249e54b3bbac3a7ab",
+    "name": "Eleanor Collins"
+   },
+   "product": "c25b4d705b19dd926d1e236a",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "05055e0b069e76269b27f1eb",
+   "review": "Excellent quality!",
+   "rating": 4,
+   "user": {
+    "_id": "d6a24900223e0949733eeae4",
+    "name": "Nolan Gonzalez"
+   },
+   "product": "fc5350188eaaff350744ec12",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "dee43a6f130447f00c592a79",
+   "review": "Very pleased!",
+   "rating": 5,
+   "user": {
+    "_id": "db48494bdc94e87ef561c6ec",
+    "name": "Brayden Fleming"
+   },
+   "product": "fc5350188eaaff350744ec12",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  },
+  {
+   "_id": "29ea4599d966eaba50cd09cb",
+   "review": "Very pleased!",
+   "rating": 4,
+   "user": {
+    "_id": "068410ce4135e2e3418d9935",
+    "name": "Eleanor Tyler"
+   },
+   "product": "fc5350188eaaff350744ec12",
+   "createdAt": "2025-04-30T09:41:02.054Z"
+  }
+ ]
+}

@@ -4,23 +4,15 @@ import {
   ICartResponse,
   IUpdateQuantityRequest,
 } from "@/interfaces";
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { baseQuery } from "@/app/baseQuery";
 
 export const cartApiSlice = createApi({
   reducerPath: "cartApi",
   tagTypes: ["CartApi"],
   refetchOnReconnect: true,
   refetchOnMountOrArgChange: true,
-  baseQuery: fetchBaseQuery({
-    baseUrl: import.meta.env.VITE_SERVER_URL,
-    prepareHeaders: (headers) => {
-      const token = localStorage.getItem("token");
-      if (token) {
-        headers.set("Authorization", `Bearer ${token}`);
-      }
-      return headers;
-    },
-  }),
+  baseQuery: baseQuery(),
   endpoints: (builder) => ({
     getCart: builder.query<ICartResponse, void>({
       query: () => ({
