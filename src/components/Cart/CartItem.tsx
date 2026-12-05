@@ -36,7 +36,7 @@ const CartItem = ({ product: line }: { product: ICartProduct }) => {
             <div className="mt-1.5 flex items-center gap-2 text-sm text-muted-foreground">
               {line.color && (
                 <>
-                  <span className="mr-1 h-3 w-3 rounded-full border border-black/10" style={{ backgroundColor: line.color }} title="Selected colour" />
+                  <span className="mr-1 h-3 w-3 rounded-full border border-foreground/25" style={{ backgroundColor: line.color }} title="Selected colour" />
 
                 </>
               )}
