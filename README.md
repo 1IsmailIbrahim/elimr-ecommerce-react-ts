@@ -1,30 +1,71 @@
-# React + TypeScript + Vite
+# Elimr
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A storefront and admin dashboard for a small home & lifestyle shop, built with React, TypeScript and RTK Query.
 
-Currently, two official plugins are available:
+**Live:** [elimr-ecommerce-react-ts.vercel.app](https://elimr-ecommerce-react-ts.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+![Home page](docs/home.webp)
 
-## Expanding the ESLint configuration
+## What's in it
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+**Store**
 
-- Configure the top-level `parserOptions` property like this:
+- Catalog with category, brand and price filters, sorting and search. Filters live in the URL, so a filtered view can be shared or bookmarked.
+- Product pages with a gallery, colours, stock status, reviews and related products
+- Cart with quantity controls and coupon codes
+- Checkout with saved addresses and cash or card payment
+- Account area: profile, addresses, order history and wishlist
+- Light and dark themes, built mobile-first
 
-```js
-export default {
-  // other rules...
-  parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json'],
-    tsconfigRootDir: __dirname,
-  },
-}
+**Admin** (`/dashboard`)
+
+- Overview with revenue, open orders, low stock and best sellers
+- Orders: filter by status, mark orders as paid or delivered
+- Products: search, create, edit and delete
+- Categories, brands and a customer list
+
+![Catalog](docs/catalog.webp)
+![Dashboard](docs/dashboard.webp)
+
+## Demo mode
+
+The app was first built against a Node/Express API ([ecommerce-backend](https://github.com/1IsmailIbrahim/ecommerce-backend)). That API is no longer hosted, so by default the app runs on an in-browser mock of the same routes. The mock returns the same response shapes and saves data to `localStorage`, so you can register, place orders and manage the catalog. The demo bar at the top of the page resets everything.
+
+| Account  | Email               | Password    |
+| -------- | ------------------- | ----------- |
+| Customer | `demo@elimr.store`  | `demo1234`  |
+| Admin    | `admin@elimr.store` | `admin1234` |
+
+The login page also has one-click buttons for both accounts. Try the coupon `WELCOME10` in the cart.
+
+To use a real backend instead, set the API URL:
+
+```bash
+VITE_API_URL=https://your-api.example.com/api/v1
 ```
 
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
+## Stack
+
+React 18, TypeScript, Vite, Redux Toolkit / RTK Query, React Router, Tailwind CSS, Radix UI (shadcn/ui), Formik + Yup
+
+## Running locally
+
+```bash
+npm install
+npm run dev
+```
+
+Other scripts: `npm run build`, `npm run lint`, `npm run preview`.
+
+## Project layout
+
+```
+src/
+  app/          store, RTK Query slices, baseQuery (real API or mock)
+  mock/         mock server and seed data
+  pages/        route components (store, account, admin)
+  components/   UI by feature, plus shared primitives in ui/
+  lib/          session, formatting and small helpers
+```
+
+Product photos come from [DummyJSON](https://dummyjson.com).
