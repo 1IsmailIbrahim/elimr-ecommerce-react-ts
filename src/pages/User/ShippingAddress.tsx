@@ -1,344 +1,117 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
+import { useState } from "react";
+import { MapPin, Pencil, Plus, Trash2 } from "lucide-react";
 import {
-  useGetAddressListQuery,
   useCreateAddressMutation,
+  useDeleteAddressMutation,
+  useGetAddressListQuery,
   useUpdateAddressMutation,
 } from "@/app/services/addressesSlice";
-import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/components/ui/use-toast";
-import { Separator } from "@/components/ui/separator";
+import AddressForm, { AddressDraft } from "@/components/User/AddressForm";
+import Section from "@/components/User/Section";
+import EmptyState from "@/components/utils/EmptyState";
+import { getErrorMessage } from "@/lib/format";
 
 const ShippingAddress = () => {
   const { toast } = useToast();
-  const { data: addressData, isLoading, isError } = useGetAddressListQuery();
-  const [createAddress, { isLoading: isCreating }] = useCreateAddressMutation();
-  const [updateAddress, { isLoading: isUpdating }] = useUpdateAddressMutation();
+  const { data, isLoading } = useGetAddressListQuery();
+  const [createAddress, { isLoading: creating }] = useCreateAddressMutation();
+  const [updateAddress, { isLoading: updating }] = useUpdateAddressMutation();
+  const [deleteAddress] = useDeleteAddressMutation();
+  const [mode, setMode] = useState<"idle" | "new" | string>("idle");
+  const addresses = data?.data ?? [];
 
-  const [showAddForm, setShowAddForm] = useState(false);
-  const [editAddressId, setEditAddressId] = useState<string | null>(null);
-  const [newAddress, setNewAddress] = useState({
-    alias: "",
-    details: "",
-    phone: "",
-    city: "",
-    postalCode: "",
-  });
-
-  const [editableAddress, setEditableAddress] = useState({
-    alias: "",
-    details: "",
-    phone: "",
-    city: "",
-    postalCode: "",
-  });
-
-  const handleAddAddress = async () => {
+  const run = async (fn: () => Promise<unknown>, ok: string) => {
     try {
-      await createAddress(newAddress).unwrap();
-      toast({
-        title: "Address added successfully.",
-        variant: "success",
-      });
-      setShowAddForm(false);
-      setNewAddress({
-        alias: "",
-        details: "",
-        phone: "",
-        city: "",
-        postalCode: "",
-      });
-    } catch (error) {
-      console.error("Failed to add address:", error);
-      toast({
-        title: "Failed to add address.",
-        variant: "destructive",
-      });
+      await fn();
+      toast({ title: ok, variant: "success" });
+      setMode("idle");
+    } catch (err) {
+      toast({ title: getErrorMessage(err), variant: "destructive" });
     }
   };
 
-  const handleEditAddress = async (id: string) => {
-    try {
-      await updateAddress({ id, body: editableAddress }).unwrap();
-      toast({
-        title: "Address updated successfully.",
-        variant: "success",
-      });
-      setEditAddressId(null);
-      setEditableAddress({
-        alias: "",
-        details: "",
-        phone: "",
-        city: "",
-        postalCode: "",
-      });
-    } catch (error) {
-      console.error("Failed to update address:", error);
-      toast({
-        title: "Failed to update address.",
-        variant: "destructive",
-      });
-    }
-  };
-
-  if (isLoading) {
-    return <p>Loading address data...</p>;
-  }
-
-  if (isError || !addressData) {
-    return <p>Error loading address data.</p>;
-  }
+  const create = (v: AddressDraft) => run(() => createAddress(v).unwrap(), "Address added");
+  const update = (id: string, v: AddressDraft) => run(() => updateAddress({ id, body: v }).unwrap(), "Address updated");
+  const remove = (id: string) => run(() => deleteAddress(id).unwrap(), "Address removed");
 
   return (
-    <div className="">
-      <Card className="shadow-md border  rounded-lg">
-        <CardHeader>
-          <CardTitle>Shipping Address</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-6">
-            {addressData.data.map((address, index) => (
-              <div key={address._id} className="space-y-4">
-                <div className="p-4">
-                  {editAddressId === address._id ? (
-                    <div className="space-y-4">
-                      <div className="space-y-2">
-                        <Label htmlFor="alias">Alias</Label>
-                        <Input
-                          id="alias"
-                          value={editableAddress.alias}
-                          onChange={(e) =>
-                            setEditableAddress({
-                              ...editableAddress,
-                              alias: e.target.value,
-                            })
-                          }
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="details">Details</Label>
-                        <Textarea
-                          className="resize-none"
-                          id="details"
-                          value={editableAddress.details}
-                          onChange={(e) =>
-                            setEditableAddress({
-                              ...editableAddress,
-                              details: e.target.value,
-                            })
-                          }
-                        />
-                      </div>
-                      <div className="grid gap-4 md:grid-cols-2">
-                        <div className="space-y-2">
-                          <Label htmlFor="city">City</Label>
-                          <Input
-                            id="city"
-                            value={editableAddress.city}
-                            onChange={(e) =>
-                              setEditableAddress({
-                                ...editableAddress,
-                                city: e.target.value,
-                              })
-                            }
-                          />
-                        </div>
-                        <div className="space-y-2">
-                          <Label htmlFor="postalCode">Postal Code</Label>
-                          <Input
-                            id="postalCode"
-                            value={editableAddress.postalCode}
-                            onChange={(e) =>
-                              setEditableAddress({
-                                ...editableAddress,
-                                postalCode: e.target.value,
-                              })
-                            }
-                          />
-                        </div>
-                        <div className="space-y-2">
-                          <Label htmlFor="phone">Phone</Label>
-                          <Input
-                            id="phone"
-                            value={editableAddress.phone}
-                            onChange={(e) =>
-                              setEditableAddress({
-                                ...editableAddress,
-                                phone: e.target.value,
-                              })
-                            }
-                          />
-                        </div>
-                      </div>
-                      <div className="flex gap-4 justify-end">
-                        <Button
-                          onClick={() => handleEditAddress(address._id)}
-                          disabled={isUpdating}
-                        >
-                          Save
-                        </Button>
-                        <Button
-                          onClick={() => setEditAddressId(null)}
-                          variant="outline"
-                        >
-                          Cancel
-                        </Button>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="space-y-4">
-                      <div className="space-y-2">
-                        <Label htmlFor="alias">Address</Label>
-                        <Input id="alias" value={address.alias} readOnly />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="details">Details</Label>
-                        <Textarea
-                          className="resize-none"
-                          id="details"
-                          value={address.details}
-                          readOnly
-                        />
-                      </div>
-                      <div className="grid gap-4 md:grid-cols-2">
-                        <div className="space-y-2">
-                          <Label htmlFor="city">City</Label>
-                          <Input id="city" value={address.city} readOnly />
-                        </div>
-                        <div className="space-y-2">
-                          <Label htmlFor="postalCode">Postal Code</Label>
-                          <Input
-                            id="postalCode"
-                            value={address.postalCode}
-                            readOnly
-                          />
-                        </div>
-                        <div className="space-y-2">
-                          <Label htmlFor="phone">Phone</Label>
-                          <Input id="phone" value={address.phone} readOnly />
-                        </div>
-                      </div>
-                      <div className="flex justify-end">
-                        <Button
-                          onClick={() => {
-                            setEditAddressId(address._id);
-                            setEditableAddress({
-                              alias: address.alias,
-                              details: address.details,
-                              phone: address.phone,
-                              city: address.city,
-                              postalCode: address.postalCode,
-                            });
-                          }}
-                        >
-                          Edit
-                        </Button>
-                      </div>
-                    </div>
-                  )}
-                </div>
-                {index < addressData.data.length - 1 && <Separator />}
-              </div>
-            ))}
-            <Separator />
-            {showAddForm && (
-              <div className="border border-gray-300 rounded-lg shadow-sm p-4">
-                <div className="space-y-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="newAlias">Address</Label>
-                    <Input
-                      id="newAlias"
-                      value={newAddress.alias}
-                      onChange={(e) =>
-                        setNewAddress({
-                          ...newAddress,
-                          alias: e.target.value,
-                        })
-                      }
+    <Section
+      title="Addresses"
+      description="Saved addresses show up at checkout."
+      action={
+        mode === "idle" && addresses.length > 0 ? (
+          <Button size="sm" variant="outline" onClick={() => setMode("new")}>
+            <Plus /> Add
+          </Button>
+        ) : null
+      }
+    >
+      {isLoading ? (
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Skeleton className="h-32" />
+          <Skeleton className="h-32" />
+        </div>
+      ) : (
+        <div className="space-y-6">
+          {mode === "new" && (
+            <div className="rounded-lg border bg-background p-5">
+              <p className="mb-4 text-sm font-semibold">New address</p>
+              <AddressForm busy={creating} onSubmit={create} onCancel={() => setMode("idle")} />
+            </div>
+          )}
+
+          {addresses.length === 0 && mode !== "new" ? (
+            <EmptyState
+              icon={MapPin}
+              title="No saved addresses"
+              text="Add one now and checkout will be a single click."
+              action={<Button onClick={() => setMode("new")}>Add an address</Button>}
+            />
+          ) : (
+            <ul className="grid gap-4 sm:grid-cols-2">
+              {addresses.map((a) =>
+                mode === a._id ? (
+                  <li key={a._id} className="rounded-lg border bg-background p-5 sm:col-span-2">
+                    <p className="mb-4 text-sm font-semibold">Edit {a.alias}</p>
+                    <AddressForm
+                      initial={{ alias: a.alias, details: a.details, phone: a.phone, city: a.city, postalCode: a.postalCode ?? "" }}
+                      busy={updating}
+                      submitLabel="Update"
+                      onSubmit={(v) => update(a._id, v)}
+                      onCancel={() => setMode("idle")}
                     />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="newDetails">Details</Label>
-                    <Textarea
-                      id="newDetails"
-                      value={newAddress.details}
-                      onChange={(e) =>
-                        setNewAddress({
-                          ...newAddress,
-                          details: e.target.value,
-                        })
-                      }
-                    />
-                  </div>
-                  <div className="grid gap-4 md:grid-cols-2">
-                    <div className="space-y-2">
-                      <Label htmlFor="newCity">City</Label>
-                      <Input
-                        id="newCity"
-                        value={newAddress.city}
-                        onChange={(e) =>
-                          setNewAddress({
-                            ...newAddress,
-                            city: e.target.value,
-                          })
-                        }
-                      />
+                  </li>
+                ) : (
+                  <li key={a._id} className="flex flex-col rounded-lg border p-5">
+                    <p className="flex items-center gap-2 text-sm font-semibold">
+                      <MapPin className="h-4 w-4" /> {a.alias}
+                    </p>
+                    <address className="mt-3 text-sm not-italic leading-relaxed text-muted-foreground">
+                      {a.details}
+                      <br />
+                      {a.city} {a.postalCode}
+                      <br />
+                      {a.phone}
+                    </address>
+                    <div className="mt-4 flex gap-1 border-t pt-3">
+                      <Button size="sm" variant="ghost" onClick={() => setMode(a._id)}>
+                        <Pencil /> Edit
+                      </Button>
+                      <Button size="sm" variant="ghost" className="text-destructive hover:text-destructive" onClick={() => remove(a._id)}>
+                        <Trash2 /> Remove
+                      </Button>
                     </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="newPostalCode">Postal Code</Label>
-                      <Input
-                        id="newPostalCode"
-                        value={newAddress.postalCode}
-                        onChange={(e) =>
-                          setNewAddress({
-                            ...newAddress,
-                            postalCode: e.target.value,
-                          })
-                        }
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="newPhone">Phone</Label>
-                      <Input
-                        id="newPhone"
-                        value={newAddress.phone}
-                        onChange={(e) =>
-                          setNewAddress({
-                            ...newAddress,
-                            phone: e.target.value,
-                          })
-                        }
-                      />
-                    </div>
-                  </div>
-                  <div className="flex gap-4 justify-end">
-                    <Button onClick={handleAddAddress} disabled={isCreating}>
-                      Add Address
-                    </Button>
-                    <Button
-                      onClick={() => setShowAddForm(false)}
-                      variant="outline"
-                    >
-                      Cancel
-                    </Button>
-                  </div>
-                </div>
-              </div>
-            )}
-            {!showAddForm && (
-              <div className="flex justify-end mt-4">
-                <Button onClick={() => setShowAddForm(true)}>
-                  Add New Address
-                </Button>
-              </div>
-            )}
-          </div>
-        </CardContent>
-      </Card>
-    </div>
+                  </li>
+                )
+              )}
+            </ul>
+          )}
+        </div>
+      )}
+    </Section>
   );
 };
 

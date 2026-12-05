@@ -1,41 +1,33 @@
-import CartPage from "@/pages/Cart/Cart";
-import HomePage from "@/pages";
+import { Route, createBrowserRouter, createRoutesFromElements } from "react-router-dom";
 import RootLayout from "@/pages/Layout";
+import HomePage from "@/pages";
 import PageNotFound from "@/pages/PageNotFound";
 import ProductPage from "@/pages/Products/Product";
 import ProductPageInfo from "@/pages/Products/ProductInfoPage";
+import ProductsByCategory from "@/pages/Products/ProductsByCategory";
+import ProductsByBrand from "@/pages/Products/ProductsByBrand";
+import AllCategoryPage from "@/pages/Category/AllCategory";
+import AllBrands from "@/pages/brands/AllBrands";
+import CartPage from "@/pages/Cart/Cart";
+import OrderPage from "@/pages/Cart/OrderPage";
 import UserProfile from "@/pages/User/UserProfile";
 import PersonalInformation from "@/pages/User/PersonalInformation";
 import ShippingAddress from "@/pages/User/ShippingAddress";
 import OrderHistory from "@/pages/User/OrderHistory";
 import Wishlist from "@/pages/User/Wishlist";
-import {
-  Route,
-  createBrowserRouter,
-  createRoutesFromElements,
-} from "react-router-dom";
-import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import LoginPage from "@/pages/Auth/LoginPage";
 import RegisterPage from "@/pages/Auth/RegisterPage";
-import AllCategoryPage from "@/pages/Category/AllCategory";
-import AllBrands from "@/pages/brands/AllBrands";
-import AdminDashboard from "@/pages/Admin";
 import AdminLayout from "@/pages/Admin/AdminLayout";
-import ProductsByCategory from "@/pages/Products/ProductsByCategory";
-import ProductsByBrand from "@/pages/Products/ProductsByBrand";
-import OrderPage from "@/pages/Cart/OrderPage";
+import ProtectedRoute from "@/components/auth/ProtectedRoute";
+import ErrorHandler from "@/components/errors/ErrorHandler";
 
-const storedUser = localStorage.getItem("user");
-const user = storedUser ? JSON.parse(storedUser) : null;
-const token = localStorage.getItem("token") ? true : false;
-const isAdmin = user?.role === "admin";
-const isAuthenticated = !!user;
+// admin screens load on demand
+const admin = (load: () => Promise<{ default: React.ComponentType }>) => async () => ({ Component: (await load()).default });
 
 const router = createBrowserRouter(
   createRoutesFromElements(
     <>
-      {/* Root Layout */}
-      <Route path="/" element={<RootLayout />}>
+      <Route path="/" element={<RootLayout />} errorElement={<ErrorHandler />}>
         <Route index element={<HomePage />} />
         <Route path="products" element={<ProductPage />} />
         <Route path="product/:id" element={<ProductPageInfo />} />
@@ -46,10 +38,7 @@ const router = createBrowserRouter(
         <Route
           path="profile"
           element={
-            <ProtectedRoute
-              isAllowed={isAuthenticated && !isAdmin}
-              redirectPath="/"
-            >
+            <ProtectedRoute allow="customer">
               <UserProfile />
             </ProtectedRoute>
           }
@@ -59,53 +48,54 @@ const router = createBrowserRouter(
           <Route path="order-history" element={<OrderHistory />} />
           <Route path="wishlist" element={<Wishlist />} />
         </Route>
-        <Route path="register" element={<RegisterPage />} />
         <Route
           path="login"
           element={
-            <ProtectedRoute isAllowed={!token} redirectPath="/">
+            <ProtectedRoute allow="guest">
               <LoginPage />
             </ProtectedRoute>
           }
         />
         <Route
-          path="/cart"
+          path="register"
           element={
-            <ProtectedRoute
-              isAllowed={isAuthenticated && !isAdmin}
-              redirectPath="/"
-            >
+            <ProtectedRoute allow="guest">
+              <RegisterPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="cart"
+          element={
+            <ProtectedRoute allow="customer">
               <CartPage />
             </ProtectedRoute>
           }
         />
         <Route
-          path="/order"
+          path="order"
           element={
-            <ProtectedRoute
-              isAllowed={isAuthenticated && !isAdmin}
-              redirectPath="/"
-            >
+            <ProtectedRoute allow="customer">
               <OrderPage />
             </ProtectedRoute>
           }
         />
       </Route>
-      {/* Admin Routes */}
-      <Route path="/dashboard" element={<AdminLayout />}>
-        <Route
-          index
-          element={
-            <ProtectedRoute
-              isAllowed={isAuthenticated && isAdmin}
-              redirectPath="/"
-            >
-              <AdminDashboard />
-            </ProtectedRoute>
-          }
-        />
+      <Route
+        path="/dashboard"
+        element={
+          <ProtectedRoute allow="admin">
+            <AdminLayout />
+          </ProtectedRoute>
+        }
+      >
+        <Route index lazy={admin(() => import("@/pages/Admin"))} />
+        <Route path="orders" lazy={admin(() => import("@/pages/Admin/Orders"))} />
+        <Route path="products" lazy={admin(() => import("@/pages/Admin/Products"))} />
+        <Route path="categories" lazy={admin(() => import("@/pages/Admin/Categories"))} />
+        <Route path="brands" lazy={admin(() => import("@/pages/Admin/Brands"))} />
+        <Route path="customers" lazy={admin(() => import("@/pages/Admin/Customers"))} />
       </Route>
-      {/* Page Not Found */}
       <Route path="*" element={<PageNotFound />} />
     </>
   )

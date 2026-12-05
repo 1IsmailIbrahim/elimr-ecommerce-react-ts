@@ -1,27 +1,27 @@
-import { ChevronRightIcon } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
-const SubTitle = ({
-  title,
-  btn,
-  link = "products",
-}: {
+interface SubTitleProps {
   title: string;
+  eyebrow?: string;
   btn?: string;
   link?: string;
-}) => {
+}
+
+const SubTitle = ({ title, eyebrow, btn, link = "/products" }: SubTitleProps) => {
   return (
-    <div className="flex items-center justify-between py-8 lg:py-10">
-      <h2 className="text-2xl font-bold tracking-tight md:text-3xl lg:text-4xl">
-        {title}
-      </h2>
+    <div className="mb-8 flex items-end justify-between gap-6 md:mb-10">
+      <div>
+        {eyebrow && <p className="eyebrow mb-2">{eyebrow}</p>}
+        <h2 className="font-display text-[28px] font-normal leading-tight tracking-tight md:text-4xl">{title}</h2>
+      </div>
       {btn && (
         <Link
           to={link}
-          className="inline-flex items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-primary/80 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+          className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline"
         >
           {btn}
-          <ChevronRightIcon className="h-4 w-4" />
+          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
         </Link>
       )}
     </div>

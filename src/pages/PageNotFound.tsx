@@ -1,31 +1,26 @@
 import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import Logo from "@/components/utils/Logo";
 
-const PageNotFound = () => {
-  return (
-    <div className="fixed inset-0 flex items-center justify-center w-screen h-screen bg-gray-100 dark:bg-black">
-      <div className="px-4 py-12 lg:py-16">
-        <div className="lg:gap-8 lg:flex">
-          <div className="flex flex-col items-center justify-center text-center">
-            <h1 className="font-extrabold text-9xl mb-5 text-gray-800 dark:text-gray-200">
-              404
-            </h1>
-            <p className="mb-4 text-3xl font-bold text-gray-700 dark:text-gray-300 md:text-4xl">
-              <span className="text-red-600">Oops!</span> Page not found
-            </p>
-            <p className="mb-8 text-lg text-gray-600 dark:text-gray-400">
-              The page you’re looking for doesn’t exist.
-            </p>
-            <Link
-              to="/"
-              className="inline-block px-6 py-3 bg-red-600 text-white text-lg font-medium rounded-lg shadow-md hover:bg-red-700 transition-colors"
-            >
-              Go Home
-            </Link>
-          </div>
-        </div>
+const PageNotFound = () => (
+  <div className="flex min-h-dvh flex-col">
+    <header className="container flex h-16 items-center">
+      <Logo />
+    </header>
+    <main className="container flex flex-1 flex-col items-center justify-center pb-24 text-center">
+      <p className="eyebrow">Error 404</p>
+      <h1 className="mt-4 font-display text-5xl font-normal tracking-tight md:text-6xl">This page wandered off.</h1>
+      <p className="mt-4 max-w-md text-muted-foreground">The link may be broken, or the page may have been moved. Let's get you back to something useful.</p>
+      <div className="mt-8 flex gap-3">
+        <Button asChild>
+          <Link to="/">Go home</Link>
+        </Button>
+        <Button asChild variant="outline">
+          <Link to="/products">Browse the shop</Link>
+        </Button>
       </div>
-    </div>
-  );
-};
+    </main>
+  </div>
+);
 
 export default PageNotFound;

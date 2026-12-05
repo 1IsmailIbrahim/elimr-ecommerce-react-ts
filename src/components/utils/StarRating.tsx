@@ -1,29 +1,27 @@
 import { Star } from "lucide-react";
+import { cn } from "@/lib/utils";
 
-const StarRating = ({
-  ratingsAverage = 0, // Default to 0 if undefined
-  ratingsQuantity = 0, // Default to 0 if undefined
-}: {
-  ratingsAverage?: number; // Mark as optional to handle undefined
-  ratingsQuantity?: number; // Mark as optional to handle undefined
-}) => {
-  const maxStars = 5;
-  const filledStars = Math.round(ratingsAverage);
-  const unfilledStars = maxStars - filledStars;
+interface StarsProps {
+  value?: number;
+  size?: "sm" | "md";
+  className?: string;
+}
 
+const Stars = ({ value = 0, size = "sm", className }: StarsProps) => {
+  const rounded = Math.round(value);
   return (
-    <div className="flex items-center gap-0.5">
-      {[...Array(filledStars)].map((_, i) => (
-        <Star key={i} className="w-5 h-5 fill-primary" />
+    <span className={cn("inline-flex items-center gap-0.5", className)} aria-label={`${value.toFixed(1)} out of 5`}>
+      {Array.from({ length: 5 }, (_, i) => (
+        <Star
+          key={i}
+          className={cn(
+            size === "sm" ? "h-3.5 w-3.5" : "h-5 w-5",
+            i < rounded ? "fill-foreground text-foreground" : "fill-transparent text-muted-foreground/50"
+          )}
+        />
       ))}
-      {[...Array(unfilledStars)].map((_, i) => (
-        <Star key={i} className="w-5 h-5 fill-muted stroke-muted-foreground" />
-      ))}
-      <span className="text-muted-foreground ml-2">
-        {ratingsQuantity} reviews
-      </span>
-    </div>
+    </span>
   );
 };
 
-export default StarRating;
+export default Stars;

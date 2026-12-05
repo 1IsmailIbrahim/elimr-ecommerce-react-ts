@@ -1,33 +1,20 @@
-import ProductCard from "./ProductCard";
-import SubTitle from "../utils/SubTitle";
 import { IProduct } from "@/interfaces";
-import ProductsCollectionItemSkeleton from "../skeleton/ProductsCollectionItemSkeleton";
+import SubTitle from "../utils/SubTitle";
+import ProductGrid from "./ProductGrid";
 
-const ProductsCollectionItem = ({
-  title,
-  products,
-  link = "/products",
-  isLoading,
-}: {
+interface Props {
   title: string;
+  eyebrow?: string;
   products: IProduct[];
   link?: string;
   isLoading?: boolean;
-}) => {
-  if (isLoading) return <ProductsCollectionItemSkeleton />;
+}
 
-  return (
-    <section className="container bg-background py-8 lg:py-10">
-      <div className="">
-        <SubTitle title={title} btn="View More" link={link} />
-        <div className="grid gap-4 lg:gap-8 sm:grid-cols-2 md:grid-cols-2 xl:grid-cols-4">
-          {products.map((product) => (
-            <ProductCard key={product._id} {...product} />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
+const ProductsCollectionItem = ({ title, eyebrow, products, link = "/products", isLoading }: Props) => (
+  <section className="container py-12 md:py-16">
+    <SubTitle title={title} eyebrow={eyebrow} btn="View all" link={link} />
+    <ProductGrid products={products} isLoading={isLoading} skeletons={4} />
+  </section>
+);
 
 export default ProductsCollectionItem;

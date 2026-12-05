@@ -1,43 +1,31 @@
 import { useGetCategoryListQuery } from "@/app/services/categoriesApiSlice";
+import { Skeleton } from "@/components/ui/skeleton";
 import SubTitle from "../utils/SubTitle";
 import CategoryCard from "./CategoryCard";
-import useDynamicLimit from "../../hook/useDynamicLimit";
-import HomeCategoriesSkeleton from "../skeleton/HomeCategoriesSkeleton";
 
 const HomeCategories = () => {
-  const limit = useDynamicLimit();
+  const { data, isLoading, isError } = useGetCategoryListQuery({ limit: 12, page: 1 });
 
-  const { data, isLoading, isError } = useGetCategoryListQuery({
-    limit: limit,
-    page: 1,
-  });
-
-  if (isLoading) return <HomeCategoriesSkeleton />;
-  if (isError)
-    return (
-      <div className="container min-h-[calc(100vh-189px)]">
-        Error loading product data.
-      </div>
-    );
+  if (isError) return null;
 
   return (
-    <div className="w-full container">
-      <section className="w-full pt-8 lg:pt-10">
-        <SubTitle title="Category" btn="View More" link="/categories" />
-      </section>
-      <section className="w-full pt-12 flex justify-center md:justify-start">
-        <div className="flex flex-wrap gap-8 justify-center md:justify-start">
-          {data?.data.map((category) => (
-            <CategoryCard
-              key={category._id}
-              name={category.name}
-              image={category.image}
-              _id={category._id}
-            />
-          ))}
-        </div>
-      </section>
-    </div>
+    <section className="container py-12 md:py-16">
+      <SubTitle eyebrow="Browse" title="Shop by category" btn="All categories" link="/categories" />
+      <div className="no-scrollbar -mx-5 flex snap-x scroll-px-5 gap-4 overflow-x-auto px-5 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 lg:grid-cols-9 lg:gap-4">
+        {isLoading
+          ? Array.from({ length: 9 }, (_, i) => (
+              <div key={i} className="w-36 shrink-0 sm:w-auto">
+                <Skeleton className="aspect-square w-full rounded-lg" />
+                <Skeleton className="mt-3 h-4 w-3/4" />
+              </div>
+            ))
+          : data?.data.map((category) => (
+              <div key={category._id} className="w-36 shrink-0 snap-start sm:w-auto">
+                <CategoryCard name={category.name} image={category.image} _id={category._id} />
+              </div>
+            ))}
+      </div>
+    </section>
   );
 };
 

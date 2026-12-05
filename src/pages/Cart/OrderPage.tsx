@@ -1,270 +1,206 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { Banknote, CreditCard, MapPin, Plus } from "lucide-react";
+import { useCreateAddressMutation, useGetAddressListQuery } from "@/app/services/addressesSlice";
+import { cartApiSlice, useGetCartQuery } from "@/app/services/cartApiSlice";
+import { useCreateCardOrderMutation, useCreateCashOrderMutation } from "@/app/services/orederSlice";
+import { useAppDispatch } from "@/app/store";
+import { isDemo } from "@/app/baseQuery";
+import OrderSummary from "@/components/Cart/OrderSummary";
+import AddressForm, { AddressDraft } from "@/components/User/AddressForm";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Label } from "@/components/ui/label";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { CreditCard, Truck } from "lucide-react";
-import { useGetAddressListQuery } from "@/app/services/addressesSlice";
-import {
-  useClearCartMutation,
-  useGetCartQuery,
-} from "@/app/services/cartApiSlice";
-import {
-  useCreateCardOrderMutation,
-  useCreateCashOrderMutation,
-} from "@/app/services/orederSlice";
-import { CreateOrderPayload } from "@/interfaces";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/components/ui/use-toast";
-import OrderPageSkeleton from "@/components/skeleton/OrderPageSkeleton";
-import { useNavigate } from "react-router-dom";
+import PageHeader from "@/components/utils/PageHeader";
+import { formatPrice, getErrorMessage } from "@/lib/format";
+import { cn } from "@/lib/utils";
+
+type Payment = "card" | "cash";
+
+const Step = ({ n, title, children }: { n: number; title: string; children: React.ReactNode }) => (
+  <section className="border-b pb-10">
+    <h2 className="flex items-center gap-3 text-lg font-semibold">
+      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-xs text-primary-foreground">{n}</span>
+      {title}
+    </h2>
+    <div className="mt-6">{children}</div>
+  </section>
+);
 
 const OrderPage = () => {
   const { toast } = useToast();
-  const [clearCart] = useClearCartMutation();
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
+  const { data: addresses, isLoading: loadingAddresses } = useGetAddressListQuery();
+  const { data: cartRes, isLoading: loadingCart } = useGetCartQuery();
+  const [createCashOrder, { isLoading: placingCash }] = useCreateCashOrderMutation();
+  const [createCardOrder, { isLoading: placingCard }] = useCreateCardOrderMutation();
+  const [createAddress, { isLoading: savingAddress }] = useCreateAddressMutation();
 
-  const [paymentMethod, setPaymentMethod] = useState("CARD");
-  const [selectedAddress, setSelectedAddress] = useState("");
-  const [shippingCost, setShippingCost] = useState(7);
-  const [totalPrice, setTotalPrice] = useState(0);
-  const [error, setError] = useState<string | null>(null);
+  const [payment, setPayment] = useState<Payment>("card");
+  const [addressId, setAddressId] = useState("");
+  const [adding, setAdding] = useState(false);
 
-  const {
-    data: addressData,
-    isLoading: addressLoading,
-    isError: addressError,
-  } = useGetAddressListQuery();
-
-  const {
-    data: cartData,
-    isLoading: cartLoading,
-    isError: cartError,
-  } = useGetCartQuery();
-
-  const [createCashOrder] = useCreateCashOrderMutation();
-  const [createCardOrder] = useCreateCardOrderMutation();
+  const cart = cartRes?.data;
+  const list = addresses?.data ?? [];
 
   useEffect(() => {
-    if (paymentMethod === "CASH") {
-      setShippingCost(10);
-    } else {
-      setShippingCost(7);
+    const saved = addresses?.data ?? [];
+    if (!addressId && saved.length) setAddressId(saved[0]._id);
+    if (!loadingAddresses && saved.length === 0) setAdding(true);
+  }, [addresses, addressId, loadingAddresses]);
+
+  const saveAddress = async (draft: AddressDraft) => {
+    try {
+      const res = await createAddress(draft).unwrap();
+      const created = res.data[res.data.length - 1];
+      if (created) setAddressId(created._id);
+      setAdding(false);
+    } catch (err) {
+      toast({ title: getErrorMessage(err, "Couldn't save the address"), variant: "destructive" });
     }
-  }, [paymentMethod]);
+  };
 
-  useEffect(() => {
-    if (cartData && cartData.data) {
-      const discountedTotal = cartData.data.totalAfterDiscount ?? 0;
-      const total =
-        discountedTotal > 0
-          ? discountedTotal + shippingCost
-          : (cartData.data.totalCartPrice ?? 0) + shippingCost;
-      setTotalPrice(total);
-    }
-  }, [cartData, shippingCost]);
-
-  if (addressLoading || cartLoading) {
-    return <OrderPageSkeleton />;
-  }
-
-  if (addressError || cartError) {
-    setError("Error loading data. Please try again later.");
-    return <p>{error}</p>;
-  }
-
-  const handleComplete = async () => {
-    if (!cartData?.data._id || !selectedAddress) {
-      toast({
-        title: "Cart ID or address is missing.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    const address = addressData?.data.find(
-      (address) => address._id === selectedAddress
-    );
-    if (!address) {
-      toast({
-        title: "Selected address not found.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    const payload: CreateOrderPayload = {
-      productId: cartData.data._id,
-      body: {
-        alias: address.alias,
-        details: address.details,
-        phone: address.phone,
-        city: address.city,
-      },
-    };
+  const placeOrder = async () => {
+    const address = list.find((a) => a._id === addressId);
+    if (!cart?._id || !cart.products.length) return toast({ title: "Your bag is empty", variant: "warning" });
+    if (!address) return toast({ title: "Choose a delivery address", variant: "warning" });
+    const shippingAddress = { details: address.details, phone: address.phone, city: address.city, postalCode: address.postalCode };
 
     try {
-      if (paymentMethod === "CASH") {
-        await createCashOrder({
-          id: cartData.data._id,
-          body: payload,
-        }).unwrap();
-        toast({
-          title: "Cash order created successfully",
-          variant: "success",
-        });
-        setTimeout(() => {
-          clearCart().unwrap();
-          navigate("/profile/order-history");
-        }, 2000);
+      if (payment === "cash") {
+        const res = await createCashOrder({ id: cart._id, body: { shippingAddress } }).unwrap();
+        dispatch(cartApiSlice.util.invalidateTags([{ type: "CartApi", id: "LIST" }]));
+        navigate(`/profile/order-history?placed=${res.data?._id ?? ""}`);
       } else {
-        const result = await createCardOrder({
-          id: cartData.data._id,
-        }).unwrap();
-        window.open(result.session.url);
-        toast({
-          title: "Card order initiated successfully",
-          variant: "success",
-        });
-        setTimeout(() => {
-          clearCart().unwrap();
-        }, 2000);
+        const res = await createCardOrder({ id: cart._id }).unwrap();
+        dispatch(cartApiSlice.util.invalidateTags([{ type: "CartApi", id: "LIST" }]));
+        if (res.session.url.startsWith("/")) navigate(res.session.url);
+        else window.location.assign(res.session.url);
       }
-    } catch (error) {
-      toast({
-        title: "Error completing the purchase",
-        variant: "destructive",
-      });
-      console.error("Error completing the purchase", error);
+    } catch (err) {
+      toast({ title: getErrorMessage(err, "We couldn't place your order"), variant: "destructive" });
     }
   };
 
-  const handleCancel = () => {
-    navigate(-1);
-  };
+  if (loadingCart || loadingAddresses) {
+    return (
+      <div className="container grid gap-10 py-12 lg:grid-cols-[1fr_380px]">
+        <div className="space-y-6">
+          <Skeleton className="h-40 w-full" />
+          <Skeleton className="h-40 w-full" />
+        </div>
+        <Skeleton className="h-80 w-full" />
+      </div>
+    );
+  }
+
+  if (!cart || cart.products.length === 0) {
+    return (
+      <div className="container py-24 text-center">
+        <p className="text-muted-foreground">There's nothing to check out yet.</p>
+        <Button asChild className="mt-6">
+          <Link to="/products">Browse products</Link>
+        </Button>
+      </div>
+    );
+  }
+
+  const placing = placingCash || placingCard;
+  const total = cart.totalAfterDiscount && cart.totalAfterDiscount < cart.totalCartPrice ? cart.totalAfterDiscount : cart.totalCartPrice;
 
   return (
-    <div className="container mx-auto p-4 min-h-[calc(100vh-(189px))]">
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-2xl font-bold">
-            Order Confirmation
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <div>
-            <h3 className="text-lg font-semibold mb-2">Payment Method</h3>
-            <RadioGroup value={paymentMethod} onValueChange={setPaymentMethod}>
-              <div className="flex items-center space-x-2">
-                <RadioGroupItem value="CARD" id="card" />
-                <Label htmlFor="card" className="flex items-center">
-                  <CreditCard className="mr-2 h-4 w-4" />
-                  Card
-                </Label>
-              </div>
-              <div className="flex items-center space-x-2">
-                <RadioGroupItem value="CASH" id="cash" />
-                <Label htmlFor="cash" className="flex items-center">
-                  <Truck className="mr-2 h-4 w-4" />
-                  Cash on Delivery
-                </Label>
-              </div>
-            </RadioGroup>
-          </div>
-
-          <div>
-            <h3 className="text-lg font-semibold mb-2">Delivery Address</h3>
-            <Select value={selectedAddress} onValueChange={setSelectedAddress}>
-              <SelectTrigger>
-                <SelectValue placeholder="Select a delivery address" />
-              </SelectTrigger>
-              <SelectContent>
-                {addressData?.data?.map((address) => (
-                  <SelectItem key={address._id} value={address._id}>
-                    {`${address.city}, ${address.alias}, ${address.details}`}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-
-          <div>
-            <h3 className="text-lg font-semibold mb-2">Products</h3>
-            <div className="bg-muted/10 p-4 rounded-md">
-              {cartData?.data?.products.length ? (
-                cartData.data.products.map((product) => (
-                  <p key={product._id} className="text-md font-medium">
-                    {product.product.title}
+    <>
+      <PageHeader title="Checkout" crumbs={[{ label: "Bag", to: "/cart" }, { label: "Checkout" }]} />
+      <div className="container grid items-start gap-10 lg:grid-cols-[1fr_380px] lg:gap-14">
+        <div className="space-y-10">
+          <Step n={1} title="Delivery address">
+            <div className="grid gap-3 sm:grid-cols-2">
+              {list.map((a) => (
+                <button
+                  key={a._id}
+                  onClick={() => setAddressId(a._id)}
+                  className={cn(
+                    "rounded-lg border p-4 text-left transition-colors",
+                    addressId === a._id ? "border-foreground ring-1 ring-foreground" : "hover:border-foreground/40"
+                  )}
+                >
+                  <p className="flex items-center gap-2 text-sm font-semibold">
+                    <MapPin className="h-4 w-4" /> {a.alias}
                   </p>
-                ))
-              ) : (
-                <p>No products found.</p>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    {a.details}, {a.city} {a.postalCode}
+                  </p>
+                  <p className="mt-1 text-sm text-muted-foreground">{a.phone}</p>
+                </button>
+              ))}
+              {!adding && (
+                <button
+                  onClick={() => setAdding(true)}
+                  className="flex min-h-[110px] items-center justify-center gap-2 rounded-lg border border-dashed text-sm font-medium text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground"
+                >
+                  <Plus className="h-4 w-4" /> Add a new address
+                </button>
               )}
             </div>
-          </div>
 
-          <div>
-            <h3 className="text-lg font-semibold mb-2">Order Summary</h3>
-            <div className=" p-4 rounded-md">
-              {cartData?.data ? (
-                <>
-                  <p>
-                    Subtotal:{" "}
-                    {cartData.data.totalCartPrice !== undefined ? (
-                      <span
-                        className={`${
-                          cartData.data.totalAfterDiscount !== undefined &&
-                          cartData.data.totalAfterDiscount > 0
-                            ? "line-through text-slate-600/70 dark:text-white/15"
-                            : ""
-                        }`}
-                      >
-                        ${cartData.data.totalCartPrice.toFixed(2)}
-                      </span>
-                    ) : (
-                      "Not available"
-                    )}
-                  </p>
-                  {cartData.data.totalAfterDiscount !== undefined &&
-                  cartData.data.totalAfterDiscount > 0 ? (
-                    <p>
-                      Discounted Subtotal: $
-                      {cartData.data.totalAfterDiscount.toFixed(2)}
-                    </p>
-                  ) : null}
-                  <p>Shipping: ${shippingCost}</p>
-                  <p className="font-semibold">
-                    Total: ${totalPrice.toFixed(2)}
-                  </p>
-                </>
-              ) : (
-                <p>Loading...</p>
-              )}
+            {adding && (
+              <div className="mt-4 rounded-lg border bg-card p-5">
+                <AddressForm busy={savingAddress} onSubmit={saveAddress} onCancel={list.length > 0 ? () => setAdding(false) : undefined} />
+              </div>
+            )}
+          </Step>
+
+          <Step n={2} title="Payment">
+            <div className="grid gap-3 sm:grid-cols-2">
+              {(
+                [
+                  { id: "card", icon: CreditCard, title: "Card", text: isDemo ? "Simulated in the demo, no card needed" : "Secure payment with Stripe" },
+                  { id: "cash", icon: Banknote, title: "Cash on delivery", text: "Pay the courier when it arrives" },
+                ] as const
+              ).map((m) => (
+                <button
+                  key={m.id}
+                  onClick={() => setPayment(m.id)}
+                  className={cn(
+                    "flex gap-3 rounded-lg border p-4 text-left transition-colors",
+                    payment === m.id ? "border-foreground ring-1 ring-foreground" : "hover:border-foreground/40"
+                  )}
+                >
+                  <m.icon className="mt-0.5 h-5 w-5 shrink-0" strokeWidth={1.75} />
+                  <span>
+                    <span className="block text-sm font-semibold">{m.title}</span>
+                    <span className="mt-1 block text-sm text-muted-foreground">{m.text}</span>
+                  </span>
+                </button>
+              ))}
             </div>
-          </div>
+          </Step>
+        </div>
 
-          {error && <p className="text-red-500">{error}</p>}
-        </CardContent>
-        <CardFooter className="flex justify-between">
-          <Button variant="outline" onClick={handleCancel}>
-            Cancel
-          </Button>
-          <Button onClick={handleComplete}>Complete Purchase</Button>
-        </CardFooter>
-      </Card>
-    </div>
+        <div className="lg:sticky lg:top-24">
+          <OrderSummary cart={cart}>
+            <ul className="mt-6 space-y-3 border-t pt-5">
+              {cart.products.map((line) => (
+                <li key={line._id} className="flex items-center gap-3 text-sm">
+                  <div className="relative h-12 w-12 shrink-0 rounded bg-secondary/70 p-1">
+                    <img src={line.product?.imageCover} alt="" className="h-full w-full object-contain mix-blend-multiply dark:mix-blend-normal" />
+                    <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
+                      {line.count}
+                    </span>
+                  </div>
+                  <span className="line-clamp-1 flex-1">{line.product?.title}</span>
+                  <span className="price">{formatPrice((line.priceAfterDiscount || line.price) * line.count)}</span>
+                </li>
+              ))}
+            </ul>
+            <Button size="lg" className="mt-6 w-full" onClick={placeOrder} disabled={placing || !addressId}>
+              {placing ? "Placing order…" : `Place order · ${formatPrice(total)}`}
+            </Button>
+          </OrderSummary>
+        </div>
+      </div>
+    </>
   );
 };
 

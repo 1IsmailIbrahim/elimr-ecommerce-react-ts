@@ -1,158 +1,80 @@
 import { Link } from "react-router-dom";
-import { Button } from "../ui/button";
-import { Heart, StarIcon, Trash } from "lucide-react";
+import { Heart, Star } from "lucide-react";
 import { IProduct } from "@/interfaces";
-import {
-  useAddToWishlistMutation,
-  useGetWishlistQuery,
-  useRemoveFromWishlistMutation,
-} from "@/app/services/wishlistSlice";
-import { useToast } from "../ui/use-toast";
+import { cn } from "@/lib/utils";
+import { discountPercent, effectivePrice, formatPrice } from "@/lib/format";
+import { useAddToCart, useWishlist } from "@/hook/useShopActions";
 
 interface ProductCardProps extends IProduct {
   isWishlist?: boolean;
 }
-const ProductCard = ({
-  _id,
-  title,
-  price,
-  ratingsAverage,
-  imageCover,
-  priceAfterDiscount,
-  isWishlist,
-}: ProductCardProps) => {
-  const { toast } = useToast();
 
-  const [addToWishlist, { isLoading }] = useAddToWishlistMutation();
-  const [deleteFromWishlist, { isLoading: isDeleting }] =
-    useRemoveFromWishlistMutation();
-  const { data: wishlist, isFetching } = useGetWishlistQuery();
-
-  const handleAddToWishlist = async () => {
-    if (isFetching) return;
-
-    const productExists = wishlist?.data?.some((item) => item._id === _id);
-
-    if (productExists) {
-      toast({
-        title: "Product is already in your wishlist",
-        variant: "warning",
-      });
-    } else {
-      try {
-        const response = await addToWishlist({ productId: _id }).unwrap();
-
-        toast({
-          title: response.message || "Product added to wishlist",
-          variant: "success",
-        });
-      } catch (error) {
-        toast({
-          title: "Failed to add product to wishlist",
-          variant: "destructive",
-        });
-      }
-    }
-  };
-
-  const handleRemoveFromWishlist = async () => {
-    if (isFetching) return;
-
-    try {
-      const response = await deleteFromWishlist({ productId: _id }).unwrap();
-      toast({
-        title: response.message || "Product removed from wishlist",
-        variant: "success",
-      });
-    } catch (error) {
-      toast({
-        title: "Failed to remove product from wishlist",
-        variant: "destructive",
-      });
-    }
-  };
-
-  const truncatedTitle =
-    title.length > 18 ? title.substring(0, 18) + ".." : title;
+const ProductCard = ({ _id, title, price, priceAfterDiscount, ratingsAverage, ratingsQuantity, imageCover, availableColors, quantity }: ProductCardProps) => {
+  const wishlist = useWishlist(_id);
+  const cart = useAddToCart();
+  const off = discountPercent({ price, priceAfterDiscount });
+  const soldOut = quantity === 0;
 
   return (
-    <div className="bg-card dark:border rounded-lg overflow-hidden shadow-lg group h-96 md:h-80">
-      <Link to={`/product/${_id}`} className="block h-full">
-        <div className="relative pt-2 h-2/3">
+    <article className="group relative flex flex-col">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-secondary/70">
+        <Link to={`/product/${_id}`} aria-label={title} className="absolute inset-0">
           <img
             src={imageCover}
             alt={title}
-            className="w-full h-full object-contain"
+            loading="lazy"
+            className="h-full w-full object-contain p-6 mix-blend-multiply sm:p-8 transition-transform duration-500 ease-out group-hover:scale-[1.04] dark:mix-blend-normal"
           />
-          {!isWishlist ? (
-            <div className="absolute top-4 right-4">
-              <Button
-                variant="ghost"
-                size="icon"
-                className="bg-background/50 hover:bg-background"
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleAddToWishlist();
-                }}
-                disabled={isLoading || isFetching}
-              >
-                <Heart
-                  className={`w-5 h-5 ${
-                    isLoading || isFetching ? "animate-pulse" : "fill-primary"
-                  }`}
-                />
-                <span className="sr-only">Add to favorites</span>
-              </Button>
-            </div>
-          ) : (
-            <div className="absolute top-4 right-4">
-              <Button
-                variant="ghost"
-                size="icon"
-                className="bg-background/50 hover:bg-background"
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleRemoveFromWishlist();
-                }}
-                disabled={isDeleting || isFetching}
-              >
-                <Trash
-                  className={`w-5 h-5 ${
-                    isDeleting || isFetching ? "animate-pulse" : "fill-primary"
-                  }`}
-                />
-                <span className="sr-only">Delete item</span>
-              </Button>
-            </div>
-          )}
+        </Link>
+
+        <div className="pointer-events-none absolute left-3 top-3 flex gap-1.5">
+          {off > 0 && <span className="rounded-sm bg-brand px-1.5 py-0.5 text-[11px] font-bold text-brand-foreground">-{off}%</span>}
+          {soldOut && <span className="rounded-sm bg-foreground px-1.5 py-0.5 text-[11px] font-bold text-background">Sold out</span>}
         </div>
-        <div className="p-4 h-1/3 flex flex-col justify-between">
-          <h3 className="text-md lg:text-lg font-semibold">{truncatedTitle}</h3>
-          <div className="flex items-center justify-between mt-2">
-            <div className="flex items-center gap-1">
-              <StarIcon className="w-5 h-5 fill-primary" />
-              <span className="text-sm text-muted-foreground">
-                {ratingsAverage}
-              </span>
-            </div>
-            <div className="flex flex-col items-end">
-              {!priceAfterDiscount ? (
-                <span className="text-lg font-semibold">${price}</span>
-              ) : (
-                <>
-                  <span className="text-sm text-muted-foreground line-through">
-                    ${price}
-                  </span>
-                  <span className="text-lg font-semibold">
-                    ${priceAfterDiscount}
-                  </span>
-                </>
-              )}
-            </div>
+
+        {wishlist.visible && (
+          <button
+            onClick={wishlist.toggle}
+            disabled={wishlist.busy}
+            aria-label={wishlist.saved ? "Remove from wishlist" : "Save to wishlist"}
+            aria-pressed={wishlist.saved}
+            className={cn(
+              "absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-background/90 shadow-sm transition-all hover:scale-105 disabled:opacity-60",
+              !wishlist.saved && "md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
+            )}
+          >
+            <Heart className={cn("h-4 w-4", wishlist.saved && "fill-brand text-brand")} />
+          </button>
+        )}
+
+        {cart.visible && !soldOut && (
+          <button
+            onClick={() => cart.add(_id, availableColors?.[0])}
+            disabled={cart.isLoading}
+            className="absolute inset-x-3 bottom-3 hidden h-10 translate-y-2 items-center justify-center rounded-md bg-primary text-sm font-semibold text-primary-foreground opacity-0 transition-all duration-200 hover:bg-primary/90 focus-visible:translate-y-0 focus-visible:opacity-100 group-hover:translate-y-0 group-hover:opacity-100 disabled:opacity-60 md:flex"
+          >
+            {cart.isLoading ? "Adding…" : "Add to bag"}
+          </button>
+        )}
+      </div>
+
+      <div className="mt-4 flex flex-1 flex-col gap-1.5">
+        <Link to={`/product/${_id}`} className="line-clamp-2 text-[15px] font-medium leading-snug hover:underline hover:underline-offset-4">
+          {title}
+        </Link>
+        {ratingsQuantity > 0 && (
+          <div className="flex items-center gap-1 text-xs text-muted-foreground">
+            <Star className="h-3.5 w-3.5 fill-foreground text-foreground" />
+            <span className="font-medium text-foreground">{ratingsAverage?.toFixed(1)}</span>
+            <span>({ratingsQuantity})</span>
           </div>
+        )}
+        <div className="price mt-auto flex items-baseline gap-2 pt-1">
+          <span className={cn("text-[15px] font-semibold", off > 0 && "text-brand")}>{formatPrice(effectivePrice({ price, priceAfterDiscount }))}</span>
+          {off > 0 && <span className="text-sm text-muted-foreground line-through">{formatPrice(price)}</span>}
         </div>
-      </Link>
-    </div>
+      </div>
+    </article>
   );
 };
 

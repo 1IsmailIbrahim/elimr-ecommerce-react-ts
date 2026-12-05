@@ -1,49 +1,66 @@
+import { useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { CheckCircle2, Package } from "lucide-react";
 import { useGetAllOrdersQuery } from "@/app/services/orederSlice";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import OrderCard from "@/components/User/OrderCard";
+import { CustomPagination } from "@/components/utils/CustomPagination";
+import EmptyState from "@/components/utils/EmptyState";
 
 const OrderHistory = () => {
-  const { data, isLoading, isError } = useGetAllOrdersQuery({
-    limit: 10,
-    page: 1,
-  });
+  const [page, setPage] = useState(1);
+  const [params] = useSearchParams();
+  const placed = params.get("placed");
+  const { data, isLoading, isError } = useGetAllOrdersQuery({ limit: 8, page });
+  const orders = data?.data ?? [];
 
-  if (isLoading) {
-    return (
-      <div className="flex justify-center items-center h-screen">
-        <div className="text-lg font-semibold dark:text-white">
-          Loading order history...
-        </div>
-      </div>
-    );
-  }
-
-  if (isError) {
-    return (
-      <div className="flex justify-center items-center h-screen">
-        <div className="text-lg font-semibold text-red-500 dark:text-red-400">
-          Error fetching order history.
-        </div>
-      </div>
-    );
-  }
-
-  const orders = data?.data || [];
-  console.log(orders);
   return (
-    <div>
-      <div className="mx-auto">
-        {orders.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {orders.map((order) => (
-              <OrderCard key={order._id} order={order} />
-            ))}
+    <div className="space-y-6">
+      {placed && (
+        <div className="flex items-start gap-3 rounded-lg border border-success/30 bg-success/10 p-4">
+          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-success" />
+          <div>
+            <p className="text-sm font-semibold">Thank you, your order is confirmed.</p>
+            <p className="mt-0.5 text-sm text-muted-foreground">We'll let you know as soon as it ships.</p>
           </div>
-        ) : (
-          <div className="text-center text-gray-500 dark:text-gray-400">
-            No order history available.
-          </div>
-        )}
+        </div>
+      )}
+
+      <div>
+        <h2 className="text-base font-semibold">Orders</h2>
+        <p className="mt-0.5 text-sm text-muted-foreground">Track and review everything you've bought.</p>
       </div>
+
+      {isLoading ? (
+        <div className="space-y-3">
+          {Array.from({ length: 3 }, (_, i) => (
+            <Skeleton key={i} className="h-20 w-full" />
+          ))}
+        </div>
+      ) : isError ? (
+        <p className="text-sm text-muted-foreground">We couldn't load your orders. Please refresh.</p>
+      ) : orders.length === 0 ? (
+        <EmptyState
+          icon={Package}
+          title="No orders yet"
+          text="When you place an order, it will appear here."
+          action={
+            <Button asChild>
+              <Link to="/products">Start shopping</Link>
+            </Button>
+          }
+        />
+      ) : (
+        <>
+          <ul className="space-y-3">
+            {orders.map((o) => (
+              <OrderCard key={o._id} order={o} highlight={o._id === placed} />
+            ))}
+          </ul>
+          <CustomPagination currentPage={page} totalPages={data?.paginationResult.numberOfPages ?? 1} onPageChange={setPage} />
+        </>
+      )}
     </div>
   );
 };

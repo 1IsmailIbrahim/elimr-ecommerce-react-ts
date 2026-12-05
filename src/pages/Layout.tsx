@@ -1,16 +1,17 @@
-import { Outlet } from "react-router-dom";
-import Navbar from "../components/utils/Navbar";
+import { Outlet, ScrollRestoration } from "react-router-dom";
+import Navbar from "@/components/utils/Navbar";
 import Footer from "@/components/utils/Footer";
 
 const RootLayout = () => {
   return (
-    <main>
+    <div className="flex min-h-dvh flex-col">
       <Navbar />
-      <div>
+      <main className="flex-1">
         <Outlet />
-      </div>
+      </main>
       <Footer />
-    </main>
+      <ScrollRestoration />
+    </div>
   );
 };
 

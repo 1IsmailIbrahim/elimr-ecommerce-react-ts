@@ -1,272 +1,142 @@
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { FormEvent, useEffect, useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
+import { useChangeMyPasswordMutation, useGetUserQuery, useUpdateUserMutation } from "@/app/features/userSlice";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
-import {
-  useGetUserQuery,
-  useUpdateUserMutation,
-  useChangeMyPasswordMutation,
-} from "@/app/features/userSlice";
-import { useState, useEffect } from "react";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/components/ui/use-toast";
-import { EyeIcon, EyeOffIcon } from "lucide-react";
-import { useNavigate } from "react-router-dom";
-
-interface UserProfileData {
-  name: string;
-  email: string;
-  phone: string;
-}
+import Section from "@/components/User/Section";
+import { getErrorMessage } from "@/lib/format";
+import { SessionUser, setSession, updateSessionUser } from "@/lib/session";
 
 const PersonalInformation = () => {
   const { toast } = useToast();
-  const { data: user, isLoading, error } = useGetUserQuery();
-  const [updateUser] = useUpdateUserMutation();
-  const [changeMyPassword] = useChangeMyPasswordMutation();
-  const [isEditing, setIsEditing] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
-  const togglePasswordVisibility = () => setShowPassword(!showPassword);
+  const { data, isLoading } = useGetUserQuery();
+  const [updateUser, { isLoading: saving }] = useUpdateUserMutation();
+  const [changePassword, { isLoading: changing }] = useChangeMyPasswordMutation();
+  const user = data?.data;
 
-  const [name, setName] = useState<string>(user?.data.name || "");
-  const [email, setEmail] = useState<string>(user?.data.email || "");
-  const [phone, setPhone] = useState<string>(user?.data.phone || "");
-
-  const [currentPassword, setCurrentPassword] = useState<string>("");
-  const [newPassword, setNewPassword] = useState<string>("");
-  const [passwordConfirm, setPasswordConfirm] = useState<string>("");
-  const navigate = useNavigate();
+  const [form, setForm] = useState({ name: "", email: "", phone: "" });
+  const [pw, setPw] = useState({ currentPassword: "", password: "", passwordConfirm: "" });
+  const [showPw, setShowPw] = useState(false);
 
   useEffect(() => {
-    if (user) {
-      setName(user.data.name || "");
-      setEmail(user.data.email || "");
-      setPhone(user.data.phone || "");
-    }
+    if (user) setForm({ name: user.name ?? "", email: user.email ?? "", phone: user.phone ?? "" });
   }, [user]);
 
-  if (isLoading) return <div>Loading...</div>;
-  if (error || !user) return <div>Error loading user data.</div>;
+  const dirty = !!user && (form.name !== user.name || form.email !== user.email || form.phone !== (user.phone ?? ""));
 
-  const handleSave = async () => {
-    const updatedUser: Partial<UserProfileData> = {};
-
-    if (name !== user.data.name) updatedUser.name = name;
-    if (email !== user.data.email) updatedUser.email = email;
-    if (phone !== user.data.phone) updatedUser.phone = phone;
-
+  const saveProfile = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!user) return;
+    const patch: Partial<typeof form> = {};
+    (Object.keys(form) as (keyof typeof form)[]).forEach((k) => {
+      if (form[k] !== (user[k] ?? "")) patch[k] = form[k];
+    });
     try {
-      await updateUser(updatedUser).unwrap();
-      toast({
-        title: "User information updated successfully.",
-        variant: "success",
-      });
-      setIsEditing(false);
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    } catch (err: any) {
-      if (err?.data?.errors) {
-        toast({
-          title: err.data.errors[0]?.msg || "Failed to update user",
-          variant: "destructive",
-        });
-      } else {
-        console.error("Failed to update user", err);
-        toast({
-          title: "Failed to update user.",
-          variant: "destructive",
-        });
-      }
+      await updateUser(patch).unwrap();
+      updateSessionUser(patch);
+      toast({ title: "Profile updated", variant: "success" });
+    } catch (err) {
+      toast({ title: getErrorMessage(err, "Couldn't update your profile"), variant: "destructive" });
     }
   };
 
-  const handleCancel = () => {
-    setName(user?.data.name || "");
-    setEmail(user?.data.email || "");
-    setPhone(user?.data.phone || "");
-    setIsEditing(false);
-  };
-
-  const handlePasswordSave = async () => {
-    if (newPassword !== passwordConfirm) {
-      toast({
-        title: "Passwords do not match.",
-        variant: "destructive",
-      });
-      return;
-    }
+  const savePassword = async (e: FormEvent) => {
+    e.preventDefault();
+    if (pw.password.length < 6) return toast({ title: "Use at least 6 characters", variant: "warning" });
+    if (pw.password !== pw.passwordConfirm) return toast({ title: "The new passwords don't match", variant: "warning" });
     try {
-      await changeMyPassword({
-        currentPassword,
-        password: newPassword,
-        passwordConfirm,
-      }).unwrap();
-      toast({
-        title: "Password updated successfully.",
-        variant: "success",
-      });
-      setCurrentPassword("");
-      setNewPassword("");
-      setPasswordConfirm("");
-      setTimeout(() => {
-        localStorage.removeItem("user");
-        localStorage.removeItem("token");
-        navigate("/login");
-      }, 2000);
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    } catch (err: any) {
-      if (err?.data?.errors) {
-        toast({
-          title: err.data.errors[0]?.msg || "Failed to update password",
-          variant: "destructive",
-        });
-      } else {
-        console.error("Failed to update password", err);
-        toast({
-          title: "Failed to update password.",
-          variant: "destructive",
-        });
-      }
+      const res = (await changePassword(pw).unwrap()) as unknown as { token?: string; data?: SessionUser } | undefined;
+      if (res?.token && res.data) setSession(res.token, res.data);
+      setPw({ currentPassword: "", password: "", passwordConfirm: "" });
+      toast({ title: "Password changed", variant: "success" });
+    } catch (err) {
+      toast({ title: getErrorMessage(err, "Couldn't change your password"), variant: "destructive" });
     }
   };
+
+  if (isLoading) {
+    return (
+      <div className="space-y-6">
+        <Skeleton className="h-72 w-full" />
+        <Skeleton className="h-64 w-full" />
+      </div>
+    );
+  }
+
+  const PwToggle = (
+    <button
+      type="button"
+      onClick={() => setShowPw((s) => !s)}
+      className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-muted-foreground hover:text-foreground"
+      aria-label={showPw ? "Hide passwords" : "Show passwords"}
+    >
+      {showPw ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+    </button>
+  );
 
   return (
-    <div className="space-y-2">
-      <Card>
-        <CardHeader>
-          <CardTitle>Personal Information</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid gap-4">
-            <div className="grid gap-2">
-              <Label htmlFor="name">Name</Label>
-              <Input
-                id="name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                readOnly={!isEditing}
-              />
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="email">Email</Label>
-              <Input
-                id="email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                readOnly={!isEditing}
-              />
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="phone">Phone</Label>
-              <Input
-                id="phone"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                readOnly={!isEditing}
-              />
-            </div>
+    <div className="space-y-6">
+      <Section title="Personal details" description="This is how we'll reach you about your orders.">
+        <form onSubmit={saveProfile} className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-1.5 sm:col-span-2">
+            <Label htmlFor="name">Full name</Label>
+            <Input id="name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
           </div>
-        </CardContent>
-        <CardFooter>
-          {isEditing ? (
-            <>
-              <Button onClick={handleSave} className="ml-auto">
-                Save Changes
-              </Button>
-              <Button onClick={handleCancel} className="ml-4" variant="outline">
-                Cancel
-              </Button>
-            </>
-          ) : (
-            <Button onClick={() => setIsEditing(true)} className="ml-auto">
-              Edit
+          <div className="grid gap-1.5">
+            <Label htmlFor="email">Email</Label>
+            <Input id="email" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+          </div>
+          <div className="grid gap-1.5">
+            <Label htmlFor="phone">Phone</Label>
+            <Input id="phone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="01012345678" />
+          </div>
+          <div className="flex gap-2 sm:col-span-2">
+            <Button type="submit" disabled={!dirty || saving}>
+              {saving ? "Saving…" : "Save changes"}
             </Button>
-          )}
-        </CardFooter>
-      </Card>
-      <Card>
-        <CardHeader>
-          <CardTitle>Update Password Information</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-2">
-          <div className="grid gap-2">
-            <Label htmlFor="old-password">Old Password</Label>
-            <div className="mt-1 relative">
+            {dirty && (
+              <Button type="button" variant="ghost" onClick={() => user && setForm({ name: user.name, email: user.email, phone: user.phone ?? "" })}>
+                Discard
+              </Button>
+            )}
+          </div>
+        </form>
+      </Section>
+
+      <Section title="Password" description="Use at least 6 characters.">
+        <form onSubmit={savePassword} className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-1.5 sm:col-span-2 sm:max-w-[calc(50%-10px)]">
+            <Label htmlFor="current">Current password</Label>
+            <div className="relative">
               <Input
-                id="old-password"
-                type={showPassword ? "text" : "password"}
-                value={currentPassword}
-                onChange={(e) => setCurrentPassword(e.target.value)}
+                id="current"
+                type={showPw ? "text" : "password"}
+                autoComplete="current-password"
+                value={pw.currentPassword}
+                onChange={(e) => setPw({ ...pw, currentPassword: e.target.value })}
+                className="pr-10"
               />
-              <button
-                type="button"
-                onClick={togglePasswordVisibility}
-                className="absolute inset-y-0 right-0 flex items-center pr-3 focus:outline-none"
-              >
-                {showPassword ? (
-                  <EyeOffIcon className="h-5 w-5 text-muted-foreground" />
-                ) : (
-                  <EyeIcon className="h-5 w-5 text-muted-foreground" />
-                )}
-              </button>
+              {PwToggle}
             </div>
           </div>
-          <div className="grid gap-2">
-            <Label htmlFor="new-password">New Password</Label>
-            <div className="mt-1 relative">
-              <Input
-                id="new-password"
-                type={showPassword ? "text" : "password"}
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
-              />
-              <button
-                type="button"
-                onClick={togglePasswordVisibility}
-                className="absolute inset-y-0 right-0 flex items-center pr-3 focus:outline-none"
-              >
-                {showPassword ? (
-                  <EyeOffIcon className="h-5 w-5 text-muted-foreground" />
-                ) : (
-                  <EyeIcon className="h-5 w-5 text-muted-foreground" />
-                )}
-              </button>
-            </div>
+          <div className="grid gap-1.5">
+            <Label htmlFor="new">New password</Label>
+            <Input id="new" type={showPw ? "text" : "password"} autoComplete="new-password" value={pw.password} onChange={(e) => setPw({ ...pw, password: e.target.value })} />
           </div>
-          <div className="grid gap-2">
-            <Label htmlFor="confirm-password">Confirm New Password</Label>
-            <div className="mt-1 relative">
-              <Input
-                id="confirm-password"
-                type={showPassword ? "text" : "password"}
-                value={passwordConfirm}
-                onChange={(e) => setPasswordConfirm(e.target.value)}
-              />
-              <button
-                type="button"
-                onClick={togglePasswordVisibility}
-                className="absolute inset-y-0 right-0 flex items-center pr-3 focus:outline-none"
-              >
-                {showPassword ? (
-                  <EyeOffIcon className="h-5 w-5 text-muted-foreground" />
-                ) : (
-                  <EyeIcon className="h-5 w-5 text-muted-foreground" />
-                )}
-              </button>
-            </div>
+          <div className="grid gap-1.5">
+            <Label htmlFor="confirm">Confirm new password</Label>
+            <Input id="confirm" type={showPw ? "text" : "password"} autoComplete="new-password" value={pw.passwordConfirm} onChange={(e) => setPw({ ...pw, passwordConfirm: e.target.value })} />
           </div>
-        </CardContent>
-        <CardFooter>
-          <Button onClick={handlePasswordSave} className="ml-auto">
-            Save Password
-          </Button>
-        </CardFooter>
-      </Card>
+          <div className="sm:col-span-2">
+            <Button type="submit" variant="outline" disabled={changing || !pw.currentPassword || !pw.password}>
+              {changing ? "Updating…" : "Update password"}
+            </Button>
+          </div>
+        </form>
+      </Section>
     </div>
   );
 };

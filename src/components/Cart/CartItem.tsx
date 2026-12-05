@@ -1,115 +1,81 @@
-import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import { Minus, Plus, X } from "lucide-react";
 import { ICartProduct } from "@/interfaces";
-import {
-  useRemoveProductFromCartMutation,
-  useUpdateQuantityMutation,
-} from "@/app/services/cartApiSlice";
-import { Button } from "@/components/ui/button";
-import { Trash } from "lucide-react";
-import { Input } from "../ui/input";
-import { useToast } from "../ui/use-toast";
-import Spinner from "../utils/Spinner";
+import { useRemoveProductFromCartMutation, useUpdateQuantityMutation } from "@/app/services/cartApiSlice";
+import { useToast } from "@/components/ui/use-toast";
+import { formatPrice } from "@/lib/format";
 
-interface CartItemProps {
-  product: ICartProduct;
-}
-
-const CartItem: React.FC<CartItemProps> = ({ product }) => {
-  const [quantity, setQuantity] = useState<number>(product.count || 1);
-
-  const [removeProductFromCart] = useRemoveProductFromCartMutation();
-  const [updateQuantity, { isLoading }] = useUpdateQuantityMutation();
+const CartItem = ({ product: line }: { product: ICartProduct }) => {
   const { toast } = useToast();
+  const [remove, { isLoading: removing }] = useRemoveProductFromCartMutation();
+  const [updateQuantity] = useUpdateQuantityMutation();
+  const unit = line.priceAfterDiscount || line.price;
+  const p = line.product;
 
-  const handleQuantityChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const newQuantity = parseInt(e.target.value);
-    setQuantity(newQuantity);
-  };
-  const handeleUpdateCart = async () => {
-    const result = await updateQuantity({
-      id: product._id,
-      body: { count: quantity },
-    });
-    if (result.error) {
-      toast({
-        title: "there a problem",
-        variant: "destructive",
-      });
-    } else {
-      toast({
-        title: "Quantity updated",
-        variant: "success",
-      });
+  const setCount = async (count: number) => {
+    if (count < 1) return;
+    try {
+      await updateQuantity({ id: line._id, body: { count } }).unwrap();
+    } catch {
+      toast({ title: "Couldn't update the quantity", variant: "destructive" });
     }
   };
 
-  const handleRemoveProduct = () => {
-    removeProductFromCart(product._id);
-  };
-
   return (
-    <div className="border rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow duration-200 ease-in-out">
-      <div className="flex items-start gap-6">
-        <img
-          src={product.product.imageCover || "/placeholder.svg"}
-          alt={product.product.title || "Product Image"}
-          width={100}
-          height={100}
-          className="rounded-lg object-contain border"
-        />
-        <div className="flex-1 space-y-2">
-          <div className="flex justify-between items-start">
-            <div>
-              <h3 className="text-lg font-bold ">
-                {product.product.title || "Product Name"}
-              </h3>
-              <p className="text-sm">
-                ${product.priceAfterDiscount.toFixed(2)}
-              </p>
+    <li className={`flex gap-4 py-6 transition-opacity sm:gap-6 ${removing ? "opacity-40" : ""}`}>
+      <Link to={`/product/${p?._id}`} className="h-28 w-24 shrink-0 overflow-hidden rounded-md bg-secondary/70 sm:h-32 sm:w-28">
+        <img src={p?.imageCover} alt={p?.title} className="h-full w-full object-contain p-3 mix-blend-multiply dark:mix-blend-normal" />
+      </Link>
+
+      <div className="flex min-w-0 flex-1 flex-col">
+        <div className="flex items-start justify-between gap-4">
+          <div className="min-w-0">
+            <Link to={`/product/${p?._id}`} className="line-clamp-2 font-medium hover:underline hover:underline-offset-4">
+              {p?.title}
+            </Link>
+            <div className="mt-1.5 flex items-center gap-2 text-sm text-muted-foreground">
+              {line.color && (
+                <>
+                  <span className="mr-1 h-3 w-3 rounded-full border border-black/10" style={{ backgroundColor: line.color }} title="Selected colour" />
+
+                </>
+              )}
+              <span className="price">{formatPrice(unit)} each</span>
             </div>
-            <Button
-              variant="ghost"
-              size={"icon"}
-              className=" hover:text-red-600 p-2 rounded-full"
-              onClick={handleRemoveProduct}
+          </div>
+          <button
+            onClick={() => remove(line._id)}
+            disabled={removing}
+            aria-label={`Remove ${p?.title}`}
+            className="-mr-1 -mt-1 rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <div className="mt-auto flex items-center justify-between pt-4">
+          <div className="flex h-9 items-center rounded-md border">
+            <button
+              onClick={() => setCount(line.count - 1)}
+              disabled={line.count <= 1}
+              aria-label="Decrease quantity"
+              className="flex h-full w-9 items-center justify-center text-muted-foreground hover:text-foreground disabled:opacity-30"
             >
-              <Trash className="w-5 h-5" />
-            </Button>
+              <Minus className="h-3.5 w-3.5" />
+            </button>
+            <span className="price w-8 text-center text-sm font-medium">{line.count}</span>
+            <button
+              onClick={() => setCount(line.count + 1)}
+              aria-label="Increase quantity"
+              className="flex h-full w-9 items-center justify-center text-muted-foreground hover:text-foreground"
+            >
+              <Plus className="h-3.5 w-3.5" />
+            </button>
           </div>
-          <div className="flex items-center flex-wrap gap-4 mt-4">
-            <label htmlFor="quantity" className="text-sm">
-              Quantity:
-            </label>
-            <Input
-              type="number"
-              id="quantity"
-              value={quantity}
-              min={1}
-              className="w-16 text-center border rounded-lg p-2"
-              onChange={handleQuantityChange}
-            />
-            <Button variant="outline" onClick={handeleUpdateCart}>
-              {isLoading ? <Spinner /> : "Apply"}
-            </Button>
-          </div>
-          <div>
-            <div className="flex items-center gap-2 mt-4">
-              <p className="text-sm">Color: </p>
-              <div
-                className={`w-4 h-4 rounded-full shadow-md`}
-                style={{
-                  backgroundColor: product.color,
-                  border:
-                    product.color === "#FFFFFF" || product.color === "#000000"
-                      ? "0.5px solid gray"
-                      : "none",
-                }}
-              />
-            </div>
-          </div>
+          <p className="price font-semibold">{formatPrice(unit * line.count)}</p>
         </div>
       </div>
-    </div>
+    </li>
   );
 };
 

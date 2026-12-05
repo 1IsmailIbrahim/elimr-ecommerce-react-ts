@@ -1,179 +1,164 @@
-import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
+import { FormEvent, useState } from "react";
+import { Link } from "react-router-dom";
 import { Star } from "lucide-react";
-import { IReview } from "@/interfaces";
-import {
-  useGetReviewListQuery,
-  useCreateReviewMutation,
-} from "@/app/services/reviewsApiSlice";
-import { toast } from "@/components/ui/use-toast";
-import CustomerReviewsSkeleton from "../skeleton/CustomerReviewsSkeleton";
+import { useCreateReviewMutation, useGetReviewListQuery } from "@/app/services/reviewsApiSlice";
+import { productsApiSlice } from "@/app/services/productsApiSlice";
+import { useAppDispatch } from "@/app/store";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Textarea } from "@/components/ui/textarea";
+import { useToast } from "@/components/ui/use-toast";
+import { formatDate, getErrorMessage } from "@/lib/format";
+import { initials, useSession } from "@/lib/session";
+import { cn } from "@/lib/utils";
+import Stars from "./StarRating";
 
-interface IProps {
-  id: { id: string };
+interface CustomerReviewsProps {
+  productId: string;
+  average: number;
 }
-interface IUser {
-  role: string;
-}
-const CustomerReviews = ({ id }: IProps) => {
-  const [rating, setRating] = useState<number>(0);
-  const [comment, setComment] = useState<string>("");
-  const [user, setUser] = useState<IUser | null>(null);
 
-  useEffect(() => {
-    const storedUser = localStorage.getItem("user");
-    if (storedUser) {
-      try {
-        const parsedUser: IUser = JSON.parse(storedUser);
-        setUser(parsedUser);
-      } catch (error) {
-        console.error("Failed to parse user data:", error);
-        setUser(null);
-      }
-    }
-  }, []);
+const CustomerReviews = ({ productId, average }: CustomerReviewsProps) => {
+  const { isCustomer, isLoggedIn, user } = useSession();
+  const { toast } = useToast();
+  const dispatch = useAppDispatch();
+  const [rating, setRating] = useState(0);
+  const [hover, setHover] = useState(0);
+  const [comment, setComment] = useState("");
+  const { data, isLoading } = useGetReviewListQuery({ limit: 50, page: 1, productId });
+  const [createReview, { isLoading: submitting }] = useCreateReviewMutation();
 
-  const { data, isLoading, isError } = useGetReviewListQuery({
-    limit: 10,
-    page: 1,
-    productId: id.id,
-  });
+  const reviews = data?.data ?? [];
+  const total = reviews.length;
+  const alreadyReviewed = reviews.some((r) => r.user?._id === user?._id);
+  const counts = [5, 4, 3, 2, 1].map((star) => ({ star, n: reviews.filter((r) => Math.round(r.rating) === star).length }));
 
-  const [createReview, { isLoading: isSubmitting }] = useCreateReviewMutation();
-
-  const handleRatingChange = (newRating: number) => {
-    setRating(newRating);
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
-
-    if (!rating || !comment) {
-      toast({
-        title: "Please fill in all fields.",
-        variant: "destructive",
-      });
-      return;
-    }
-
+    if (!rating) return toast({ title: "Pick a star rating first", variant: "warning" });
+    if (comment.trim().length < 3) return toast({ title: "Add a few words about the product", variant: "warning" });
     try {
-      await createReview({
-        rating,
-        review: comment,
-        product: id.id,
-      }).unwrap();
-
-      toast({
-        title: "Your review has been submitted!",
-        variant: "success",
-      });
-
-      // Reset form
+      await createReview({ rating, review: comment.trim(), product: productId }).unwrap();
+      dispatch(productsApiSlice.util.invalidateTags([{ type: "Products", id: productId }]));
+      toast({ title: "Thanks, your review is live", variant: "success" });
       setRating(0);
       setComment("");
-    } catch (error) {
-      toast({
-        title: "You have already given your rating. Thank you for that",
-        variant: "warning",
-      });
+    } catch (err) {
+      toast({ title: getErrorMessage(err, "Couldn't post your review"), variant: "destructive" });
     }
   };
 
-  if (isLoading) return <CustomerReviewsSkeleton />;
-  if (isError)
-    return (
-      <div className="container min-h-[calc(100vh-189px)]">
-        Error loading product data.
-      </div>
-    );
-
-  const reviews: IReview[] = data?.data || [];
-
   return (
-    <div className="w-full max-w-6xl mx-auto px-4 md:px-6 py-8 md:py-7">
-      <div className="mt-12 md:mt-16">
-        <h2 className="text-2xl font-bold mb-6">Customer Reviews</h2>
-        {reviews.length > 0 ? (
-          <div className="grid gap-8">
-            {reviews.map((review, index) => (
-              <div key={index} className="flex gap-4">
-                <Avatar className="w-10 h-10 border">
-                  <AvatarImage
-                    src="/placeholder-user.jpg"
-                    alt={review.user.name}
-                  />
-                  <AvatarFallback>{review.user.name.charAt(0)}</AvatarFallback>
-                </Avatar>
-                <div className="grid gap-2">
-                  <div className="flex items-center gap-2">
-                    <h3 className="font-semibold">{review.user.name}</h3>
-                    <div className="flex items-center gap-0.5 text-primary">
-                      {[...Array(5)].map((_, i) => (
-                        <Star
-                          key={i}
-                          className={`w-4 h-4 ${
-                            i < review.rating ? "fill-current" : "text-muted"
-                          }`}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                  <p className="text-muted-foreground text-sm">
-                    {review.review}
+    <section id="reviews" className="container scroll-mt-24 py-16 md:py-20">
+      <div className="grid gap-12 border-t pt-12 lg:grid-cols-[300px_1fr] lg:gap-16">
+        <div>
+          <h2 className="font-display text-3xl font-normal">Reviews</h2>
+          {total > 0 && (
+            <>
+              <div className="mt-6 flex items-end gap-3">
+                <span className="font-display text-5xl leading-none">{average.toFixed(1)}</span>
+                <div className="pb-1">
+                  <Stars value={average} />
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Based on {total} {total === 1 ? "review" : "reviews"}
                   </p>
                 </div>
               </div>
-            ))}
-          </div>
-        ) : (
-          <p>No reviews available for this product.</p>
-        )}
+              <ul className="mt-6 space-y-2">
+                {counts.map(({ star, n }) => (
+                  <li key={star} className="flex items-center gap-3 text-xs">
+                    <span className="w-3 text-muted-foreground">{star}</span>
+                    <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-secondary">
+                      <div className="h-full rounded-full bg-foreground" style={{ width: `${total ? (n / total) * 100 : 0}%` }} />
+                    </div>
+                    <span className="w-4 text-right text-muted-foreground">{n}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
 
-        {user?.role && user.role !== "admin" && (
           <div className="mt-8">
-            <h2 className="text-2xl font-bold mb-4">Leave a Review</h2>
-            <form className="grid gap-4" onSubmit={handleSubmit}>
-              <div className="flex items-center gap-2">
-                <Label htmlFor="rating" className="text-base">
-                  Rating:
-                </Label>
-                <div className="flex items-center gap-0.5">
-                  {[...Array(5)].map((_, i) => (
-                    <Star
-                      key={i}
-                      className={`w-5 h-5 cursor-pointer ${
-                        i < rating
-                          ? "fill-primary"
-                          : "fill-muted stroke-muted-foreground"
-                      }`}
-                      onClick={() => handleRatingChange(i + 1)}
-                    />
+            {!isLoggedIn ? (
+              <p className="text-sm text-muted-foreground">
+                <Link to="/login" className="font-semibold text-foreground underline underline-offset-4">
+                  Sign in
+                </Link>{" "}
+                to write a review.
+              </p>
+            ) : isCustomer && !alreadyReviewed ? (
+              <form onSubmit={submit} className="space-y-4 rounded-lg border bg-card p-5">
+                <p className="text-sm font-semibold">Write a review</p>
+                <div className="flex gap-1" onMouseLeave={() => setHover(0)}>
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <button
+                      type="button"
+                      key={n}
+                      onClick={() => setRating(n)}
+                      onMouseEnter={() => setHover(n)}
+                      aria-label={`${n} star${n > 1 ? "s" : ""}`}
+                    >
+                      <Star
+                        className={cn(
+                          "h-6 w-6 transition-colors",
+                          n <= (hover || rating) ? "fill-foreground text-foreground" : "text-muted-foreground/50"
+                        )}
+                      />
+                    </button>
                   ))}
                 </div>
-              </div>
-              <div className="grid gap-2">
-                <Label htmlFor="comment" className="text-base">
-                  Comment:
-                </Label>
                 <Textarea
-                  id="comment"
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
-                  placeholder="Share your thoughts about the product..."
-                  className="resize-none"
+                  placeholder="What did you like or dislike?"
+                  className="min-h-24 resize-none"
                 />
-              </div>
-              <Button type="submit" disabled={isSubmitting} className="w-40">
-                {isSubmitting ? "Submitting..." : "Submit Review"}
-              </Button>
-            </form>
+                <Button type="submit" disabled={submitting} className="w-full">
+                  {submitting ? "Posting…" : "Post review"}
+                </Button>
+              </form>
+            ) : alreadyReviewed ? (
+              <p className="text-sm text-muted-foreground">You've already reviewed this product. Thank you!</p>
+            ) : null}
           </div>
-        )}
+        </div>
+
+        <div>
+          {isLoading ? (
+            <div className="space-y-8">
+              {Array.from({ length: 3 }, (_, i) => (
+                <div key={i} className="space-y-2">
+                  <Skeleton className="h-4 w-32" />
+                  <Skeleton className="h-4 w-full" />
+                </div>
+              ))}
+            </div>
+          ) : total === 0 ? (
+            <p className="rounded-lg border border-dashed px-6 py-10 text-center text-sm text-muted-foreground">
+              No reviews yet. Be the first to share what you think.
+            </p>
+          ) : (
+            <ul className="divide-y">
+              {reviews.map((r) => (
+                <li key={r._id} className="flex gap-4 py-6 first:pt-0">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-semibold">
+                    {initials(r.user?.name)}
+                  </span>
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <p className="text-sm font-semibold">{r.user?.name}</p>
+                      <Stars value={r.rating} />
+                      {r.createdAt && <span className="text-xs text-muted-foreground">{formatDate(r.createdAt)}</span>}
+                    </div>
+                    <p className="mt-2 text-[15px] leading-relaxed text-foreground/85">{r.review}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 

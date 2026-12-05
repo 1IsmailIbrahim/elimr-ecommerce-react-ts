@@ -1,295 +1,220 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Heart, LayoutDashboard, LogOut, Menu, Package, Search as SearchIcon, ShoppingBag, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
-  DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuSeparator,
+  DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
-import {
-  Search as SearchIcon,
-  ShoppingBag,
-  ShoppingCart,
-  Menu,
-  User,
-  LogOut,
-  LogIn,
-  LayoutDashboard,
-  ShieldCheck,
-} from "lucide-react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger, SheetDescription } from "@/components/ui/sheet";
+import { useGetCartQuery } from "@/app/services/cartApiSlice";
+import { resetApis } from "@/app/store";
+import { clearSession, initials, useSession } from "@/lib/session";
+import { cn } from "@/lib/utils";
 import ModeToggle from "./mode-toggle";
 import Search from "./Search";
+import Logo from "./Logo";
+import DemoBar from "./DemoBar";
 
-interface User {
-  name: string;
-  role?: string;
-}
+const links = [
+  { to: "/products", label: "Shop all" },
+  { to: "/categories", label: "Categories" },
+  { to: "/brands", label: "Brands" },
+];
+
+const navClass = ({ isActive }: { isActive: boolean }) =>
+  cn(
+    "relative text-sm font-medium text-muted-foreground transition-colors hover:text-foreground",
+    isActive && "text-foreground after:absolute after:-bottom-[22px] after:left-0 after:h-px after:w-full after:bg-foreground"
+  );
 
 const Navbar = () => {
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [hasToken, setHasToken] = useState(!!localStorage.getItem("token"));
-  const [user, setUser] = useState<User | null>(null);
-
+  const { user, isLoggedIn, isAdmin, isCustomer } = useSession();
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const navigate = useNavigate();
+  const { data: cart } = useGetCartQuery(undefined, { skip: !isCustomer });
+  const cartCount = cart?.data?.products?.reduce((n, item) => n + item.count, 0) ?? 0;
 
-  // Handle token and user changes in localStorage
   useEffect(() => {
-    const updateUserData = () => {
-      const token = localStorage.getItem("token");
-      const storedUser = localStorage.getItem("user");
-
-      setHasToken(!!token);
-
-      if (storedUser) {
-        try {
-          const parsedUser: User = JSON.parse(storedUser);
-          setUser(parsedUser);
-        } catch (error) {
-          console.error("Failed to parse user data:", error);
-          setUser(null);
-        }
-      } else {
-        setUser(null);
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearchOpen(true);
       }
     };
-
-    updateUserData();
-
-    window.addEventListener("storage", updateUserData);
-
-    return () => {
-      window.removeEventListener("storage", updateUserData);
-    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const handleSignOut = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
-    setHasToken(false);
-    setUser(null);
-    navigate("/login");
+  const signOut = () => {
+    clearSession();
+    resetApis();
+    navigate("/");
   };
-
-  const closeDropdown = () => {
-    setIsDropdownOpen(false);
-  };
-
-  useEffect(() => {
-    const handleResize = () => {
-      closeDropdown();
-    };
-
-    const handleScroll = () => {
-      closeDropdown();
-    };
-
-    window.addEventListener("resize", handleResize);
-    window.addEventListener("scroll", handleScroll);
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
 
   return (
-    <header className="w-full bg-slate-200  dark:bg-background">
-      <div className="container flex h-16 w-full items-center justify-between px-4 md:px-6">
-        <Link to="/" className="flex items-center gap-2">
-          <ShoppingBag className="h-6 w-6" />
-          <span className="text-lg font-semibold">Elimr Store</span>
-        </Link>
-        <div className="flex items-center gap-2 md:gap-4">
-          {/* SM Dropdown Menu */}
-          <div className="items-center gap-4 flex md:hidden">
-            <DropdownMenu
-              open={isDropdownOpen}
-              onOpenChange={setIsDropdownOpen}
-            >
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" className="rounded-full">
-                  <Menu className="h-6 w-6" />
-                  <span className="sr-only">Toggle menu</span>
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent
-                align="start"
-                className="w-[90vw] max-w-xs p-4 rounded-lg"
-              >
-                <DropdownMenuSeparator />
-                <DropdownMenuItem className="py-2">
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="w-full justify-start text-lg font-medium"
-                    onClick={() => setIsSearchOpen(true)}
-                  >
-                    <SearchIcon className="h-5 w-5" />
-                    <span className="ml-2">Search</span>
-                  </Button>
-                </DropdownMenuItem>
-                <DropdownMenuItem className="py-2 hover:bg-muted">
-                  <Link
-                    to={hasToken ? "/cart" : "/register"}
-                    className="w-full"
-                  >
-                    <NavLink
-                      to="/cart"
-                      className="w-full flex items-center justify-start text-lg font-medium"
-                    >
-                      {hasToken && user?.role !== "admin" && (
-                        <>
-                          <ShoppingCart className="h-5 w-5" />
-                          <span className="ml-2">Cart</span>
-                        </>
-                      )}
-                    </NavLink>
+    <>
+      <DemoBar />
+      <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
+        <div className="container flex h-16 items-center gap-4">
+          <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon" className="-ml-2 md:hidden" aria-label="Open menu">
+                <Menu className="!size-5" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="left" className="gap-0 p-0">
+              <div className="flex h-16 items-center border-b px-5">
+                <SheetTitle asChild>
+                  <span>
+                    <Logo />
+                  </span>
+                </SheetTitle>
+                <SheetDescription className="sr-only">Site navigation</SheetDescription>
+              </div>
+              <nav className="flex flex-col p-2" onClick={() => setMenuOpen(false)}>
+                <Link to="/" className="rounded-md px-3 py-3 text-[15px] font-medium hover:bg-accent">
+                  Home
+                </Link>
+                {links.map((l) => (
+                  <Link key={l.to} to={l.to} className="rounded-md px-3 py-3 text-[15px] font-medium hover:bg-accent">
+                    {l.label}
                   </Link>
-                </DropdownMenuItem>
-                {user?.role && user.role !== "admin" && (
-                  <DropdownMenuItem className="py-2 hover:bg-muted">
-                    <NavLink
-                      to="/profile"
-                      className="w-full flex items-center justify-start text-lg font-medium"
-                    >
-                      <User className="h-5 w-5" />
-                      <span className="ml-2">Profile</span>
-                    </NavLink>
+                ))}
+              </nav>
+              <div className="mt-auto border-t p-4 text-sm" onClick={() => setMenuOpen(false)}>
+                {isLoggedIn ? (
+                  <div className="flex flex-col gap-1">
+                    <p className="px-3 pb-2 text-muted-foreground">
+                      Signed in as <span className="font-medium text-foreground">{user?.name}</span>
+                    </p>
+                    {isCustomer && (
+                      <Link to="/profile" className="rounded-md px-3 py-2.5 hover:bg-accent">
+                        My account
+                      </Link>
+                    )}
+                    {isAdmin && (
+                      <Link to="/dashboard" className="rounded-md px-3 py-2.5 hover:bg-accent">
+                        Dashboard
+                      </Link>
+                    )}
+                    <button onClick={signOut} className="rounded-md px-3 py-2.5 text-left hover:bg-accent">
+                      Sign out
+                    </button>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-2 gap-2">
+                    <Button asChild variant="outline">
+                      <Link to="/login">Sign in</Link>
+                    </Button>
+                    <Button asChild>
+                      <Link to="/register">Create account</Link>
+                    </Button>
+                  </div>
+                )}
+              </div>
+            </SheetContent>
+          </Sheet>
+
+          <Logo className="md:mr-6" />
+
+          <nav className="hidden items-center gap-7 md:flex">
+            {links.map((l) => (
+              <NavLink key={l.to} to={l.to} className={navClass}>
+                {l.label}
+              </NavLink>
+            ))}
+          </nav>
+
+          <div className="ml-auto flex items-center gap-1">
+            <button
+              onClick={() => setSearchOpen(true)}
+              className="mr-2 hidden h-9 w-56 items-center gap-2 rounded-md border bg-card px-3 text-sm text-muted-foreground transition-colors hover:border-foreground/30 lg:flex"
+            >
+              <SearchIcon className="h-4 w-4" />
+              Search products
+              <kbd className="ml-auto rounded border px-1.5 font-sans text-[10px] font-medium">Ctrl K</kbd>
+            </button>
+            <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setSearchOpen(true)} aria-label="Search">
+              <SearchIcon className="!size-[18px]" />
+            </Button>
+            <ModeToggle />
+
+            {isLoggedIn ? (
+              <DropdownMenu modal={false}>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="icon" aria-label="Account menu">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-[11px] font-semibold text-primary-foreground">
+                      {initials(user?.name)}
+                    </span>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-56">
+                  <DropdownMenuLabel className="font-normal">
+                    <p className="text-sm font-semibold">{user?.name}</p>
+                    <p className="truncate text-xs text-muted-foreground">{user?.email}</p>
+                  </DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  {isCustomer && (
+                    <>
+                      <DropdownMenuItem asChild>
+                        <Link to="/profile">
+                          <User className="mr-2 h-4 w-4" /> Account
+                        </Link>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem asChild>
+                        <Link to="/profile/order-history">
+                          <Package className="mr-2 h-4 w-4" /> Orders
+                        </Link>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem asChild>
+                        <Link to="/profile/wishlist">
+                          <Heart className="mr-2 h-4 w-4" /> Wishlist
+                        </Link>
+                      </DropdownMenuItem>
+                    </>
+                  )}
+                  {isAdmin && (
+                    <DropdownMenuItem asChild>
+                      <Link to="/dashboard">
+                        <LayoutDashboard className="mr-2 h-4 w-4" /> Dashboard
+                      </Link>
+                    </DropdownMenuItem>
+                  )}
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={signOut}>
+                    <LogOut className="mr-2 h-4 w-4" /> Sign out
                   </DropdownMenuItem>
-                )}
-                {user?.role && user.role == "admin" && (
-                  <>
-                    <DropdownMenuItem>
-                      <NavLink
-                        to="/Dashboard"
-                        className="w-full flex items-center justify-start text-lg font-medium"
-                      >
-                        <LayoutDashboard className="h-5 w-5" />
-                        <span className="ml-2">Dashboard</span>
-                      </NavLink>
-                    </DropdownMenuItem>
-                  </>
-                )}
-                <DropdownMenuItem className="py-2">
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="w-full justify-start text-lg font-medium"
-                    onClick={handleSignOut}
-                  >
-                    <LogOut className="h-5 w-5" />
-                    <span className="ml-2">Sign out</span>
-                  </Button>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
+                <Link to="/login">Sign in</Link>
+              </Button>
+            )}
+
+            {!isAdmin && (
+              <Button asChild variant="ghost" size="icon" className="relative" aria-label="Cart">
+                <Link to={isLoggedIn ? "/cart" : "/login"}>
+                  <ShoppingBag className="!size-[18px]" />
+                  {cartCount > 0 && (
+                    <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold text-brand-foreground">
+                      {cartCount}
+                    </span>
+                  )}
+                </Link>
+              </Button>
+            )}
           </div>
-          {/* MD+ Buttons */}
-          <Button
-            variant="ghost"
-            size="icon"
-            className="hidden md:flex rounded-full"
-            onClick={() => setIsSearchOpen(true)}
-          >
-            <SearchIcon className="h-5 w-5" />
-            <span className="sr-only">Search</span>
-          </Button>
-          {/* Conditionally render Cart or Register button */}
-          {hasToken && user?.role !== "admin" && (
-            <Link to="/cart">
-              <Button
-                variant="ghost"
-                size="icon"
-                className="hidden md:flex rounded-full"
-              >
-                <ShoppingCart className="h-5 w-5" />
-                <span className="sr-only">Cart</span>
-              </Button>
-            </Link>
-          )}
-          <ModeToggle />
-          {/* User Avatar or Register Button */}
-          {hasToken ? (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="hidden md:flex rounded-full"
-                >
-                  <Avatar className="h-8 w-8">
-                    <AvatarImage src="/placeholder-user.jpg" alt="User" />
-                    <AvatarFallback>
-                      {`${user?.name[0].toUpperCase()}${user?.name
-                        .slice(-1)
-                        .toUpperCase()}` || "UN"}
-                    </AvatarFallback>
-                  </Avatar>
-                  <span className="sr-only">Toggle user menu</span>
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                {user?.role && user.role !== "admin" && (
-                  <>
-                    <DropdownMenuItem>
-                      <NavLink
-                        to="/profile"
-                        className="flex items-center gap-2"
-                      >
-                        <User className="h-4 w-4" />
-                        <span>Profile</span>
-                      </NavLink>
-                    </DropdownMenuItem>
-                    <DropdownMenuSeparator />
-                  </>
-                )}
-                {user?.role && user.role == "admin" && (
-                  <>
-                    <DropdownMenuItem>
-                      <NavLink
-                        to="/Dashboard"
-                        className="flex items-center gap-2"
-                      >
-                        <ShieldCheck className="h-4 w-4" />
-                        <span>Dashboard</span>
-                      </NavLink>
-                    </DropdownMenuItem>
-                    <DropdownMenuSeparator />
-                  </>
-                )}
-                <DropdownMenuItem>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="w-full justify-center font-medium"
-                    onClick={handleSignOut}
-                  >
-                    <LogOut className="h-4 w-4" />
-                    <span className="ml-2">Sign out</span>
-                  </Button>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          ) : (
-            <Link to="/register">
-              <Button
-                variant="ghost"
-                size="icon"
-                className="hidden md:flex rounded-full"
-              >
-                <LogIn className="h-5 w-5" />
-                <span className="sr-only">Register</span>
-              </Button>
-            </Link>
-          )}
         </div>
-      </div>
-      <Search isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
-    </header>
+      </header>
+      <Search isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
+    </>
   );
 };
 
