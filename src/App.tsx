@@ -7,7 +7,7 @@ import { Toaster } from "@/components/ui/toaster";
 
 const App = () => {
   return (
-    <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
+    <ThemeProvider defaultTheme="light" storageKey="elimr-theme">
       <Provider store={store}>
         <RouterProvider router={router} />
         <Toaster />
