@@ -1,362 +1,204 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Pencil, Plus, Search, Trash2 } from "lucide-react";
 import {
+  useCreateProductMutation,
+  useDeleteProductMutation,
   useGetProductListQuery,
   useUpdateProductMutation,
-  useDeleteProductMutation,
 } from "@/app/services/productsApiSlice";
-import { IProduct } from "@/interfaces";
+import { useGetCategoryListQuery } from "@/app/services/categoriesApiSlice";
+import { AdminHeader, Panel, Pill, Table } from "@/components/admin/ui";
+import ProductForm from "@/components/admin/ProductForm";
 import {
   AlertDialog,
-  AlertDialogContent,
-  AlertDialogTitle,
-  AlertDialogDescription,
   AlertDialogAction,
   AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogTrigger,
-} from "@/components/ui/dialog";
-import { useToast } from "@/components/ui/use-toast";
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import {
-  BoxIcon,
-  ShoppingCartIcon,
-  PercentIcon,
-  FilePenIcon,
-  TrashIcon,
-} from "lucide-react";
-import AddProductForm from "@/components/Products/AddProductForm";
+import { Input } from "@/components/ui/input";
+import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useToast } from "@/components/ui/use-toast";
 import { CustomPagination } from "@/components/utils/CustomPagination";
+import { IProduct } from "@/interfaces";
+import { effectivePrice, formatPrice, getErrorMessage } from "@/lib/format";
 
-export default function DashboardProducts() {
+const DashboardProducts = () => {
   const { toast } = useToast();
+  const [page, setPage] = useState(1);
+  const [term, setTerm] = useState("");
+  const [keyword, setKeyword] = useState("");
+  const [editing, setEditing] = useState<IProduct | "new" | null>(null);
+  const [deleting, setDeleting] = useState<IProduct | null>(null);
 
-  const [currentPage, setCurrentPage] = useState(1);
-  const [updateProduct] = useUpdateProductMutation();
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setKeyword(term.trim());
+      setPage(1);
+    }, 300);
+    return () => clearTimeout(t);
+  }, [term]);
+
+  const { data, isLoading, isFetching } = useGetProductListQuery({ limit: 10, page, keyword: keyword || undefined });
+  const { data: categories } = useGetCategoryListQuery({ limit: 100, page: 1 });
+  const [createProduct, { isLoading: creating }] = useCreateProductMutation();
+  const [updateProduct, { isLoading: updating }] = useUpdateProductMutation();
   const [deleteProduct] = useDeleteProductMutation();
-  const [showAlert, setShowAlert] = useState(false);
-  const [selectedProductId, setSelectedProductId] = useState<string | null>(
-    null
-  );
-  const [editingProduct, setEditingProduct] = useState<IProduct | null>(null);
-  const [productDetails, setProductDetails] = useState<Partial<IProduct>>({});
-  const [selectedImage, setSelectedImage] = useState<File | null>(null);
 
-  const itemsPerPage = 10;
+  const categoryName = (id: string) => categories?.data.find((c) => c._id === id)?.name ?? "—";
 
-  const {
-    data: productsData,
-    isLoading,
-    error,
-  } = useGetProductListQuery({
-    limit: itemsPerPage,
-    page: currentPage,
-  });
-
-  const products: IProduct[] = productsData?.data || [];
-
-  const handlePageChange = (pageNumber: number) => {
-    setCurrentPage(pageNumber);
-  };
-
-  const handleEdit = (product: IProduct) => {
-    setEditingProduct(product);
-    setProductDetails({
-      title: product.title,
-      imageCover: product.imageCover,
-      price: product.price,
-      quantity: product.quantity,
-      priceAfterDiscount: product.priceAfterDiscount,
-    });
-    setSelectedImage(null);
-  };
-
-  const handleEditChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setProductDetails((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      setSelectedImage(file);
-    }
-  };
-
-  const handleEditSubmit = async () => {
-    if (editingProduct) {
-      try {
-        const formData = new FormData();
-        formData.append("title", productDetails.title || "");
-        formData.append("price", (productDetails.price || 0).toString());
-        formData.append("quantity", (productDetails.quantity || 0).toString());
-        formData.append(
-          "priceAfterDiscount",
-          (productDetails.priceAfterDiscount || 0).toString()
-        );
-
-        if (selectedImage) {
-          formData.append("imageCover", selectedImage);
-        } else {
-          formData.append("imageCover", productDetails.imageCover || "");
-        }
-
-        await updateProduct({
-          id: editingProduct._id,
-          body: formData,
-        }).unwrap();
-
-        toast({
-          title: "Product updated successfully!",
-          variant: "success",
-        });
-        setEditingProduct(null);
-      } catch (error) {
-        console.error("Failed to update the product:", error);
-        toast({
-          title: "Failed to update the product. Please try again.",
-          variant: "destructive",
-        });
+  const save = async (fd: FormData) => {
+    try {
+      if (editing === "new") {
+        await createProduct(fd).unwrap();
+        toast({ title: "Product created", variant: "success" });
+      } else if (editing) {
+        await updateProduct({ id: editing._id, body: fd }).unwrap();
+        toast({ title: "Product updated", variant: "success" });
       }
+      setEditing(null);
+    } catch (err) {
+      toast({ title: getErrorMessage(err, "Couldn't save the product"), variant: "destructive" });
     }
-  };
-
-  const handleDelete = (productId: string) => {
-    setSelectedProductId(productId);
-    setShowAlert(true);
   };
 
   const confirmDelete = async () => {
-    if (selectedProductId) {
-      try {
-        await deleteProduct(selectedProductId).unwrap();
-        toast({
-          title: "Product deleted successfully!",
-          variant: "success",
-        });
-        setShowAlert(false);
-      } catch (error) {
-        console.error("Failed to delete the product:", error);
-        toast({
-          title: "Failed to delete the product. Please try again.",
-          variant: "destructive",
-        });
-      }
+    if (!deleting) return;
+    try {
+      await deleteProduct(deleting._id).unwrap();
+      toast({ title: `Deleted “${deleting.title}”` });
+    } catch (err) {
+      toast({ title: getErrorMessage(err, "Couldn't delete the product"), variant: "destructive" });
     }
+    setDeleting(null);
   };
 
-  if (isLoading) {
-    return <div className="w-full max-w-6xl mx-auto px-4 py-8">Loading...</div>;
-  }
-
-  if (error) {
-    return (
-      <div className="w-full max-w-6xl mx-auto px-4 py-8">
-        Error loading products.
-      </div>
-    );
-  }
-
   return (
-    <div className="w-full mx-auto px-4 py-8">
-      <div className="flex justify-center">
-        <AddProductForm />
-      </div>
-      <div className="flex flex-wrap gap-8 justify-center mt-8">
-        {products.map((product) => (
-          <Card key={product._id} className="w-full max-w-xs">
-            <CardHeader>
-              <CardTitle>{product.title}</CardTitle>
-            </CardHeader>
-            <CardContent className="grid gap-4">
-              <img
-                src={product.imageCover || "/placeholder.svg"}
-                alt={product.title}
-                width={150}
-                height={15}
-                className="aspect-square object-contain rounded-md mx-auto"
-              />
-              <div className="grid grid-cols-2 gap-2">
-                <div className="flex items-center gap-2">
-                  <BoxIcon className="h-5 w-5 text-muted-foreground" />
-                  <span>Quantity: {product.quantity}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <ShoppingCartIcon className="h-5 w-5 text-muted-foreground" />
-                  <span>Sold: {product.sold}</span>
-                </div>
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                <div className="flex items-center gap-2">
-                  <BoxIcon className="h-5 w-5 text-muted-foreground" />
-                  <span>In Stock: {product.quantity - product.sold}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <PercentIcon className="h-5 w-5 text-muted-foreground" />
-                  <span>
-                    Discount:
-                    {product.priceAfterDiscount
-                      ? `${(
-                          ((product.price - product.priceAfterDiscount) /
-                            product.price) *
-                          100
-                        ).toFixed(0)}%`
-                      : "No Discount"}
-                  </span>
-                </div>
-              </div>
-              <div className="flex items-center justify-between">
-                <div className="grid gap-1">
-                  <span className="text-2xl font-bold">
-                    ${product.priceAfterDiscount || product.price}
-                  </span>
-                  {product.priceAfterDiscount && (
-                    <span className="text-sm text-muted-foreground line-through">
-                      ${product.price}
-                    </span>
-                  )}
-                </div>
-                <div className="flex items-center gap-2">
-                  <Dialog>
-                    <DialogTrigger>
-                      <Button
-                        onClick={() => handleEdit(product)}
-                        variant="outline"
-                        size="icon"
-                      >
-                        <FilePenIcon className="h-5 w-5" />
-                        <span className="sr-only">Edit</span>
-                      </Button>
-                    </DialogTrigger>
-                    {editingProduct && (
-                      <DialogContent>
-                        <DialogHeader>
-                          <DialogTitle>Edit Product</DialogTitle>
-                          <DialogDescription>
-                            Modify the product details below.
-                          </DialogDescription>
-                        </DialogHeader>
-                        <div className="space-y-4">
-                          <div className="flex items-center">
-                            <img
-                              src={
-                                selectedImage
-                                  ? URL.createObjectURL(selectedImage)
-                                  : productDetails.imageCover || ""
-                              }
-                              alt={productDetails.title || ""}
-                              className="w-32 h-32 object-cover rounded"
-                            />
-                            <Button
-                              onClick={() =>
-                                document.getElementById("imageInput")?.click()
-                              }
-                              className="ml-4"
-                            >
-                              Change Image
-                            </Button>
-                            <input
-                              type="file"
-                              id="imageInput"
-                              accept="image/*"
-                              onChange={handleFileChange}
-                              className="hidden"
-                            />
-                          </div>
-                          <div>
-                            <Label htmlFor="title">Title:</Label>
-                            <Input
-                              id="title"
-                              name="title"
-                              value={productDetails.title || ""}
-                              onChange={handleEditChange}
-                            />
-                          </div>
-                          <div>
-                            <Label htmlFor="price">Price:</Label>
-                            <Input
-                              id="price"
-                              name="price"
-                              type="number"
-                              value={productDetails.price || ""}
-                              onChange={handleEditChange}
-                            />
-                          </div>
-                          <div>
-                            <Label htmlFor="quantity">Quantity:</Label>
-                            <Input
-                              id="quantity"
-                              name="quantity"
-                              type="number"
-                              value={productDetails.quantity || ""}
-                              onChange={handleEditChange}
-                            />
-                          </div>
-                          <div>
-                            <Label htmlFor="priceAfterDiscount">
-                              Price After Discount:
-                            </Label>
-                            <Input
-                              id="priceAfterDiscount"
-                              name="priceAfterDiscount"
-                              type="number"
-                              value={productDetails.priceAfterDiscount || ""}
-                              onChange={handleEditChange}
-                            />
-                          </div>
-                        </div>
-                        <Button onClick={handleEditSubmit}>Save Changes</Button>
-                      </DialogContent>
-                    )}
-                  </Dialog>
-                  <Button
-                    variant="outline"
-                    color="destructive"
-                    onClick={() => handleDelete(product._id)}
-                  >
-                    <TrashIcon className="h-5 w-5" />
-                    <span className="sr-only">Delete</span>
-                  </Button>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+    <>
+      <AdminHeader title="Products" description={`${data?.results ?? "…"} products in the catalog.`}>
+        <div className="relative w-full sm:w-64">
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <Input value={term} onChange={(e) => setTerm(e.target.value)} placeholder="Search products" className="pl-9" />
+        </div>
+        <Button onClick={() => setEditing("new")}>
+          <Plus /> New product
+        </Button>
+      </AdminHeader>
 
-      {productsData && (
-        <CustomPagination
-          currentPage={currentPage}
-          totalPages={productsData?.paginationResult.numberOfPages || 0}
-          onPageChange={handlePageChange}
-        />
-      )}
-
-      <AlertDialog open={showAlert} onOpenChange={setShowAlert}>
-        <AlertDialogContent>
-          <AlertDialogTitle>Delete Product</AlertDialogTitle>
-          <AlertDialogDescription>
-            Are you sure you want to delete this product? This action cannot be
-            undone.
-          </AlertDialogDescription>
-          <div className="flex gap-4">
-            <AlertDialogAction onClick={confirmDelete}>
-              Yes, Delete
-            </AlertDialogAction>
-            <AlertDialogCancel onClick={() => setShowAlert(false)}>
-              Cancel
-            </AlertDialogCancel>
+      <Panel>
+        {isLoading ? (
+          <div className="space-y-3 p-5">
+            {Array.from({ length: 8 }, (_, i) => (
+              <Skeleton key={i} className="h-12 w-full" />
+            ))}
           </div>
+        ) : (data?.data.length ?? 0) === 0 ? (
+          <p className="px-5 py-12 text-center text-sm text-muted-foreground">No products found.</p>
+        ) : (
+          <div className={isFetching ? "opacity-60 transition-opacity" : "transition-opacity"}>
+            <Table>
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Sold</th>
+                  <th className="w-24" />
+                </tr>
+              </thead>
+              <tbody>
+                {data?.data.map((p) => (
+                  <tr key={p._id}>
+                    <td>
+                      <div className="flex items-center gap-3">
+                        <img src={p.imageCover} alt="" className="h-11 w-11 shrink-0 rounded bg-secondary object-contain p-1" />
+                        <span className="line-clamp-1 font-medium">{p.title}</span>
+                      </div>
+                    </td>
+                    <td className="text-muted-foreground">{categoryName(p.category)}</td>
+                    <td className="price whitespace-nowrap">
+                      {formatPrice(effectivePrice(p))}
+                      {effectivePrice(p) < p.price && <span className="ml-1.5 text-xs text-muted-foreground line-through">{formatPrice(p.price)}</span>}
+                    </td>
+                    <td>
+                      {p.quantity === 0 ? (
+                        <Pill tone="warning">Out</Pill>
+                      ) : p.quantity <= 10 ? (
+                        <Pill tone="warning">{p.quantity} left</Pill>
+                      ) : (
+                        <span className="price">{p.quantity}</span>
+                      )}
+                    </td>
+                    <td className="price text-muted-foreground">{p.sold}</td>
+                    <td>
+                      <div className="flex justify-end gap-1">
+                        <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setEditing(p)} aria-label={`Edit ${p.title}`}>
+                          <Pencil />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-8 w-8 text-muted-foreground hover:text-destructive"
+                          onClick={() => setDeleting(p)}
+                          aria-label={`Delete ${p.title}`}
+                        >
+                          <Trash2 />
+                        </Button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </Table>
+          </div>
+        )}
+      </Panel>
+      <div className="mt-6">
+        <CustomPagination currentPage={page} totalPages={data?.paginationResult.numberOfPages ?? 1} onPageChange={setPage} />
+      </div>
+
+      <Sheet open={!!editing} onOpenChange={(o) => !o && setEditing(null)}>
+        <SheetContent className="w-full gap-0 p-0 sm:max-w-md">
+          <div className="border-b px-5 py-4">
+            <SheetTitle>{editing === "new" ? "New product" : "Edit product"}</SheetTitle>
+            <SheetDescription className="text-sm text-muted-foreground">
+              {editing === "new" ? "Add something new to the catalog." : "Changes show up in the store right away."}
+            </SheetDescription>
+          </div>
+          {editing && (
+            <ProductForm
+              key={editing === "new" ? "new" : editing._id}
+              product={editing === "new" ? undefined : editing}
+              busy={creating || updating}
+              onSubmit={save}
+              onCancel={() => setEditing(null)}
+            />
+          )}
+        </SheetContent>
+      </Sheet>
+
+      <AlertDialog open={!!deleting} onOpenChange={(o) => !o && setDeleting(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete this product?</AlertDialogTitle>
+            <AlertDialogDescription>“{deleting?.title}” will be removed from the store. This can't be undone.</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={confirmDelete} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+              Delete
+            </AlertDialogAction>
+          </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </div>
+    </>
   );
-}
+};
+
+export default DashboardProducts;

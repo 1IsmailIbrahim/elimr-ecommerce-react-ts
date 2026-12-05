@@ -1,141 +1,150 @@
 import { useState } from "react";
 import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardFooter,
-} from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import {
-  Calendar,
-  CreditCard,
-  Package,
-  PackageCheck,
-  PackageX,
-  Truck,
-  User,
-} from "lucide-react";
-import { CustomPagination } from "@/components/utils/CustomPagination";
-import {
   useGetAllOrdersQuery,
   useOrderDeliverMutation,
   useOrderNotDeliveredMutation,
+  useOrderNotPaidMutation,
+  useOrderPaidMutation,
 } from "@/app/services/orederSlice";
-import { Button } from "@/components/ui/button";
+import { AdminHeader, Panel, Table } from "@/components/admin/ui";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useToast } from "@/components/ui/use-toast";
+import { CustomPagination } from "@/components/utils/CustomPagination";
+import { Order } from "@/interfaces";
+import { formatDate, formatPrice } from "@/lib/format";
+import { cn } from "@/lib/utils";
+
+const filters = [
+  { id: "all", label: "All" },
+  { id: "open", label: "Processing" },
+  { id: "delivered", label: "Delivered" },
+  { id: "unpaid", label: "Unpaid" },
+] as const;
+
+const Toggle = ({ on, onLabel, offLabel, onClick, busy }: { on: boolean; onLabel: string; offLabel: string; onClick: () => void; busy?: boolean }) => (
+  <button
+    onClick={onClick}
+    disabled={busy}
+    className={cn(
+      "rounded-sm px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide transition-opacity hover:opacity-80 disabled:opacity-50",
+      on ? "bg-success/15 text-success" : "bg-secondary text-muted-foreground"
+    )}
+    title="Click to change"
+  >
+    {on ? onLabel : offLabel}
+  </button>
+);
 
 const DashboardOrders = () => {
-  const [currentPage, setCurrentPage] = useState(1);
-  const { data, isLoading, error } = useGetAllOrdersQuery({
-    limit: 10,
-    page: currentPage,
-  });
+  const { toast } = useToast();
+  const [page, setPage] = useState(1);
+  const [filter, setFilter] = useState<(typeof filters)[number]["id"]>("all");
+  const { data, isLoading } = useGetAllOrdersQuery({ limit: 500, page: 1 });
+  const [paid, { isLoading: p1 }] = useOrderPaidMutation();
+  const [notPaid, { isLoading: p2 }] = useOrderNotPaidMutation();
+  const [deliver, { isLoading: p3 }] = useOrderDeliverMutation();
+  const [notDelivered, { isLoading: p4 }] = useOrderNotDeliveredMutation();
+  const busy = p1 || p2 || p3 || p4;
 
-  const [orderDeliver] = useOrderDeliverMutation();
-  const [orderNotDeliver] = useOrderNotDeliveredMutation();
+  const all = data?.data ?? [];
+  const filtered = all.filter((o) =>
+    filter === "open" ? !o.isDelivered : filter === "delivered" ? o.isDelivered : filter === "unpaid" ? !o.isPaid : true
+  );
+  const perPage = 12;
+  const pages = Math.max(1, Math.ceil(filtered.length / perPage));
+  const rows = filtered.slice((page - 1) * perPage, page * perPage);
 
-  const handlePageChange = (pageNumber: number) => {
-    setCurrentPage(pageNumber);
-  };
-
-  const handleDeliver = async (orderId: string) => {
+  const run = async (fn: () => Promise<unknown>, msg: string) => {
     try {
-      await orderDeliver(orderId);
-    } catch (error) {
-      console.error("Failed to update order status:", error);
+      await fn();
+      toast({ title: msg, variant: "success" });
+    } catch {
+      toast({ title: "Couldn't update the order", variant: "destructive" });
     }
   };
 
-  const handleNotDeliver = async (orderId: string) => {
-    try {
-      await orderNotDeliver(orderId);
-    } catch (error) {
-      console.error("Failed to update order status:", error);
-    }
-  };
-
-  if (isLoading) return <div>Loading...</div>;
-  if (error) return <div>Failed to load orders</div>;
+  const togglePaid = (o: Order) => run(() => (o.isPaid ? notPaid(o._id) : paid(o._id)).unwrap(), o.isPaid ? "Marked as unpaid" : "Marked as paid");
+  const toggleDelivered = (o: Order) =>
+    run(() => (o.isDelivered ? notDelivered(o._id) : deliver(o._id)).unwrap(), o.isDelivered ? "Marked as processing" : "Marked as delivered");
 
   return (
-    <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-6">
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6">
-        {data?.data.map((order) => (
-          <Card key={order._id} className="shadow-md w-full">
-            <CardHeader>
-              <CardTitle className="text-lg font-semibold">
-                Order #{order._id}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-2">
-              <div className="flex items-center gap-2">
-                <Package className="h-4 w-4 text-muted-foreground" />
-                <span className="text-sm font-medium">Order ID:</span>
-                <span className="text-sm text-muted-foreground">
-                  {order._id}
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <User className="h-4 w-4 text-muted-foreground" />
-                <span className="text-sm font-medium">User:</span>
-                <span className="text-sm text-muted-foreground">
-                  {order.user.name}
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Calendar className="h-4 w-4 text-muted-foreground" />
-                <span className="text-sm font-medium">Date:</span>
-                <span className="text-sm text-muted-foreground">
-                  {new Date(order.createdAt).toLocaleDateString()}
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CreditCard className="h-4 w-4 text-muted-foreground" />
-                <span className="text-sm font-medium">Total:</span>
-                <span className="text-sm text-muted-foreground">
-                  ${order.totalOrderPrice.toFixed(2)}
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CreditCard className="h-4 w-4 text-muted-foreground" />
-                <span className="text-sm font-medium">Payment Method:</span>
-                <span className="text-sm text-muted-foreground">
-                  {order.paymentMethodType}
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Truck className="h-4 w-4 text-muted-foreground" />
-                <span className="text-sm font-medium">Status:</span>
-                <Badge variant={order.isDelivered ? "success" : "destructive"}>
-                  {order.isDelivered ? "Delivered" : "Not Delivered"}
-                </Badge>
-              </div>
-            </CardContent>
-            <CardFooter className="flex justify-end gap-2">
-              <Button
-                size={"icon"}
-                variant={"success"}
-                onClick={() => handleDeliver(order._id)}
-              >
-                <PackageCheck />
-              </Button>
-              <Button
-                size={"icon"}
-                variant={"destructive"}
-                onClick={() => handleNotDeliver(order._id)}
-              >
-                <PackageX />
-              </Button>
-            </CardFooter>
-          </Card>
+    <>
+      <AdminHeader title="Orders" description="Click a status to update it." />
+
+      <div className="mb-4 flex flex-wrap gap-1">
+        {filters.map((f) => (
+          <button
+            key={f.id}
+            onClick={() => {
+              setFilter(f.id);
+              setPage(1);
+            }}
+            className={cn(
+              "rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
+              filter === f.id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-accent hover:text-foreground"
+            )}
+          >
+            {f.label}
+          </button>
         ))}
       </div>
-      <CustomPagination
-        currentPage={currentPage}
-        totalPages={data?.paginationResult.numberOfPages || 0}
-        onPageChange={handlePageChange}
-      />
-    </main>
+
+      <Panel>
+        {isLoading ? (
+          <div className="space-y-3 p-5">
+            {Array.from({ length: 6 }, (_, i) => (
+              <Skeleton key={i} className="h-10 w-full" />
+            ))}
+          </div>
+        ) : rows.length === 0 ? (
+          <p className="px-5 py-12 text-center text-sm text-muted-foreground">No orders in this view.</p>
+        ) : (
+          <Table>
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>Customer</th>
+                <th>Date</th>
+                <th>Items</th>
+                <th>Payment</th>
+                <th>Delivery</th>
+                <th className="!text-right">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((o) => (
+                <tr key={o._id}>
+                  <td className="font-mono text-xs font-semibold">#{o._id.slice(-6).toUpperCase()}</td>
+                  <td>
+                    <p className="font-medium">{o.user?.name}</p>
+                    <p className="text-xs text-muted-foreground">{o.user?.email}</p>
+                  </td>
+                  <td className="whitespace-nowrap text-muted-foreground">{formatDate(o.createdAt)}</td>
+                  <td>
+                    <div className="flex -space-x-2">
+                      {o.cartItems.slice(0, 3).map((i) => (
+                        <img key={i._id} src={i.product?.imageCover} alt="" className="h-8 w-8 rounded-full border-2 border-card bg-secondary object-contain p-0.5" />
+                      ))}
+                    </div>
+                  </td>
+                  <td>
+                    <Toggle on={o.isPaid} onLabel="Paid" offLabel="Unpaid" onClick={() => togglePaid(o)} busy={busy} />
+                    <p className="mt-1 text-xs capitalize text-muted-foreground">{String(o.paymentMethodType).toLowerCase()}</p>
+                  </td>
+                  <td>
+                    <Toggle on={o.isDelivered} onLabel="Delivered" offLabel="Processing" onClick={() => toggleDelivered(o)} busy={busy} />
+                  </td>
+                  <td className="price text-right font-medium">{formatPrice(o.totalOrderPrice)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </Table>
+        )}
+      </Panel>
+      <div className="mt-6">
+        <CustomPagination currentPage={page} totalPages={pages} onPageChange={setPage} />
+      </div>
+    </>
   );
 };
 
